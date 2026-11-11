@@ -81,6 +81,17 @@ Explore live previews, test geometry controls, switch theme canvases (*Obsidian,
 
 ---
 
+### 🚀 Selected Engineering Ecosystem Projects
+
+| Project | Description | Stack | Links |
+| :--- | :--- | :--- | :--- |
+| **Verdara** | 3D Spatial Living Eco-Town built for the Meta Global AI Hackathon by Cerebral Valley. Features Meta SAM 3.1 & Meta AI specialists. | `Meta SAM 3.1` `Meta AI` `Three.js` `Next 15` | [Live Site](https://verdaraa.vercel.app/) • [GitHub](https://github.com/xFalzz/verdara) |
+| **Nawfal UI Kit** | Enterprise monochromatic UI library & multi-framework CLI engine with 56+ verified primitives. | `Next.js 15` `React 19` `Framer Motion` `Tailwind` | [Live Hub](https://nawfal.vercel.app/components) • [NPM](https://www.npmjs.com/package/nawfal-ui) |
+| **Hijara** | AI-powered sustainability intelligence platform built for Google #JuaraVibeCoding. | `Gemini Vision` `Cloud Run` `Next.js` | [Live Site](https://hijara.vercel.app/) |
+| **KURA** | Game discovery and encyclopedia platform with 897,000+ games. | `Next.js` `TypeScript` `RAWG API` `Firebase` | [Live Site](https://kuraa.vercel.app) |
+
+---
+
 ### 📬 Author & Connect
 
 - 👤 **Creator**: **Nawfal Irfan Ramadhan** (Kasihan, Yogyakarta, Indonesia)

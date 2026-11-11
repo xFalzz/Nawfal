@@ -5,6 +5,7 @@ import { ProjectShowcase } from "@/components/projects/project-showcase";
 import TechStack from "@/components/macro/tech-stack";
 
 // Assets
+import VerdaraImage from "@/public/images/projects/verdara.png";
 import MacOSImage from "@/public/images/projects/MacOS-clone.jpg";
 import QRQuickImage from "@/public/images/projects/OpenGraphIMG.jpg";
 import ParticleFlowSquashImage from "@/public/images/projects/particleflowsquash.png";
@@ -20,9 +21,13 @@ import SnakesImage from "@/public/images/projects/snakess.png";
 export const metadata: Metadata = {
   title: "Engineering Projects & Architecture — Nawfal Irfan Ramadhan",
   description:
-    "Explore fullstack software engineering and AI projects built by Nawfal Irfan Ramadhan, including Nawfal UI Kit, Hijara Store (E-Commerce), macOS Sequoia Clone, KURA AI, and MoveiHub.",
+    "Explore fullstack software engineering and AI projects built by Nawfal Irfan Ramadhan, including Verdara (Meta Global AI Hackathon by Cerebral Valley), Nawfal UI Kit, Hijara, macOS Sequoia Clone, and KURA AI.",
   keywords: [
     "Nawfal Irfan Ramadhan Projects",
+    "Verdara Spatial Eco-Twin",
+    "Meta Global AI Hackathon",
+    "Cerebral Valley Hackathon",
+    "Meta SAM 3.1",
     "Nawfal Portfolio Projects",
     "Hijara Store E-Commerce",
     "macOS Clone Next.js",
@@ -36,12 +41,21 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Engineering Projects & Architecture — Nawfal Irfan Ramadhan",
     description:
-      "Explore production-grade fullstack software applications, AI models, and open-source systems engineered by Nawfal Irfan Ramadhan.",
+      "Explore production-grade fullstack software applications, AI models, and open-source systems engineered by Nawfal Irfan Ramadhan, featuring Verdara (Meta Global AI Hackathon).",
     url: "https://nawfal.vercel.app/projects",
   },
 };
 
 const Projects = [
+  {
+    name: "Verdara - Spatial Eco-Twin",
+    url: "https://verdaraa.vercel.app/",
+    image: VerdaraImage,
+    type: "Meta Global AI Hackathon by Cerebral Valley",
+    stack: ["Meta SAM 3.1", "Meta AI", "Three.js", "Next 15"],
+    price: "Live",
+    category: "AI & 3D Graphics",
+  },
   {
     name: "Hijara - AI Sustainability Platform",
     url: "https://hijara.vercel.app/",
@@ -64,7 +78,7 @@ const Projects = [
     name: "MoveiHub",
     url: "https://moveihub.vercel.app/",
     image: MoveiHubImage,
-    type: "Personal Project | 21 ⭐",
+    type: "Personal Project | 21 Stars",
     stack: ["Next", "TS", "TMDB", "OpenAI"],
     price: "Free",
     category: "Web Application",
@@ -92,7 +106,7 @@ const Projects = [
     name: "MacOS Clone",
     url: "https://github.com/xFalzz/MacOS-clone",
     image: MacOSImage,
-    type: "macOS Desktop Experience | 8 ⭐",
+    type: "macOS Desktop Experience | 8 Stars",
     stack: ["Preact", "TypeScript", "SCSS"],
     price: "Free",
     category: "Web Application",
@@ -110,7 +124,7 @@ const Projects = [
     name: "QRQuick",
     url: "https://qrquicks.vercel.app/",
     image: QRQuickImage,
-    type: "QR Code Platform | 4 ⭐",
+    type: "QR Code Platform | 4 Stars",
     stack: ["TypeScript", "Next", "Prisma"],
     price: "Free",
     category: "Utility Tool",

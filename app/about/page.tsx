@@ -63,7 +63,7 @@ const Page = () => {
             I don&apos;t just write code, I build products.
           </p>
           <p className="text-sm">
-            <span className="font-medium text-foreground">Tech Stack:</span> Next.js, React, TypeScript, Tailwind CSS, Node.js, Firebase, AWS Cloud.
+            <span className="font-medium text-foreground">Tech Stack:</span> Next.js, React, TypeScript, Tailwind CSS, Node.js, Python, Three.js, Meta SAM, Firebase, Google Cloud.
           </p>
         </div>
       </div>

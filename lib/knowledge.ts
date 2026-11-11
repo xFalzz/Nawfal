@@ -107,9 +107,18 @@ export const KNOWLEDGE_BASE = {
     "Node.js", "Firebase", "Supabase", "MySQL", "PostgreSQL",
     "Git", "GitHub", "Cloudflare", "AWS Cloud", "Google Cloud", "Prisma",
     "Framer Motion", "Canvas API", "Gemini AI", "Python", "OpenCV", "MediaPipe",
-    "Three.js / React Three Fiber", "RAWG API", "TMDB API"
+    "Three.js / React Three Fiber", "Meta SAM 3.1", "Meta AI / Llama", "RAWG API", "TMDB API"
   ],
   projects: [
+    {
+      name: "Verdara - Spatial Eco-Twin (Living Eco-Town)",
+      type: "Hackathon Project (Meta Global AI Hackathon by Cerebral Valley)",
+      stack: ["Next.js 15", "TypeScript", "Meta SAM 3.1", "Meta AI", "Three.js / React Three Fiber", "Tailwind CSS"],
+      description: "Interactive 3D Living Eco-Town platform developed for the Meta Global AI Hackathon by Cerebral Valley. Combines Meta SAM 3.1 Spatial AI Segmentation, Meta AI specialists, and ERAG physics calibration to simulate solar power, rainwater harvesting, and recycling savings across 105+ countries.",
+      status: "Live",
+      url: "https://verdaraa.vercel.app/",
+      github: "https://github.com/xFalzz/verdara"
+    },
     {
       name: "Hijara - AI Sustainability Platform",
       type: "Competition Project (Google #JuaraVibeCoding 2025)",

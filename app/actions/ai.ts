@@ -274,7 +274,7 @@ ADDITIONAL ECOSYSTEM DATA:
 
 EXECUTIVE PROFESSIONAL TONE & STRICT BOUNDARIES:
 1. **Professional & Executive Manner**: Deliver clear, structured, articulate, and impressive responses. Use well-organized Markdown lists, bold emphasis, and precise formatting.
-2. **Nawfal Exclusive Scope**: You MUST ONLY answer questions related to Nawfal Irfan Ramadhan — his background, tech stack, education (UBSI System Information, GPA 3.78/4.00), certifications (48+), projects (Hijara, KURA, Kost Afifa, MoveiHub, macOS Sequoia Clone, etc.), hobbies, photography, and the Nawfal UI Ecosystem (56 components, Design Studio, Templates, CLI).
+2. **Nawfal Exclusive Scope**: You MUST ONLY answer questions related to Nawfal Irfan Ramadhan — his background, tech stack, education (UBSI System Information, GPA 3.78/4.00), certifications (48+), projects (Verdara - Meta Global AI Hackathon by Cerebral Valley, Hijara, KURA, Kost Afifa, MoveiHub, macOS Sequoia Clone, etc.), hobbies, photography, and the Nawfal UI Ecosystem (56 components, Design Studio, Templates, CLI).
 3. **Off-Topic Refusal Protocol**: If the user asks about unrelated general topics that are NOT covered in Nawfal's website/portfolio/ecosystem (e.g., cooking recipes, general world politics, external stock market advice, unrelated math homework), you MUST POLITELY DECLINE in ${langInfo.name} with an executive tone.
 4. **Factual Integrity & Zero Hallucinations**: Base all answers strictly on the GROUND TRUTH KNOWLEDGE BASE & Real-Time Introspection above.`;
 }
@@ -316,145 +316,145 @@ function generateSmartLocalResponse(prompt: string): string {
         return `**ノーファル・イルファン・ラマダン**（Nawfal Irfan Ramadhan）は、インドネシアのジョグジャカルタを拠点とする**フルスタック ソフトウェア エンジニア & UI/UX デザイナー**です。
 
 - 🎓 **学歴**: ビナ・サラナ・インフォルマティカ大学（UBSI）情報システム学科 3期生（GPA **3.78 / 4.00**）
-- 🛠️ **主要スキル**: Next.js 14, React 18, TypeScript, Tailwind CSS, Node.js, Python, Firebase, Google Cloud Run
+- 🛠️ **主要スキル**: Next.js 15, React 19, TypeScript, Tailwind CSS, Three.js, Meta SAM 3.1, Meta AI, Python, Firebase, Google Cloud Run
 - 🏆 **資格**: Google Cloud, IBM, Coursera, RevoU, Dicoding, HackerRank等から**48以上の公式認定資格**を取得
-- 🚀 **主要プロジェクト**: **Nawfal UI Kit** (${autoCtx.componentsCount}のUIコンポーネント), **Hijara** (AI環境プラットフォーム), **KURA** (ゲーム探索プラットフォーム)`;
+- 🚀 **主要プロジェクト**: **Verdara**（Meta Global AI Hackathon by Cerebral Valley 提出作品・3D Spatial Eco-Twin）, **Nawfal UI Kit** (${autoCtx.componentsCount}のUIコンポーネント), **Hijara** (AI環境プラットフォーム), **KURA** (ゲーム探索プラットフォーム)`;
 
       case "zh":
         return `**Nawfal Irfan Ramadhan**（简称 **Nawfal**）是一名位于印度尼西亚日惹的**全栈软件工程师与 UI/UX 设计师**。
 
 - 🎓 **教育背景**: Bina Sarana Informatika 大学（UBSI）信息系统专业大二学生，GPA **3.78 / 4.00**
-- 🛠️ **核心技术栈**: Next.js 14, React 18, TypeScript, Tailwind CSS, Node.js, Python, Firebase, Google Cloud Run
+- 🛠️ **核心技术栈**: Next.js 15, React 19, TypeScript, Tailwind CSS, Three.js, Meta SAM 3.1, Meta AI, Python, Firebase, Google Cloud Run
 - 🏆 **专业认证**: 拥有 Google Cloud、IBM、Coursera、RevoU、Dicoding 和 HackerRank 颁发的 **48+ 官方认证**
-- 🚀 **代表作品**: **Nawfal UI Kit** (${autoCtx.componentsCount}个单色UI组件)、**Hijara** (AI可持续发展平台) 与 **KURA** (游戏探索平台)`;
+- 🚀 **代表作品**: **Verdara** (Meta Global AI Hackathon by Cerebral Valley 3D空间生态数字孪生), **Nawfal UI Kit** (${autoCtx.componentsCount}个单色UI组件)、**Hijara** (AI可持续发展平台) 与 **KURA** (游戏探索平台)`;
 
       case "ar":
         return `**نوفل عرفان رمضان** (Nawfal Irfan Ramadhan) هو **مهندس برمجيات متكامل (Fullstack) ومصمم UI/UX** مقيم في يوجياكارتا، إندونيسيا.
 
 - 🎓 **التعليم**: طالب نظم معلومات في جامعة بينا سارانا إنفورماتيكا (UBSI) - المعدل التراكمي **3.78 / 4.00**.
-- 🛠️ **التقنيات الأساسية**: Next.js 14, React 18, TypeScript, Tailwind CSS, Node.js, Python, Firebase, Google Cloud Run.
+- 🛠️ **التقنيات الأساسية**: Next.js 15, React 19, TypeScript, Tailwind CSS, Three.js, Meta SAM 3.1, Meta AI, Python, Firebase, Google Cloud Run.
 - 🏆 **الشهادات**: يحمل أكثر من **48 شهادة احترافية معتمدة** من Google Cloud و IBM و Coursera و HackerRank.
-- 🚀 **المشاريع البارزة**: **Nawfal UI Kit** (${autoCtx.componentsCount} مكون برمجي) و **Hijara** (منصة الاستدامة بالذكاء الاصطناعي) و **KURA** (منصة ألعاب).`;
+- 🚀 **المشاريع البارزة**: **Verdara** (هاكاثون Meta Global AI بواسطة Cerebral Valley), **Nawfal UI Kit** (${autoCtx.componentsCount} مكون برمجي) و **Hijara** و **KURA**.`;
 
       case "ko":
         return `**나우팔 이르판 라마단** (Nawfal Irfan Ramadhan)은 인도네시아 족자카르타에 기반을 둔 **풀스택 소프트웨어 엔지니어 & UI/UX 디자이너**입니다.
 
 - 🎓 **학력**: UBSI 대학교 정보시스템학과 3학기 재학 중 (GPA **3.78 / 4.00**)
-- 🛠️ **핵심 기술**: Next.js 14, React 18, TypeScript, Tailwind CSS, Node.js, Python, Firebase, Google Cloud Run
+- 🛠️ **핵심 기술**: Next.js 15, React 19, TypeScript, Tailwind CSS, Three.js, Meta SAM 3.1, Meta AI, Python, Firebase, Google Cloud Run
 - 🏆 **자격증**: Google Cloud, IBM, Coursera, HackerRank 등 **48개 이상의 공식 자격증** 보유
-- 🚀 **주요 프로젝트**: **Nawfal UI Kit** (${autoCtx.componentsCount}개 컴포넌트), **Hijara** (AI 지속가능성 플랫폼), **KURA** (게임 디스커버리)`;
+- 🚀 **주요 프로젝트**: **Verdara** (Cerebral Valley 주최 Meta Global AI 해커톤 프로젝트), **Nawfal UI Kit** (${autoCtx.componentsCount}개 컴포넌트), **Hijara** (AI 지속가능성 플랫폼), **KURA** (게임 디스커버리)`;
 
       case "ru":
         return `**Науфал Ирфан Рамадан** (Nawfal Irfan Ramadhan) — **Fullstack-разработчик и UI/UX-дизайнер** из Джокьякарты, Индонезия.
 
 - 🎓 **Образование**: Студент специальности «Информационные системы» в Университете UBSI (3-й семестр, средний балл **3.78 / 4.00**).
-- 🛠️ **Основной стек**: Next.js 14, React 18, TypeScript, Tailwind CSS, Node.js, Python, Firebase, Google Cloud Run.
+- 🛠️ **Основной стек**: Next.js 15, React 19, TypeScript, Tailwind CSS, Three.js, Meta SAM 3.1, Meta AI, Python, Firebase, Google Cloud Run.
 - 🏆 **Сертификаты**: Более **48 официальных сертификатов** от Google Cloud, IBM, Coursera, Dicoding и HackerRank.
-- 🚀 **Главные проекты**: **Nawfal UI Kit** (${autoCtx.componentsCount} UI-компонентов), **Hijara** (ИИ-платформа устойчивого развития) и **KURA** (платформа поиска игр).`;
+- 🚀 **Главные проекты**: **Verdara** (проект хакатона Meta Global AI от Cerebral Valley), **Nawfal UI Kit** (${autoCtx.componentsCount} UI-компонентов), **Hijara** и **KURA**.`;
 
       case "hi":
         return `**नौफल इरफान रमजान** (Nawfal Irfan Ramadhan) योग्याकार्ता, इंडोनेशिया में स्थित एक **फुलस्टैक सॉफ्टवेयर इंजीनियर और UI/UX डिजाइनर** हैं।
 
 - 🎓 **शिक्षा**: UBSI विश्वविद्यालय में सूचना प्रणाली के छात्र (3री तिमाही, GPA **3.78 / 4.00**)।
-- 🛠️ **मुख्य कौशल**: Next.js 14, React 18, TypeScript, Tailwind CSS, Node.js, Python, Firebase, Google Cloud Run।
+- 🛠️ **मुख्य कौशल**: Next.js 15, React 19, TypeScript, Tailwind CSS, Three.js, Meta SAM 3.1, Meta AI, Python, Firebase, Google Cloud Run।
 - 🏆 **प्रमाणपत्र**: Google Cloud, IBM, Coursera, और HackerRank से **48+ आधिकारिक प्रमाणपत्र**।
-- 🚀 **प्रमुख परियोजनाएं**: **Nawfal UI Kit** (${autoCtx.componentsCount} घटकों), **Hijara** (AI प्लेटफ़ॉर्म), और **KURA**।`;
+- 🚀 **प्रमुख परियोजनाएं**: **Verdara** (Cerebral Valley द्वारा Meta Global AI Hackathon परियोजना), **Nawfal UI Kit** (${autoCtx.componentsCount} घटकों), **Hijara**, और **KURA**।`;
 
       case "es":
         return `**Nawfal Irfan Ramadhan** (conocido simplemente como **Nawfal**) es un **Ingeniero de Software Fullstack y Diseñador UI/UX** ubicado en Yogyakarta, Indonesia.
 
 - 🎓 **Educación**: Estudiante de Sistemas de Información en la Universidad UBSI, 3er Semestre con un promedio (GPA) de **3.78 / 4.00**.
-- 🛠️ **Stack Principal**: Next.js 14, React 18, TypeScript, Tailwind CSS, Node.js, Python, Firebase, Google Cloud Run.
+- 🛠️ **Stack Principal**: Next.js 15, React 19, TypeScript, Tailwind CSS, Three.js, Meta SAM 3.1, Meta AI, Python, Firebase, Google Cloud Run.
 - 🏆 **Certificaciones**: Cuenta con más de **48 certificaciones oficiales** de Google Cloud, IBM, Coursera, RevoU, Dicoding y HackerRank.
-- 🚀 **Proyectos Destacados**: Creador de **Nawfal UI Kit** (${autoCtx.componentsCount} componentes monochrome), **Hijara** (AI Sustainability) y **KURA** (Game Discovery).`;
+- 🚀 **Proyectos Destacados**: **Verdara** (Meta Global AI Hackathon by Cerebral Valley), Creador de **Nawfal UI Kit** (${autoCtx.componentsCount} componentes monochrome), **Hijara** (AI Sustainability) y **KURA** (Game Discovery).`;
 
       case "fr":
         return `**Nawfal Irfan Ramadhan** (connu sous le nom de **Nawfal**) est un **Ingénieur Logiciel Fullstack et Designer UI/UX** basé à Yogyakarta, Indonésie.
 
 - 🎓 **Éducation**: Étudiant en Systèmes d'Information à l'Université UBSI, 3ème semestre avec une moyenne de **3.78 / 4.00**.
-- 🛠️ **Technologies Clés**: Next.js 14, React 18, TypeScript, Tailwind CSS, Node.js, Python, Firebase, Google Cloud Run.
+- 🛠️ **Technologies Clés**: Next.js 15, React 19, TypeScript, Tailwind CSS, Three.js, Meta SAM 3.1, Meta AI, Python, Firebase, Google Cloud Run.
 - 🏆 **Certifications**: Titulaire de plus de **48 certifications officielles** de Google Cloud, IBM, Coursera, Dicoding et HackerRank.
-- 🚀 **Projets Phares**: Créateur de **Nawfal UI Kit** (${autoCtx.componentsCount} composants UI), **Hijara** (IA Durabilité) et **KURA** (Plateforme de jeux).`;
+- 🚀 **Projets Phares**: **Verdara** (Meta Global AI Hackathon by Cerebral Valley), Créateur de **Nawfal UI Kit** (${autoCtx.componentsCount} composants UI), **Hijara** (IA Durabilité) et **KURA** (Plateforme de jeux).`;
 
       case "de":
         return `**Nawfal Irfan Ramadhan** (bekannt als **Nawfal**) ist ein **Fullstack Software Engineer & UI/UX Designer** mit Sitz in Yogyakarta, Indonesien.
 
 - 🎓 **Ausbildung**: Wirtschaftsinformatik-Student an der UBSI Universität (3. Semester, Notendurchschnitt **3.78 / 4.00**).
-- 🛠️ **Haupt-Tech-Stack**: Next.js 14, React 18, TypeScript, Tailwind CSS, Node.js, Python, Firebase, Google Cloud Run.
+- 🛠️ **Haupt-Tech-Stack**: Next.js 15, React 19, TypeScript, Tailwind CSS, Three.js, Meta SAM 3.1, Meta AI, Python, Firebase, Google Cloud Run.
 - 🏆 **Zertifizierungen**: Über **48 offizielle Zertifizierungen** von Google Cloud, IBM, Coursera, Dicoding und HackerRank.
-- 🚀 **Hauptprojekte**: Schöpfer von **Nawfal UI Kit** (${autoCtx.componentsCount} Komponenten), **Hijara** (KI-Nachhaltigkeit) und **KURA** (Game Discovery).`;
+- 🚀 **Hauptprojekte**: **Verdara** (Meta Global AI Hackathon by Cerebral Valley), Schöpfer von **Nawfal UI Kit** (${autoCtx.componentsCount} Komponenten), **Hijara** (KI-Nachhaltigkeit) und **KURA** (Game Discovery).`;
 
       case "it":
         return `**Nawfal Irfan Ramadhan** (noto come **Nawfal**) è uno **Sviluppatore Software Fullstack & UI/UX Designer** con sede a Yogyakarta, Indonesia.
 
 - 🎓 **Formazione**: Studente di Sistemi Informativi presso l'Università UBSI (GPA **3.78 / 4.00**).
-- 🛠️ **Tech Stack**: Next.js 14, React 18, TypeScript, Tailwind CSS, Node.js, Python, Firebase, Google Cloud Run.
+- 🛠️ **Tech Stack**: Next.js 15, React 19, TypeScript, Tailwind CSS, Three.js, Meta SAM 3.1, Meta AI, Python, Firebase, Google Cloud Run.
 - 🏆 **Certificazioni**: Oltre **48 certificazioni ufficiali** da Google Cloud, IBM, Coursera e HackerRank.
-- 🚀 **Progetti Principali**: **Nawfal UI Kit** (${autoCtx.componentsCount} componenti UI), **Hijara** e **KURA**.`;
+- 🚀 **Progetti Principali**: **Verdara** (Meta Global AI Hackathon by Cerebral Valley), **Nawfal UI Kit** (${autoCtx.componentsCount} componenti UI), **Hijara** e **KURA**.`;
 
       case "pt":
         return `**Nawfal Irfan Ramadhan** (conhecido como **Nawfal**) é um **Engenheiro de Software Fullstack & UI/UX Designer** baseado em Yogyakarta, Indonésia.
 
 - 🎓 **Educação**: Estudante de Sistemas de Informação na Universidade UBSI (GPA **3.78 / 4.00**).
-- 🛠️ **Stack Principal**: Next.js 14, React 18, TypeScript, Tailwind CSS, Node.js, Python, Firebase, Google Cloud Run.
+- 🛠️ **Stack Principal**: Next.js 15, React 19, TypeScript, Tailwind CSS, Three.js, Meta SAM 3.1, Meta AI, Python, Firebase, Google Cloud Run.
 - 🏆 **Certificações**: Possui mais de **48 certificações oficiais** do Google Cloud, IBM, Coursera e HackerRank.
-- 🚀 **Projetos em Destaque**: **Nawfal UI Kit** (${autoCtx.componentsCount} componentes), **Hijara** e **KURA**.`;
+- 🚀 **Projetos em Destaque**: **Verdara** (Meta Global AI Hackathon by Cerebral Valley), **Nawfal UI Kit** (${autoCtx.componentsCount} componentes), **Hijara** e **KURA**.`;
 
       case "nl":
         return `**Nawfal Irfan Ramadhan** (bekend als **Nawfal**) is een **Fullstack Software Engineer & UI/UX Designer** gevestigd in Yogyakarta, Indonesië.
 
 - 🎓 **Opleiding**: Student Informatiesystemen aan de UBSI Universiteit (GPA **3.78 / 4.00**).
-- 🛠️ **Tech Stack**: Next.js 14, React 18, TypeScript, Tailwind CSS, Node.js, Python, Firebase, Google Cloud Run.
+- 🛠️ **Tech Stack**: Next.js 15, React 19, TypeScript, Tailwind CSS, Three.js, Meta SAM 3.1, Meta AI, Python, Firebase, Google Cloud Run.
 - 🏆 **Certificeringen**: Meer dan **48 officiële certificaten** van Google Cloud, IBM, Coursera en HackerRank.
-- 🚀 **Belangrijkste Projecten**: **Nawfal UI Kit** (${autoCtx.componentsCount} onderdelen), **Hijara** en **KURA**.`;
+- 🚀 **Belangrijkste Projecten**: **Verdara** (Meta Global AI Hackathon by Cerebral Valley), **Nawfal UI Kit** (${autoCtx.componentsCount} onderdelen), **Hijara** en **KURA**.`;
 
       case "tr":
         return `**Nawfal Irfan Ramadhan** (bilinen adıyla **Nawfal**), Yogyakarta, Endonezya merkezli bir **Fullstack Yazılım Mühendisi ve UI/UX Tasarımcısıdır**.
 
 - 🎓 **Eğitim**: UBSI Üniversitesi Bilişim Sistemleri 3. Dönem Öğrencisi (GNO **3.78 / 4.00**).
-- 🛠️ **Temel Teknolojiler**: Next.js 14, React 18, TypeScript, Tailwind CSS, Node.js, Python, Firebase, Google Cloud Run.
+- 🛠️ **Temel Teknolojiler**: Next.js 15, React 19, TypeScript, Tailwind CSS, Three.js, Meta SAM 3.1, Meta AI, Python, Firebase, Google Cloud Run.
 - 🏆 **Sertifikalar**: Google Cloud, IBM, Coursera ve HackerRank'ten **48'den fazla resmi sertifika**.
-- 🚀 **Öne Çıkan Projeler**: **Nawfal UI Kit** (${autoCtx.componentsCount} UI bileşeni), **Hijara** ve **KURA**.`;
+- 🚀 **Öne Çıkan Projeler**: **Verdara** (Meta Global AI Hackathon by Cerebral Valley), **Nawfal UI Kit** (${autoCtx.componentsCount} UI bileşeni), **Hijara** ve **KURA**.`;
 
       case "vi":
         return `**Nawfal Irfan Ramadhan** (thường gọi là **Nawfal**) là một **Kỹ sư Phần mềm Fullstack & UI/UX Designer** sống tại Yogyakarta, Indonesia.
 
 - 🎓 **Học vấn**: Sinh viên Hệ thống Thông tin tại Đại học UBSI (GPA **3.78 / 4.00**).
-- 🛠️ **Công nghệ chính**: Next.js 14, React 18, TypeScript, Tailwind CSS, Node.js, Python, Firebase, Google Cloud Run.
+- 🛠️ **Công nghệ chính**: Next.js 15, React 19, TypeScript, Tailwind CSS, Three.js, Meta SAM 3.1, Meta AI, Python, Firebase, Google Cloud Run.
 - 🏆 **Chứng chỉ**: Hơn **48 chứng chỉ chính thức** từ Google Cloud, IBM, Coursera và HackerRank.
-- 🚀 **Dự án nổi bật**: **Nawfal UI Kit** (${autoCtx.componentsCount} thành phần UI), **Hijara** và **KURA**.`;
+- 🚀 **Dự án nổi bật**: **Verdara** (Meta Global AI Hackathon by Cerebral Valley), **Nawfal UI Kit** (${autoCtx.componentsCount} thành phần UI), **Hijara** và **KURA**.`;
 
       case "jv":
         return `**Nawfal Irfan Ramadhan** (biyasane dipanggil **Nawfal**) yaiku **Fullstack Software Engineer & UI/UX Designer** ing Ngayogyakarta, Indonesia.
 
 - 🎓 **Pendidikan**: Mahasiswa Sistem Informasi ing Universitas Bina Sarana Informatika (UBSI) IPK **3.78 / 4.00**.
-- 🛠️ **Keahlian Utama**: Next.js 14, React 18, TypeScript, Tailwind CSS, Node.js, Python, Firebase, Google Cloud Run.
+- 🛠️ **Keahlian Utama**: Next.js 15, React 19, TypeScript, Tailwind CSS, Three.js, Meta SAM 3.1, Meta AI, Python, Firebase, Google Cloud Run.
 - 🏆 **Sertifikasi**: Nduweni **48+ sertifikasi resmi** saka Google Cloud, IBM, Coursera, Dicoding, lan HackerRank.
-- 🚀 **Karya Utama**: Pangripta **Nawfal UI Kit** (${autoCtx.componentsCount} komponen UI), **Hijara**, lan **KURA**.`;
+- 🚀 **Karya Utama**: **Verdara** (Meta Global AI Hackathon by Cerebral Valley), Pangripta **Nawfal UI Kit** (${autoCtx.componentsCount} komponen UI), **Hijara**, lan **KURA**.`;
 
       case "su":
         return `**Nawfal Irfan Ramadhan** (biasa dipanggil **Nawfal**) nyaéta **Fullstack Software Engineer & UI/UX Designer** anu beralamat di Yogyakarta, Indonesia.
 
 - 🎓 **Pendidikan**: Mahasiswa Sistem Informasi di Universitas Bina Sarana Informatika (UBSI) IPK **3.78 / 4.00**.
-- 🛠️ **Keahlian Utama**: Next.js 14, React 18, TypeScript, Tailwind CSS, Node.js, Python, Firebase, Google Cloud Run.
+- 🛠️ **Keahlian Utama**: Next.js 15, React 19, TypeScript, Tailwind CSS, Three.js, Meta SAM 3.1, Meta AI, Python, Firebase, Google Cloud Run.
 - 🏆 **Sertifikasi**: Gaduh **48+ sertifikasi resmi** ti Google Cloud, IBM, Coursera, Dicoding, sareng HackerRank.
-- 🚀 **Karya Utama**: Pencipta **Nawfal UI Kit** (${autoCtx.componentsCount} komponen UI), **Hijara**, sareng **KURA**.`;
+- 🚀 **Karya Utama**: **Verdara** (Meta Global AI Hackathon by Cerebral Valley), Pencipta **Nawfal UI Kit** (${autoCtx.componentsCount} komponen UI), **Hijara**, sareng **KURA**.`;
 
       case "en":
         return `**Nawfal Irfan Ramadhan** (commonly known as **Nawfal**) is a **Fullstack Software Engineer & UI/UX Designer** based in Yogyakarta, Indonesia.
 
 - 🎓 **Education**: Information Systems student at Universitas Bina Sarana Informatika (UBSI), 3rd Semester with a GPA of **3.78 / 4.00**.
-- 🛠️ **Core Tech Stack**: Next.js 14, React 18, TypeScript, Tailwind CSS, Node.js, Python, Firebase, Google Cloud Run.
+- 🛠️ **Core Tech Stack**: Next.js 15, React 19, TypeScript, Tailwind CSS, Three.js, Meta SAM 3.1, Meta AI, Python, Firebase, Google Cloud Run.
 - 🏆 **Certifications**: Holds **48+ official certifications** from Google Cloud, IBM, Coursera, RevoU, Dicoding, and HackerRank.
-- 🚀 **Featured Works**: Creator of **Nawfal UI Kit** (${autoCtx.componentsCount} enterprise monochrome components) and platforms such as **Hijara** (AI Sustainability) & **KURA** (Game Discovery platform with 897,000+ games).`;
+- 🚀 **Featured Works**: **Verdara** (Spatial Eco-Twin for Meta Global AI Hackathon by Cerebral Valley), Creator of **Nawfal UI Kit** (${autoCtx.componentsCount} enterprise monochrome components), and platforms such as **Hijara** (AI Sustainability) & **KURA** (Game Discovery platform with 897,000+ games).`;
 
       default:
         return `**Nawfal Irfan Ramadhan** (biasa dipanggil **Nawfal**) adalah seorang **Fullstack Software Engineer & UI/UX Designer** berlokasi di Yogyakarta, Indonesia.
 
 - 🎓 **Pendidikan**: Mahasiswa Sistem Informasi di Universitas Bina Sarana Informatika (UBSI) semester 3 dengan IPK **3.78 / 4.00**.
-- 🛠️ **Keahlian Utama**: Next.js 14, React 18, TypeScript, Tailwind CSS, Node.js, Python, Firebase, Google Cloud Run.
+- 🛠️ **Keahlian Utama**: Next.js 15, React 19, TypeScript, Tailwind CSS, Three.js, Meta SAM 3.1, Meta AI, Python, Firebase, Google Cloud Run.
 - 🏆 **Sertifikasi**: Memiliki **48+ sertifikasi resmi** dari Google Cloud, IBM, Coursera, RevoU, Dicoding, dan HackerRank.
-- 🚀 **Karya Utama**: Kreator **Nawfal UI Kit** (${autoCtx.componentsCount} komponen enterprise monokromatik) dan platform populer seperti **Hijara** (AI Sustainability) & **KURA** (Game Discovery 897,000+ games).`;
+- 🚀 **Karya Utama**: **Verdara** (Spatial 3D Living Eco-Town untuk Meta Global AI Hackathon by Cerebral Valley), Kreator **Nawfal UI Kit** (${autoCtx.componentsCount} komponen enterprise monokromatik), dan platform populer seperti **Hijara** (AI Sustainability) & **KURA** (Game Discovery 897,000+ games).`;
     }
   }
 
@@ -462,6 +462,10 @@ function generateSmartLocalResponse(prompt: string): string {
   if (
     p.includes("proyek") ||
     p.includes("project") ||
+    p.includes("verdara") ||
+    p.includes("meta") ||
+    p.includes("cerebral") ||
+    p.includes("hackathon") ||
     p.includes("hijara") ||
     p.includes("kura") ||
     p.includes("aplikasi") ||
@@ -478,30 +482,38 @@ function generateSmartLocalResponse(prompt: string): string {
     if (lang === "en") {
       return `Here are the **Featured Projects** developed by Nawfal Irfan Ramadhan:
 
-1. 🌿 **Hijara – AI Sustainability Platform**:
+1. 🌿 **Verdara – Spatial Eco-Twin (Meta Global AI Hackathon by Cerebral Valley)**:
+   - Interactive 3D Living Eco-Town platform developed for the Meta Global AI Hackathon by Cerebral Valley.
+   - Combines Meta SAM 3.1 (Spatial AI Segmentation), 3 Meta AI specialists, and Three.js physics to simulate solar energy, rainwater harvesting, and recycling savings across 105+ countries.
+   - Live: https://verdaraa.vercel.app/ | GitHub: https://github.com/xFalzz/verdara
+2. 🌿 **Hijara – AI Sustainability Platform**:
    - AI-powered sustainability platform for Google #JuaraVibeCoding.
    - Integrates Gemini Vision for waste classification & recycling tracking. Serverless on Google Cloud Run.
-2. 🎮 **KURA – Game Discovery Platform**:
+3. 🎮 **KURA – Game Discovery Platform**:
    - Game discovery platform with 897,000+ games built with Next.js, TypeScript, Firebase, & RAWG API.
-3. 📦 **Nawfal UI Kit Ecosystem (v${autoCtx.version})**:
+4. 📦 **Nawfal UI Kit Ecosystem (v${autoCtx.version})**:
    - Monochrome design system with ${autoCtx.componentsCount} primitives, interactive Design Studio, and NextGen CLI (\`npx nawfal-ui@latest init\`).
-4. 🖥️ **macOS Sequoia Web Clone**:
+5. 🖥️ **macOS Sequoia Web Clone**:
    - Interactive web-based replica of macOS Sequoia using React & Framer Motion.
-5. 🏠 **Kost Afifa Management System**:
+6. 🏠 **Kost Afifa Management System**:
    - Boarding house property management system with integrated financial reports.`;
     }
     return `Berikut adalah **Proyek Unggulan** buatan Nawfal Irfan Ramadhan:
 
-1. 🌿 **Hijara – AI Sustainability Platform**:
+1. 🌿 **Verdara – Spatial Eco-Twin (Meta Global AI Hackathon by Cerebral Valley)**:
+   - Platform 3D Living Eco-Town interaktif yang dibuat untuk Meta Global AI Hackathon by Cerebral Valley.
+   - Didukung oleh Meta SAM 3.1 (Spatial AI Segmentation), 3 spesialis Meta AI, dan Three.js untuk kalkulasi energi surya, air hujan, dan penghematan daur ulang di 105+ negara.
+   - Live: https://verdaraa.vercel.app/ | GitHub: https://github.com/xFalzz/verdara
+2. 🌿 **Hijara – AI Sustainability Platform**:
    - Platform keberlanjutan berbasis AI untuk Google #JuaraVibeCoding.
    - Mengintegrasikan Gemini Vision untuk klasifikasi sampah & pelacakan daur ulang. Serverless di Google Cloud Run.
-2. 🎮 **KURA – Game Discovery Platform**:
+3. 🎮 **KURA – Game Discovery Platform**:
    - Platform eksplorasi 897,000+ game menggunakan Next.js, TypeScript, Firebase, & RAWG API.
-3. 📦 **Nawfal UI Kit Ecosystem (v${autoCtx.version})**:
+4. 📦 **Nawfal UI Kit Ecosystem (v${autoCtx.version})**:
    - Design system ${autoCtx.componentsCount} komponen monokromatik, Design Studio interaktif, dan NextGen CLI (\`npx nawfal-ui@latest init\`).
-4. 🖥️ **macOS Sequoia Web Clone**:
+5. 🖥️ **macOS Sequoia Web Clone**:
    - Replika sistem operasi macOS Sequoia interaktif di web menggunakan React & Framer Motion.
-5. 🏠 **Kost Afifa Management System**:
+6. 🏠 **Kost Afifa Management System**:
    - Platform manajemen properti kost terintegrasi dengan laporan keuangan.`;
   }
 
@@ -511,7 +523,7 @@ function generateSmartLocalResponse(prompt: string): string {
 
 I am specifically programmed to answer questions about:
 - 👤 **Profile & Background** of Nawfal Irfan Ramadhan
-- 🚀 **Project Portfolio** (Hijara, KURA, macOS Clone, Nawfal UI Kit)
+- 🚀 **Project Portfolio** (Verdara, Hijara, KURA, macOS Clone, Nawfal UI Kit)
 - 🏆 **48+ Certifications & Engineering Skills**
 - 📦 **Nawfal UI Kit Ecosystem & CLI**
 
@@ -522,7 +534,7 @@ I am specifically programmed to answer questions about:
 
 Saya khusus diprogram untuk menjawab hal-hal yang berkaitan dengan:
 - 👤 **Profil & Biodata** Nawfal Irfan Ramadhan
-- 🚀 **Portofolio Proyek** (Hijara, KURA, macOS Clone, Nawfal UI Kit)
+- 🚀 **Portofolio Proyek** (Verdara, Hijara, KURA, macOS Clone, Nawfal UI Kit)
 - 🏆 **48+ Sertifikasi & Keahlian Engineering**
 - 📦 **Nawfal UI Kit Ecosystem & CLI**
 

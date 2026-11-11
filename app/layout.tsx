@@ -17,13 +17,17 @@ export const metadata: Metadata = {
     template: "%s | Nawfal Irfan Ramadhan"
   },
   description:
-    "Official portfolio and ecosystem of Nawfal Irfan Ramadhan (xFalzz). Fullstack Software Engineer, AI Systems Architect, and Creator of Nawfal UI Kit. Explore production-grade web applications, 48+ verified certifications, and UI architecture.",
+    "Official portfolio and ecosystem of Nawfal Irfan Ramadhan (xFalzz). Fullstack Software Engineer, AI Systems Architect, and Creator of Verdara (Meta Global AI Hackathon) & Nawfal UI Kit. Explore production-grade web applications, 48+ verified certifications, and UI architecture.",
   keywords: [
     "Nawfal",
     "Nawfal Irfan Ramadhan",
     "Nawfal Irfan",
     "Nawfal Ramadhan",
     "xFalzz",
+    "Verdara",
+    "Verdara Spatial Eco-Twin",
+    "Meta Global AI Hackathon",
+    "Cerebral Valley",
     "Fullstack Developer",
     "Fullstack Software Engineer",
     "Fullstack Engineer Indonesia",
@@ -37,6 +41,7 @@ export const metadata: Metadata = {
     "React 19",
     "TypeScript",
     "Python AI",
+    "Three.js React",
     "UI/UX Designer"
   ],
   authors: [{ name: "Nawfal Irfan Ramadhan", url: "https://nawfal.vercel.app" }],

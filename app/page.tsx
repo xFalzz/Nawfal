@@ -61,6 +61,45 @@ export default function Page() {
               type="single"
               collapsible
             >
+              <AccordionItem value="item-verdara">
+                <AccordionTrigger>Verdara - Spatial Eco-Twin 🌿</AccordionTrigger>
+                <AccordionContent>
+                  <p className="mb-4 text-muted-foreground">
+                    Interactive 3D Living Eco-Town platform developed for the{" "}
+                    <span className="text-foreground">Meta Global AI Hackathon</span> by Cerebral Valley. Features{" "}
+                    <span className="text-foreground">Meta SAM 3.1</span> (Spatial AI Segmentation),{" "}
+                    <span className="text-foreground">Meta AI Specialists</span>, and physics-calibrated solar, rainwater, and recycling simulation across 105+ countries.
+                  </p>
+                  <div className="flex items-center justify-between gap-x-4">
+                    <div className="flex items-center gap-x-2">
+                      <Badge
+                        variant="secondary"
+                        className="relative flex w-fit items-center gap-x-2 rounded-full"
+                      >
+                        <div className="h-1.5 w-1.5 animate-ping rounded-full bg-green-500" />
+                        <div className="absolute left-2.5 h-1.5 w-1.5 rounded-full bg-green-500" />
+                        Live
+                      </Badge>
+                      <Link
+                        href="https://github.com/xFalzz/verdara"
+                        target="_blank"
+                        className="rounded-sm border bg-popover px-2 py-0.5 text-popover-foreground hover:bg-accent transition-colors"
+                      >
+                        <code className="text-xs font-medium">GitHub</code>
+                      </Link>
+                    </div>
+                    <Link
+                      href="https://verdaraa.vercel.app/"
+                      target="_blank"
+                      className="rounded-sm border bg-popover px-2 text-popover-foreground"
+                    >
+                      <code className="text-xs font-medium md:text-sm">
+                        Visit Project
+                      </code>
+                    </Link>
+                  </div>
+                </AccordionContent>
+              </AccordionItem>
               <AccordionItem value="item-0">
                 <AccordionTrigger>Hijara - AI Sustainability 🌿</AccordionTrigger>
                 <AccordionContent>

@@ -29,10 +29,10 @@ export function GlobalCommandPalette() {
   const navItems: NavItem[] = [
     { label: "Home Page", path: "/", icon: <Home className="h-4 w-4" />, category: "Navigation", description: "Return to landing page" },
     { label: "About Nawfal", path: "/about", icon: <User className="h-4 w-4" />, category: "Profile", description: "Biography, education & experience" },
-    { label: "Featured Projects", path: "/projects", icon: <FolderGit2 className="h-4 w-4" />, category: "Work", description: "Hijara, KURA, macOS Sequoia Clone" },
+    { label: "Featured Projects", path: "/projects", icon: <FolderGit2 className="h-4 w-4" />, category: "Work", description: "Verdara (Meta AI Hackathon), Hijara, KURA, macOS Sequoia" },
     { label: "Certificates & Credentials", path: "/certificate", icon: <Award className="h-4 w-4" />, category: "Achievements", description: "48+ Google, IBM & Coursera certs" },
     { label: "Photography Gallery", path: "/photography", icon: <Camera className="h-4 w-4" />, category: "Gallery", description: "Visual & street photography showcase" },
-    { label: "UI Kit Components", path: "/components?tab=components", icon: <Layers className="h-4 w-4" />, category: "UI Kit", description: "48 monochrome React primitives" },
+    { label: "UI Kit Components", path: "/components?tab=components", icon: <Layers className="h-4 w-4" />, category: "UI Kit", description: "56 monochrome React primitives" },
     { label: "Enterprise Documentation", path: "/components?tab=documents", icon: <BookOpen className="h-4 w-4" />, category: "Docs", description: "CLI installation & component architecture" },
     { label: "Design Studio Workbench", path: "/components?tab=tools", icon: <Sliders className="h-4 w-4" />, category: "UI Kit", description: "Interactive component geometry inspector" },
     { label: "Page Templates & Layouts", path: "/components?tab=templates", icon: <LayoutGrid className="h-4 w-4" />, category: "UI Kit", description: "19 production-ready section blocks" },
