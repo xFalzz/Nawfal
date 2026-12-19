@@ -65,7 +65,7 @@ export function tsxToHtml(tsxCode: string, componentName: string): string {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${componentName} — Nawfal UI</title>
+  <title>${componentName} | Nawfal UI</title>
   <script src="${tailwindCDN}"><\/script>
   <style>
     body {
@@ -82,7 +82,7 @@ export function tsxToHtml(tsxCode: string, componentName: string): string {
 <body>
   <div id="app">
     <!-- 
-      ${componentName} — Nawfal UI Kit
+      ${componentName} | Nawfal UI Kit
       
       This is a simplified Vanilla HTML version.
       The original React component uses:
@@ -105,7 +105,7 @@ export function tsxToHtml(tsxCode: string, componentName: string): string {
   </div>
 
   <script>
-    // ─── ${componentName} — Vanilla JS Logic ───
+    // --- ${componentName} | Vanilla JS Logic ---
     // Add your interactivity here.
     // Example: toggle states, event listeners, etc.
     
@@ -147,7 +147,7 @@ export function tsxToVue(tsxCode: string, componentName: string): string {
   const vueImports = usesRef ? "import { ref } from 'vue'" : "";
 
   const vue = `<template>
-  <!-- ${componentName} — Nawfal UI Kit (Vue 3 SFC) -->
+  <!-- ${componentName} | Nawfal UI Kit (Vue 3 SFC) -->
   ${templateContent || `<div class="flex w-full max-w-[280px] flex-col gap-2 rounded-xl border border-neutral-800 bg-neutral-950 p-4 text-white font-mono text-xs">
     <div class="flex justify-between items-center border-b border-neutral-800 pb-2">
       <span class="font-bold uppercase tracking-wider text-[10px]">${componentName}</span>
@@ -161,7 +161,7 @@ export function tsxToVue(tsxCode: string, componentName: string): string {
 
 <script setup>
 /**
- * ${componentName} — Nawfal UI Kit
+ * ${componentName} | Nawfal UI Kit
  * Vue 3 Composition API (Script Setup)
  * 
  * Dependencies:

@@ -20,9 +20,9 @@ import KelasMM2Image from "@/public/images/projects/xiimm2.png";
 import SnakesImage from "@/public/images/projects/snakess.png";
 
 export const metadata: Metadata = {
-  title: "Engineering Projects & Architecture — Nawfal Irfan Ramadhan",
+  title: "Engineering Projects & Architecture",
   description:
-    "Explore fullstack software engineering and AI projects built by Nawfal Irfan Ramadhan, including Kelir (3D Spatial Cultural Heritage & AI), Verdara (Meta Global AI Hackathon by Cerebral Valley), Nawfal UI Kit, Hijara, macOS Sequoia Clone, and KURA AI.",
+    "Fullstack software engineering and AI projects built by Nawfal Irfan Ramadhan, including Kelir (3D Spatial Cultural Heritage & AI), Verdara (Meta Global AI Hackathon by Cerebral Valley), Nawfal UI Kit, Hijara, macOS Sequoia Clone, and KURA.",
   keywords: [
     "Nawfal Irfan Ramadhan Projects",
     "Kelir Spatial Cultural Heritage",
@@ -42,9 +42,9 @@ export const metadata: Metadata = {
     canonical: "/projects",
   },
   openGraph: {
-    title: "Engineering Projects & Architecture — Nawfal Irfan Ramadhan",
+    title: "Engineering Projects & Architecture | Nawfal Irfan Ramadhan",
     description:
-      "Explore production-grade fullstack software applications, AI models, and open-source systems engineered by Nawfal Irfan Ramadhan, featuring Kelir and Verdara.",
+      "Production fullstack web applications, 3D spatial interfaces, and open-source tools built by Nawfal Irfan Ramadhan, featuring Kelir and Verdara.",
     url: "https://nawfal.site/projects",
   },
 };
@@ -181,10 +181,10 @@ const Page = () => {
           Featured &amp; Open Source Projects
         </h1>
         <p className="w-full max-w-xl text-muted-foreground">
-          Explore my collection of <span className="font-medium text-foreground">AI platforms</span>,{" "}
+          Selected <span className="font-medium text-foreground">AI platforms</span>,{" "}
           <span className="font-medium text-foreground">full-stack web applications</span>,{" "}
-          <span className="font-medium text-foreground">open-source interpreters</span>, and{" "}
-          <span className="font-medium text-foreground">3D computer vision tools</span> built with Next.js, TypeScript, Python, and Google Cloud.
+          <span className="font-medium text-foreground">open-source libraries</span>, and{" "}
+          <span className="font-medium text-foreground">3D WebGL computer vision tools</span> built with Next.js, Svelte 5, TypeScript, Python, and Google Cloud.
         </p>
       </div>
       <div className="h-[1px] w-full bg-border" />

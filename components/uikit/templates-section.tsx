@@ -852,7 +852,7 @@ export function AIReasoningVoiceSuite() {
             <span className="flex items-center gap-1.5 font-bold uppercase tracking-wider text-emerald-400 text-[11px]">
               <Cpu className="h-3.5 w-3.5" /> EDGE FLEET & DAG TREE
             </span>
-            <span className="rounded border border-emerald-900 bg-emerald-950/60 px-2 py-0.5 text-[9px] text-emerald-400 font-bold">100% HEALTHY</span>
+            <span className="rounded border border-neutral-700 bg-neutral-900 px-2 py-0.5 text-[9px] text-neutral-300 font-bold">DEMO PREVIEW</span>
           </div>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <ServerLatencyMatrix />

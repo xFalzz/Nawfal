@@ -21,116 +21,128 @@ const NavDrop = () => {
 
   return (
     <>
-      <Popover>
-        <PopoverTrigger aria-label="Dropdown" className="relative">
-          <div
-            aria-label="dropdown"
-            className="group flex w-8 cursor-pointer flex-col items-end justify-center gap-y-1.5 py-2"
+      <Popover open={isOpen} onOpenChange={setIsOpen}>
+        <PopoverTrigger
+          aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={isOpen}
+          className="relative flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-md px-2 text-foreground transition-colors hover:bg-muted"
+        >
+          <span className="text-xs font-medium uppercase tracking-wider sm:hidden">
+            Menu
+          </span>
+          <span
+            aria-hidden="true"
+            className="group flex w-6 flex-col items-end justify-center gap-y-1.5"
           >
-            <div className="h-0.5 w-full bg-foreground" />
-            <div
+            <span className="h-0.5 w-full bg-foreground transition-all" />
+            <span
               className={`anim-fast h-0.5 bg-foreground group-hover:w-full ${
                 isOpen ? "w-full" : "w-1/2"
               }`}
             />
-          </div>
+          </span>
         </PopoverTrigger>
-        <PopoverContent className="right-0 mt-2 flex w-[200px] flex-col gap-3 p-3 shadow-xl backdrop-blur-xl border bg-background/95 rounded-xl">
+        <PopoverContent className="right-0 mt-2 flex w-[210px] flex-col gap-3 rounded-lg border bg-background p-3 shadow-sm">
           <div className="flex flex-col gap-y-1">
             <div className="flex flex-col gap-y-1 px-1 sm:hidden">
-              <div className="mb-1 flex items-center gap-x-12 px-2">
+              <div className="mb-1 flex items-center px-2">
                 <h3 className="whitespace-nowrap text-xs font-medium text-muted-foreground">
-                  Navigations
+                  Navigation
                 </h3>
               </div>
               <Link
-                className={`anim group rounded-sm px-2 py-1 hover:bg-muted ${
+                onClick={() => setIsOpen(false)}
+                className={`anim group flex min-h-[44px] items-center rounded-sm px-2 hover:bg-muted ${
                   pathname === "/about" ? "bg-muted" : "bg-transparent"
                 }`}
                 href="/about"
               >
-                <p
-                  className={`whitespace-nowrap text-sm font-medium group-hover:text-foreground md:text-base ${
+                <span
+                  className={`whitespace-nowrap text-sm font-medium group-hover:text-foreground ${
                     pathname === "/about"
                       ? "text-foreground"
                       : "text-muted-foreground"
                   }`}
                 >
                   About
-                </p>
+                </span>
               </Link>
               <Link
-                className={`anim group rounded-sm px-2 py-1 hover:bg-muted ${
+                onClick={() => setIsOpen(false)}
+                className={`anim group flex min-h-[44px] items-center rounded-sm px-2 hover:bg-muted ${
                   pathname === "/projects" ? "bg-muted" : "bg-transparent"
                 }`}
                 href="/projects"
               >
-                <p
-                  className={`whitespace-nowrap text-sm font-medium group-hover:text-foreground md:text-base ${
+                <span
+                  className={`whitespace-nowrap text-sm font-medium group-hover:text-foreground ${
                     pathname === "/projects"
                       ? "text-foreground"
                       : "text-muted-foreground"
                   }`}
                 >
                   Projects
-                </p>
+                </span>
               </Link>
               <Link
-                className={`anim group rounded-sm px-2 py-1 hover:bg-muted ${
+                onClick={() => setIsOpen(false)}
+                className={`anim group flex min-h-[44px] items-center rounded-sm px-2 hover:bg-muted ${
                   pathname === "/components" ? "bg-muted" : "bg-transparent"
                 }`}
                 href="/components"
               >
-                <p
-                  className={`whitespace-nowrap text-sm font-medium group-hover:text-foreground md:text-base ${
+                <span
+                  className={`whitespace-nowrap text-sm font-medium group-hover:text-foreground ${
                     pathname === "/components"
                       ? "text-foreground"
                       : "text-muted-foreground"
                   }`}
                 >
                   Components
-                </p>
+                </span>
               </Link>
               <Link
-                className={`anim group rounded-sm px-2 py-1 hover:bg-muted ${
+                onClick={() => setIsOpen(false)}
+                className={`anim group flex min-h-[44px] items-center rounded-sm px-2 hover:bg-muted ${
                   pathname === "/certificate" ? "bg-muted" : "bg-transparent"
                 }`}
                 href="/certificate"
               >
-                <p
-                  className={`whitespace-nowrap text-sm font-medium group-hover:text-foreground md:text-base ${
+                <span
+                  className={`whitespace-nowrap text-sm font-medium group-hover:text-foreground ${
                     pathname === "/certificate"
                       ? "text-foreground"
                       : "text-muted-foreground"
                   }`}
                 >
                   Certificates
-                </p>
+                </span>
               </Link>
               <Link
-                className={`anim group rounded-sm px-2 py-1 hover:bg-muted ${
+                onClick={() => setIsOpen(false)}
+                className={`anim group flex min-h-[44px] items-center rounded-sm px-2 hover:bg-muted ${
                   pathname === "/photography" ? "bg-muted" : "bg-transparent"
                 }`}
                 href="/photography"
               >
-                <p
-                  className={`whitespace-nowrap text-sm font-medium group-hover:text-foreground md:text-base ${
+                <span
+                  className={`whitespace-nowrap text-sm font-medium group-hover:text-foreground ${
                     pathname === "/photography"
                       ? "text-foreground"
                       : "text-muted-foreground"
                   }`}
                 >
                   Photography
-                </p>
+                </span>
               </Link>
             </div>
 
             <DividerHorizontal className="sm:hidden" />
 
-            <div className="flex h-fit items-center gap-x-12 px-3 pt-1.5 sm:pt-0">
-              <h3 className="whitespace-nowrap text-xs font-medium md:text-sm">
-                Dark
-              </h3>
+            <div className="flex min-h-[44px] items-center justify-between gap-x-6 px-2">
+              <span className="whitespace-nowrap text-xs font-medium md:text-sm">
+                Theme
+              </span>
               <DarkMode />
             </div>
           </div>

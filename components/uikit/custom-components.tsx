@@ -344,7 +344,14 @@ export function NotificationToastBanner() {
         <Bell className="h-3.5 w-3.5 text-neutral-800 dark:text-white" />
         <span className="font-medium text-neutral-900 dark:text-neutral-100">Component Exported</span>
       </div>
-      <X onClick={() => setShow(false)} className="h-3.5 w-3.5 cursor-pointer text-neutral-400 hover:text-neutral-900 dark:hover:text-white" />
+      <button
+        type="button"
+        aria-label="Dismiss notification"
+        onClick={() => setShow(false)}
+        className="flex h-6 w-6 items-center justify-center rounded text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white"
+      >
+        <X aria-hidden="true" className="h-3.5 w-3.5" />
+      </button>
     </div>
   );
 }

@@ -92,12 +92,12 @@ export default function NotFound() {
 
           {/* 404 Large Tag */}
           <motion.div
-            initial={{ scale: 0.8, opacity: 0 }}
+            initial={{ scale: 0.96, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            transition={{ delay: 0.2, duration: 0.4 }}
-            className="mt-4 inline-flex items-center gap-x-2 px-3.5 py-1.5 rounded-full border border-border/60 bg-card/60 backdrop-blur-md text-xs font-mono text-muted-foreground shadow-sm"
+            transition={{ delay: 0.15, duration: 0.25 }}
+            className="mt-4 inline-flex items-center gap-x-2 px-3.5 py-1.5 rounded-md border border-border bg-card text-xs font-mono text-muted-foreground"
           >
-            <span className="h-2 w-2 rounded-full bg-destructive animate-pulse" />
+            <span aria-hidden="true" className="h-2 w-2 rounded-full bg-destructive" />
             <span className="font-bold text-foreground">ERROR 404</span>
             <span className="text-border">|</span>
             <span>PAGE_NOT_FOUND</span>

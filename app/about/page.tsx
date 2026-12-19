@@ -16,9 +16,9 @@ import { Button } from "@/components/ui/button";
 import { Inspiration } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "About Nawfal Irfan Ramadhan — Fullstack Software Engineer",
+  title: "About Nawfal Irfan Ramadhan | Fullstack Software Engineer",
   description:
-    "Learn more about Nawfal Irfan Ramadhan, a Fullstack Software Engineer and AI Systems Architect based in Yogyakarta, Indonesia. Information Systems student at Universitas Bina Sarana Informatika, certified in Microsoft AI, Google Cloud, and Creator of Nawfal UI Kit.",
+    "Background, education, and engineering experience of Nawfal Irfan Ramadhan, a Fullstack Software Engineer and AI Systems Architect in Yogyakarta, Indonesia.",
   keywords: [
     "About Nawfal Irfan Ramadhan",
     "Nawfal Irfan Ramadhan Biography",
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     canonical: "/about",
   },
   openGraph: {
-    title: "About Nawfal Irfan Ramadhan — Fullstack Software Engineer",
+    title: "About Nawfal Irfan Ramadhan | Fullstack Software Engineer",
     description:
       "Fullstack Software Engineer and AI Systems Architect based in Yogyakarta. Information Systems student at UBSI, certified in Microsoft AI and Google Cloud.",
     url: "https://nawfal.site/about",

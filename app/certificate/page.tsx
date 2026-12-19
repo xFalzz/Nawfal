@@ -6,9 +6,9 @@ import { TbExternalLink } from "react-icons/tb";
 import CertificateGrid from "@/components/doc/certificate/certificate-grid";
 
 export const metadata: Metadata = {
-  title: "Professional Licenses & 48+ Certifications — Nawfal Irfan Ramadhan",
+  title: "Licenses & 48+ Certifications",
   description:
-    "Explore 48+ verified technical licenses and professional credentials earned by Nawfal Irfan Ramadhan across Microsoft Elevate AI, Google Cloud, AWS, Dicoding, and Udemy in Fullstack Development, Cloud Architecture, and AI Engineering.",
+    "48+ verified technical licenses and professional credentials earned by Nawfal Irfan Ramadhan across Microsoft Elevate AI, Google Cloud, AWS, Dicoding, and Udemy.",
   keywords: [
     "Nawfal Irfan Ramadhan Certifications",
     "Microsoft Elevate Nawfal Irfan Ramadhan",
@@ -21,9 +21,9 @@ export const metadata: Metadata = {
     canonical: "/certificate",
   },
   openGraph: {
-    title: "Professional Licenses & 48+ Certifications — Nawfal Irfan Ramadhan",
+    title: "Licenses & 48+ Certifications | Nawfal Irfan Ramadhan",
     description:
-      "Explore 48+ verified technical credentials earned by Nawfal Irfan Ramadhan from Microsoft, Google Cloud, AWS, and Dicoding.",
+      "48+ verified technical credentials earned by Nawfal Irfan Ramadhan from Microsoft, Google Cloud, AWS, and Dicoding.",
     url: "https://nawfal.site/certificate",
   },
 };

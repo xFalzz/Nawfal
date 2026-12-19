@@ -975,11 +975,12 @@ const Chat = () => {
           <div className="p-3 bg-muted/10 border-t space-y-1.5 shrink-0">
             <form
               onSubmit={(e) => sendAiMessage(e)}
-              className="relative flex items-end gap-2 bg-background border border-border/60 focus-within:ring-1 focus-within:ring-primary/30 rounded-xl p-2 transition-all duration-200 shadow-sm"
+              className="relative flex items-end gap-2 bg-background border border-border focus-within:ring-2 focus-within:ring-ring rounded-xl p-2 transition-all duration-200 shadow-sm"
             >
               <TextareaAutosize
                 minRows={1}
                 maxRows={5}
+                aria-label="Ask Nawfal AI Assistant"
                 value={aiInput}
                 onChange={(e) => setAiInput(e.target.value)}
                 onKeyDown={(e) => {
@@ -991,17 +992,18 @@ const Chat = () => {
                   }
                 }}
                 placeholder="Tanyakan sesuatu tentang Nawfal..."
-                className="flex-1 bg-transparent border-none focus:ring-0 outline-none resize-none text-xs md:text-sm py-1.5 max-h-[120px] scrollbar-thin scrollbar-thumb-border"
+                className="flex-1 bg-transparent border-none focus-visible:outline-none resize-none text-xs md:text-sm py-1.5 max-h-[120px] scrollbar-thin scrollbar-thumb-border"
                 disabled={aiLoading}
               />
               <Button
                 type="submit"
+                aria-label="Send message to AI Assistant"
                 disabled={!aiInput.trim() || aiLoading}
                 size="icon"
                 variant="ghost"
-                className="h-8 w-8 rounded-lg hover:bg-primary/10 text-primary transition-all disabled:opacity-30 mb-0.5 shrink-0"
+                className="h-10 w-10 rounded-lg hover:bg-muted text-foreground transition-all disabled:opacity-30 mb-0.5 shrink-0"
               >
-                <Send className="h-4 w-4" />
+                <Send aria-hidden="true" className="h-4 w-4" />
               </Button>
             </form>
             <div className="flex items-center justify-between px-1 text-[10px] text-muted-foreground opacity-50">

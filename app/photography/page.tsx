@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { HorizontalGallery } from "@/components/photography/gallery";
 
 export const metadata: Metadata = {
-  title: "Visual Photography & Perspectives — Nawfal Irfan Ramadhan",
+  title: "Photography & Visual Archive",
   description:
-    "Explore photography, visual perspectives, and creative media captures by Nawfal Irfan Ramadhan (@nawfaljr__).",
+    "Photography, street frames, and visual studies captured by Nawfal Irfan Ramadhan (@nawfaljr__).",
   keywords: [
     "Nawfal Irfan Ramadhan Photography",
     "Nawfal Photography",
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     canonical: "/photography",
   },
   openGraph: {
-    title: "Visual Photography & Perspectives — Nawfal Irfan Ramadhan",
+    title: "Photography & Visual Archive | Nawfal Irfan Ramadhan",
     description: "Visual media collection and photography gallery by Nawfal Irfan Ramadhan (@nawfaljr__).",
     url: "https://nawfal.site/photography",
   },

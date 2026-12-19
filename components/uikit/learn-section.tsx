@@ -27,13 +27,13 @@ const FAQS = [
     cat: "Setup",
   },
   {
-    q: "Why does Nawfal UI strictly adhere to a Monochromatic Color Philosophy?",
-    a: "A strict monochromatic palette (deep obsidian #0A0A0A, carbon #171717, zinc, and crisp white #FFFFFF) eliminates cognitive visual clutter, maximizes mathematical contrast ratios (exceeding WCAG AAA), and ensures seamless integration into any brand or product without color clashes.",
+    q: "Why does Nawfal UI use a monochrome color palette?",
+    a: "A monochrome palette (obsidian #0A0A0A, carbon #171717, zinc, and white #FFFFFF) keeps visual focus on product content, maintains strong contrast in both themes, and adapts into existing brand palettes without color clashes.",
     cat: "Design System",
   },
   {
-    q: "Is Nawfal UI compliant with WCAG AAA accessibility standards?",
-    a: "Yes. Nawfal UI's monochromatic luminance scale enforces an 18.5:1 contrast ratio between primary text and backgrounds, exceeding the WCAG AAA requirement of 7:1. Interactive components also include keyboard navigation (⌘K shortcut, focus rings, ARIA roles).",
+    q: "How does Nawfal UI handle accessibility and contrast?",
+    a: "Primary text and interactive surfaces are tuned to meet WCAG AA contrast minimums across light and dark modes. Interactive components include keyboard navigation (Cmd/Ctrl+K shortcut, visible focus-visible rings, and semantic ARIA roles).",
     cat: "Design System",
   },
   {
@@ -60,7 +60,7 @@ const GUIDES = [
     title: "1. Complete Architectural Overview",
     category: "Architecture",
     readTime: "4 min read",
-    summary: "Discover the architectural philosophy behind Nawfal UI — copy-paste source ownership, monochromatic luminance, and spring physics.",
+    summary: "Architectural principles behind Nawfal UI: copy-paste source ownership, monochrome luminance tokens, and spring physics.",
     content: `Nawfal UI is designed for modern web developers who demand complete control over their design system.
 
 ### Core Architectural Pillars
@@ -71,7 +71,7 @@ const GUIDES = [
   },
   {
     id: "cli-guide",
-    title: "2. NextGen CLI Installation & Management",
+    title: "2. CLI Installation & Management",
     category: "Developer Tools",
     readTime: "3 min read",
     summary: "Learn how to use `npx nawfal-ui@latest` CLI to initialize, add components, and inspect project dependencies.",
@@ -184,7 +184,7 @@ export function LearnSection() {
               Learn Nawfal UI & Frequently Asked Questions
             </h2>
             <p className="mt-1 max-w-xl text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
-              Everything you need to know about Nawfal UI — architectural design guides, CLI usage, framework compatibility, and technical FAQs.
+              Everything you need to know about Nawfal UI: architecture guides, CLI commands, framework compatibility, and FAQs.
             </p>
           </div>
 

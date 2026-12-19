@@ -13,11 +13,11 @@ import ClientLayout from "./client-layout";
 export const metadata: Metadata = {
   metadataBase: new URL('https://nawfal.site'),
   title: {
-    default: "Nawfal Irfan Ramadhan — Fullstack Software Engineer & AI Systems Architect",
+    default: "Nawfal Irfan Ramadhan | Fullstack Software Engineer & AI Systems Architect",
     template: "%s | Nawfal Irfan Ramadhan"
   },
   description:
-    "Official portfolio and ecosystem of Nawfal Irfan Ramadhan (xFalzz). Fullstack Software Engineer, AI Systems Architect, and Creator of Kelir, Verdara (Meta Global AI Hackathon), and Nawfal UI Kit. Explore production-grade web applications, 48+ verified certifications, and UI architecture.",
+    "Official portfolio of Nawfal Irfan Ramadhan (xFalzz): Fullstack Software Engineer, AI Systems Architect, and creator of Kelir, Verdara (Meta Global AI Hackathon), and Nawfal UI Kit.",
   keywords: [
     "Nawfal",
     "Nawfal Irfan Ramadhan",
@@ -60,22 +60,22 @@ export const metadata: Metadata = {
     locale: "id_ID",
     alternateLocale: ["en_US"],
     url: "https://nawfal.site",
-    title: "Nawfal Irfan Ramadhan — Fullstack Software Engineer & AI Systems Architect",
-    description: "Official portfolio of Nawfal Irfan Ramadhan (xFalzz). Fullstack Software Engineer, AI Systems Architect, and Creator of Nawfal UI Kit.",
+    title: "Nawfal Irfan Ramadhan | Fullstack Software Engineer & AI Systems Architect",
+    description: "Official portfolio of Nawfal Irfan Ramadhan (xFalzz): Fullstack Software Engineer, AI Systems Architect, and creator of Kelir, Verdara, and Nawfal UI Kit.",
     siteName: "Nawfal Irfan Ramadhan Portfolio",
     images: [
       {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "Nawfal Irfan Ramadhan — Fullstack Software Engineer"
+        alt: "Nawfal Irfan Ramadhan, Fullstack Software Engineer"
       }
     ]
   },
   twitter: {
     card: "summary_large_image",
-    title: "Nawfal Irfan Ramadhan — Fullstack Software Engineer",
-    description: "Fullstack Software Engineer & AI Systems Architect crafting intuitive, deterministic, and highly functional web applications.",
+    title: "Nawfal Irfan Ramadhan | Fullstack Software Engineer",
+    description: "Fullstack Software Engineer and AI Systems Architect building web applications, 3D spatial interfaces, and UI systems.",
     images: ["/opengraph-image"],
   },
   robots: {
@@ -137,8 +137,8 @@ const globalJsonLd = {
       "@type": "WebSite",
       "@id": "https://nawfal.site/#website",
       url: "https://nawfal.site",
-      name: "Nawfal Irfan Ramadhan — Official Portfolio & UI Kit Ecosystem",
-      description: "Explore projects, certifications, interactive UI components, and software engineering articles by Nawfal Irfan Ramadhan.",
+      name: "Nawfal Irfan Ramadhan | Official Portfolio & UI Kit",
+      description: "Projects, verified certifications, monochrome UI components, and software engineering work by Nawfal Irfan Ramadhan.",
       publisher: {
         "@id": "https://nawfal.site/#person"
       },

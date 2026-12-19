@@ -166,7 +166,7 @@ export default function CertificateGrid({
               </div>
             </div>
 
-            {/* Content Viewer — PDF iframe or Image */}
+            {/* Content Viewer: PDF iframe or Image */}
             <div className="relative flex-1 bg-muted flex items-center justify-center min-h-[40vh] sm:min-h-[50vh] md:min-h-[60vh]">
               {isImage(selected.file) ? (
                 <div className="relative w-full min-h-[40vh] sm:min-h-[50vh] md:min-h-[60vh]">
@@ -190,7 +190,7 @@ export default function CertificateGrid({
               )}
             </div>
 
-            {/* Modal Footer — Prev / Counter / Next */}
+            {/* Modal Footer: Prev / Counter / Next */}
             <div className="flex items-center justify-between border-t bg-popover px-4 py-2">
               <button
                 onClick={goPrev}

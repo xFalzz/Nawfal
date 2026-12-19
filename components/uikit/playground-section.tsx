@@ -104,7 +104,7 @@ export function PlaygroundSection() {
         if (exportFormat === "html") {
           return `<button style="border-radius: ${r}; border-width: ${bw};" class="btn-action">\n  <span>${customText}</span>\n</button>`;
         }
-        return `// Nawfal UI — Action Motion Button
+        return `// Nawfal UI - Action Motion Button
 import { ArrowUpRight, Loader2 } from "lucide-react";
 
 export function ActionButton() {
@@ -122,7 +122,7 @@ export function ActionButton() {
 }`;
 
       case "btn-beam":
-        return `// Nawfal UI — Shimmer Border Beam Button
+        return `// Nawfal UI - Shimmer Border Beam Button
 import { Zap } from "lucide-react";
 
 export function ShimmerBeamButton() {
@@ -141,7 +141,7 @@ export function ShimmerBeamButton() {
 }`;
 
       case "btn-icon":
-        return `// Nawfal UI — Icon Shortcut Command Button
+        return `// Nawfal UI - Icon Shortcut Command Button
 import { Command } from "lucide-react";
 
 export function IconShortcutButton() {
@@ -158,7 +158,7 @@ export function IconShortcutButton() {
 }`;
 
       case "card-surface":
-        return `// Nawfal UI — Surface Telemetry Card
+        return `// Nawfal UI - Surface Telemetry Card
 export function SurfaceCard() {
   return (
     <div
@@ -175,7 +175,7 @@ export function SurfaceCard() {
 }`;
 
       case "card-metric":
-        return `// Nawfal UI — KPI Metric Analytics Card
+        return `// Nawfal UI - KPI Metric Analytics Card
 import { TrendingUp } from "lucide-react";
 
 export function KPIMetricCard() {
@@ -188,14 +188,17 @@ export function KPIMetricCard() {
         <span className="text-[10px] uppercase font-bold tracking-wider">${customText}</span>
         <TrendingUp className="h-3.5 w-3.5 text-neutral-400" />
       </div>
-      <div className="text-2xl font-extrabold text-neutral-900 dark:text-white">99.98%</div>
+      <div className="flex items-baseline gap-2">
+        <div className="text-2xl font-extrabold text-neutral-900 dark:text-white">99.98%</div>
+        <span className="text-[9px] uppercase text-neutral-500">Demo</span>
+      </div>
       <span className="text-[10px] text-neutral-500">${customSubtext}</span>
     </div>
   );
 }`;
 
       case "card-hud":
-        return `// Nawfal UI — Cyber Parallax HUD Card
+        return `// Nawfal UI - Cyber Parallax HUD Card
 import { Cpu } from "lucide-react";
 
 export function CyberHUDCard() {
@@ -216,7 +219,7 @@ export function CyberHUDCard() {
 }`;
 
       case "input-field":
-        return `// Nawfal UI — Text Input Field
+        return `// Nawfal UI - Text Input Field
 export function TextInputField() {
   return (
     <div className="flex w-full max-w-xs flex-col gap-1.5 font-mono text-xs">
@@ -232,7 +235,7 @@ export function TextInputField() {
 }`;
 
       case "input-pin":
-        return `// Nawfal UI — OTP Security PIN Code Input
+        return `// Nawfal UI - OTP Security PIN Code Input
 export function OTPPinInput() {
   return (
     <div className="flex flex-col items-center gap-2 font-mono text-xs">
@@ -253,7 +256,7 @@ export function OTPPinInput() {
 }`;
 
       case "input-search":
-        return `// Nawfal UI — Command Search Input Bar
+        return `// Nawfal UI - Command Search Input Bar
 import { Search, Command } from "lucide-react";
 
 export function CommandSearchInput() {
@@ -270,7 +273,7 @@ export function CommandSearchInput() {
 }`;
 
       case "badge-pulse":
-        return `// Nawfal UI — Pulse Status Badge
+        return `// Nawfal UI - Pulse Status Badge
 export function PulseStatusBadge() {
   return (
     <div
@@ -284,7 +287,7 @@ export function PulseStatusBadge() {
 }`;
 
       case "badge-radar":
-        return `// Nawfal UI — Radar Sweep Scanner Badge
+        return `// Nawfal UI - Radar Sweep Scanner Badge
 import { Radio } from "lucide-react";
 
 export function RadarSweepBadge() {
@@ -300,7 +303,7 @@ export function RadarSweepBadge() {
 }`;
 
       case "badge-counter":
-        return `// Nawfal UI — Metric Counter Pill
+        return `// Nawfal UI - Metric Counter Pill
 export function MetricCounterPill() {
   return (
     <div
@@ -314,7 +317,7 @@ export function MetricCounterPill() {
 }`;
 
       case "ctrl-segmented":
-        return `// Nawfal UI — Segmented Control Switch
+        return `// Nawfal UI - Segmented Control Switch
 export function SegmentedControl() {
   return (
     <div
@@ -335,7 +338,7 @@ export function SegmentedControl() {
 }`;
 
       case "ctrl-toggle":
-        return `// Nawfal UI — Compact Toggle Switch
+        return `// Nawfal UI - Compact Toggle Switch
 export function CompactToggle() {
   return (
     <div className="flex items-center gap-2 font-mono text-xs">
@@ -351,7 +354,7 @@ export function CompactToggle() {
 }`;
 
       case "nav-dock":
-        return `// Nawfal UI — Interactive Icon Dock
+        return `// Nawfal UI - Interactive Icon Dock
 import { Command, Terminal, Search, Zap, Layers } from "lucide-react";
 
 export function InteractiveDock() {
@@ -370,7 +373,7 @@ export function InteractiveDock() {
 }`;
 
       case "nav-palette":
-        return `// Nawfal UI — Command Search Palette Bar
+        return `// Nawfal UI - Command Search Palette Bar
 import { Terminal, Command } from "lucide-react";
 
 export function CommandPaletteBar() {
@@ -389,7 +392,7 @@ export function CommandPaletteBar() {
 }`;
 
       default:
-        return `// Nawfal UI — Component Snippet
+        return `// Nawfal UI - Component Snippet
 export function Component() {
   return (
     <div style={{ borderRadius: "${r}" }} className="border border-neutral-300 dark:border-neutral-800 bg-white dark:bg-neutral-950 p-4 font-mono text-xs">
@@ -714,7 +717,10 @@ export function Component() {
                           <span className="text-[10px] uppercase font-bold tracking-wider">{customText}</span>
                           <TrendingUp className="h-3.5 w-3.5" />
                         </div>
-                        <div className="text-2xl font-extrabold">99.98%</div>
+                        <div className="flex items-baseline gap-2">
+                          <div className="text-2xl font-extrabold">99.98%</div>
+                          <span className="text-[9px] uppercase text-neutral-500">Demo</span>
+                        </div>
                         <span className={`text-[10px] ${isLight ? "text-neutral-500" : "text-neutral-400"}`}>{customSubtext}</span>
                       </div>
                     )}

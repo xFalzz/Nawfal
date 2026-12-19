@@ -47,28 +47,28 @@ export function DocsSection() {
 
   const simulatedTerminalOutputs: Record<string, string> = {
     "npx nawfal-ui@latest init": `==================================================
- 🚀 NAWFAL UI KIT ENTERPRISE CLI — v5.3.2
+ NAWFAL UI KIT CLI - v5.3.2
 ==================================================
-[1/3] ⚙️ Initializing Nawfal UI Kit configuration...
+[1/3] Initializing Nawfal UI Kit configuration...
   ✓ Created nawfal-ui.json configuration
   ✓ Created directory: /project/components/uikit
   ✓ Created lib/utils.ts (cn utility)
 
-[2/3] 📦 Checking required peer dependencies...
+[2/3] Checking required peer dependencies...
   Required: framer-motion, lucide-react, clsx, tailwind-merge
 
-[3/3] 🎉 Nawfal UI Kit successfully initialized!
+[3/3] Nawfal UI Kit successfully initialized.
 Run 'npx nawfal-ui add <component>' to install components.`,
 
     "npx nawfal-ui@latest add ai-reasoning-accordion": `==================================================
- 🚀 NAWFAL UI KIT ENTERPRISE CLI — v5.3.2
+ NAWFAL UI KIT CLI - v5.3.2
 ==================================================
 [+] Installing component: ai-reasoning-accordion...
   ✓ Downloaded standalone TSX source
   ✓ Verified TypeScript types (0 errors)
   ✓ Saved to: components/uikit/ai-reasoning-accordion.tsx
 
-Success! Import via:
+Success. Import via:
 import { AIReasoningAccordion } from "@/components/uikit/ai-reasoning-accordion";`,
 
     "npx nawfal-ui@latest list": `==================================================
@@ -156,13 +156,13 @@ export const springPresets = {
   return (
     <div className="flex w-full flex-col gap-6 text-neutral-900 dark:text-neutral-100">
 
-      {/* ─── Hero Documentation Banner ───────────────────────────────────────── */}
-      <section className="relative overflow-hidden rounded-xl border border-neutral-200 bg-white/80 backdrop-blur-md p-6 dark:border-neutral-800 dark:bg-neutral-950/80 shadow-xs">
+      {/* Hero Documentation Banner */}
+      <section className="relative overflow-hidden rounded-xl border border-neutral-200 bg-white p-6 dark:border-neutral-800 dark:bg-neutral-950">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-neutral-500 dark:text-neutral-400">
-              <BookOpen className="h-3.5 w-3.5 text-neutral-700 dark:text-neutral-300" />
-              <span>TECHNICAL DOCUMENTATION SUITE</span>
+            <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-neutral-600 dark:text-neutral-400">
+              <BookOpen aria-hidden="true" className="h-3.5 w-3.5 text-neutral-700 dark:text-neutral-300" />
+              <span>TECHNICAL DOCUMENTATION</span>
               <span className="rounded border border-neutral-200 bg-neutral-100 px-2 py-0.5 text-neutral-700 dark:border-neutral-800 dark:bg-black dark:text-neutral-300 font-semibold">
                 v5.3.2 SPEC
               </span>
@@ -171,7 +171,7 @@ export const springPresets = {
               Nawfal UI Developer Documentation
             </h2>
             <p className="mt-1 max-w-2xl text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
-              Complete technical reference for Nawfal UI — architectural design philosophy, CLI specifications, monochromatic design tokens, helper utilities, and framework compatibility matrix.
+              Technical reference for Nawfal UI: component architecture, CLI commands, monochrome design tokens, helper utilities, and framework compatibility.
             </p>
           </div>
 
@@ -228,7 +228,7 @@ export const springPresets = {
               {[
                 { title: "No Package Lock-in", desc: "No dependency on external compiled npm bundles. Edit any line of code directly." },
                 { title: "100% Type-Safe", desc: "Strict TypeScript interface definitions for every prop and event handler." },
-                { title: "Monochromatic Contrast", desc: "18.5:1 luminance contrast ratio meeting WCAG AAA accessibility standards." },
+                { title: "Monochromatic Contrast", desc: "High-contrast monochrome pairs checked against WCAG AA minimums in light and dark themes." },
                 { title: "Physics Motion", desc: "Smooth spring dynamics tuned with Framer Motion stiffness & damping." },
               ].map((item, i) => (
                 <div key={i} className="flex flex-col gap-1 rounded-lg border border-neutral-200 bg-neutral-50 p-4 dark:border-neutral-800 dark:bg-black">

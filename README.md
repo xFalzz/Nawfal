@@ -1,7 +1,7 @@
 <div align="center">
-  <h1>🚀 Nawfal UI Kit</h1>
-  <p><b>Enterprise Monochromatic UI Library & Multi-Framework CLI Engine</b></p>
-  <p><i>56+ source-owned, production-ready primitives for Next.js 15, React 19, Vue 3, HTML5, and modern web applications.</i></p>
+  <h1>Nawfal UI Kit</h1>
+  <p><b>Monochrome UI Component Library &amp; Multi-Framework CLI</b></p>
+  <p><i>56 source-owned components for Next.js, React, Vue 3, and HTML5.</i></p>
 
   <p>
     <a href="https://www.npmjs.com/package/nawfal-ui"><img src="https://img.shields.io/npm/v/nawfal-ui?style=for-the-badge&color=000000&label=NPM%20Version" alt="npm version" /></a>
@@ -13,14 +13,14 @@
 
 ---
 
-### ✨ Why Nawfal UI?
+### Why Nawfal UI?
 
-Unlike traditional component libraries that lock you into compiled npm wrappers, **Nawfal UI** delivers **source-owned code** directly into your repository. You retain 100% control over every animation, styling token, and prop.
+Unlike component libraries that lock you into compiled npm wrappers, **Nawfal UI** copies **source-owned code** directly into your repository so you control every animation, token, and prop.
 
-- 🖤 **Strict Monochromatic Precision**: Crafted on an obsidian, carbon, and zinc palette with mathematically enforced contrast (WCAG AAA compliant).
-- ⚛️ **Multi-Framework & Multi-Language**: Available in **React TypeScript (`.tsx`)**, **React JavaScript (`.jsx`)**, **Vue 3 SFC (`.vue`)**, and **Vanilla HTML5 (`.html`)**.
-- 🧠 **AI & Telemetry Specialization**: Pre-built AI reasoning accordions, voice orb visualizers, vector similarity matrices, edge latency monitors, and DAG commit flow trees.
-- ⚡ **Spring Physics Engine**: Built with Framer Motion spring dynamics for buttery-smooth micro-interactions.
+- **Strict Monochrome Palette**: Obsidian, carbon, zinc, and paper surfaces checked for WCAG AA contrast in both themes.
+- **Multi-Framework & Multi-Language**: Available in **React TypeScript (`.tsx`)**, **React JavaScript (`.jsx`)**, **Vue 3 SFC (`.vue`)**, and **Vanilla HTML5 (`.html`)**.
+- **AI & Telemetry Components**: Reasoning accordions, audio visualizers, vector similarity previews, latency monitors, and DAG commit graphs.
+- **Spring Physics Motion**: Built with Framer Motion spring dynamics for responsive micro-interactions.
 
 ---
 

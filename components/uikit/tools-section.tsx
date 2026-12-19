@@ -101,7 +101,7 @@ export function ToolsSection() {
       const l2 = luminance(bgColor);
       const ratio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
       return ratio.toFixed(1);
-    } catch { return "—"; }
+    } catch { return "-"; }
   })();
 
   const wcagPass = parseFloat(contrastRatio) >= 4.5;

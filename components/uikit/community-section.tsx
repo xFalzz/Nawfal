@@ -168,44 +168,15 @@ function smartSanitizeProfanity(text: string): { sanitizedText: string; hasProfa
   return { sanitizedText, hasProfanity };
 }
 
-// Static reference dates so default items always display consistent past relative times
-const DEFAULT_FEEDBACKS = [
-  {
-    name: "Rian Hidayat",
-    role: "Fullstack Engineer",
-    text: "The AI RAG Vector Search and Hardware Keypress Tracker are total game changers! 100% complete source code snippets work flawlessly in production.",
-    rawDate: "2026-08-07T08:30:00Z", // 2 hours ago
-    avatar: "RH",
-  },
-  {
-    name: "Alex Rivera",
-    role: "Frontend Specialist @ Vercel Ecosystem",
-    text: "Love the 56 component collection. The unclipped viewports and full TSX previews make it incredibly developer-friendly. The spring physics are buttery smooth.",
-    rawDate: "2026-08-07T05:00:00Z", // 5 hours ago
-    avatar: "AR",
-  },
-  {
-    name: "Devi Permata",
-    role: "UI/UX Architect",
-    text: "The Spotify Music suite and AI Vision inspector add incredible personality without feeling AI-generated. The monochromatic design system is genuinely elegant.",
-    rawDate: "2026-08-06T14:00:00Z", // Yesterday
-    avatar: "DP",
-  },
-  {
-    name: "Marcus Chen",
-    role: "CTO @ TechStartup",
-    text: "Migrated our entire dashboard to Nawfal UI. Source-owned components mean zero npm dependency conflicts. The CLI installation is seamless.",
-    rawDate: "2026-08-05T10:00:00Z", // 2 days ago
-    avatar: "MC",
-  },
-  {
-    name: "Sari Nurhayati",
-    role: "Senior React Engineer",
-    text: "The WCAG AAA compliance out of the box is impressive. We passed our accessibility audit with flying colors using Nawfal UI components.",
-    rawDate: "2026-08-04T09:00:00Z", // 3 days ago
-    avatar: "SN",
-  },
-];
+// Empty default state: only real Firestore / user-submitted reviews are displayed
+const DEFAULT_FEEDBACKS: Array<{
+  id?: string;
+  name: string;
+  role: string;
+  text: string;
+  rawDate: Date | string;
+  avatar: string;
+}> = [];
 
 export function CommunitySection() {
   const { toast } = useToast();
@@ -244,7 +215,9 @@ export function CommunitySection() {
       });
   }, []);
 
-  const [feedbacks, setFeedbacks] = useState<any[]>(DEFAULT_FEEDBACKS);
+  const [feedbacks, setFeedbacks] = useState<typeof DEFAULT_FEEDBACKS>([]);
+  const [isLoadingFeedbacks, setIsLoadingFeedbacks] = useState(true);
+  const [feedbackError, setFeedbackError] = useState<string | null>(null);
 
   // Live timestamp ticker: Updates relative timestamps every 15 seconds
   useEffect(() => {
@@ -254,7 +227,7 @@ export function CommunitySection() {
     return () => clearInterval(timer);
   }, []);
 
-  // 🌐 Real-time Firebase Firestore Global Synchronization
+  // Real-time Firebase Firestore Global Synchronization
   useEffect(() => {
     let unsubscribe = () => {};
     try {
@@ -267,11 +240,11 @@ export function CommunitySection() {
       unsubscribe = onSnapshot(
         q,
         (snapshot) => {
-          const liveItems: any[] = [];
+          const liveItems: typeof DEFAULT_FEEDBACKS = [];
           snapshot.forEach((doc) => {
             const data = doc.data();
-            
-            let dateObj: any = new Date();
+
+            let dateObj: Date = new Date();
             if (data.createdAt?.toDate) {
               dateObj = data.createdAt.toDate();
             } else if (data.createdAt?.seconds) {
@@ -288,18 +261,22 @@ export function CommunitySection() {
             });
           });
 
-          if (liveItems.length > 0) {
-            setFeedbacks([...liveItems, ...DEFAULT_FEEDBACKS]);
-          }
+          setFeedbacks(liveItems);
+          setFeedbackError(null);
+          setIsLoadingFeedbacks(false);
         },
         (err) => {
           console.warn("Firestore snapshot connection issue, fallback to local storage:", err);
+          setFeedbackError("Live cloud sync is currently unavailable. Showing locally cached reviews.");
           loadLocalStorageFeedbacks();
+          setIsLoadingFeedbacks(false);
         }
       );
     } catch (err) {
       console.warn("Firestore unavailable, using fallback cache");
+      setFeedbackError("Live cloud sync is currently unavailable. Showing locally cached reviews.");
       loadLocalStorageFeedbacks();
+      setIsLoadingFeedbacks(false);
     }
 
     return () => unsubscribe();
@@ -328,22 +305,22 @@ export function CommunitySection() {
     }
   };
 
-  // 100% Real Factual GitHub Metrics
+  // Real Factual GitHub Metrics
   const stats = [
-    { label: "Community Rating", value: "4.9 / 5.0", icon: CheckCircle2 },
     { label: "GitHub Stars", value: realGithubStats.stars, icon: TrendingUp },
+    { label: "GitHub Forks", value: realGithubStats.forks, icon: CheckCircle2 },
     { label: "Components Total", value: realGithubStats.components, icon: Code2 },
     { label: "License & Access", value: realGithubStats.openSource, icon: Globe },
   ];
 
   const changelog = [
-    { version: "v5.3.2", date: "Aug 2026", changes: "Synchronized dedicated enterprise package documentation for NPM, multi-framework installation guides, and full monochromatic tokens" },
-    { version: "v5.3.0", date: "Aug 2026", changes: "Added 8 Enterprise Innovations: AI Reasoning Accordion, Voice Orb Visualizer, Spotlight Bento, Border Beam, macOS Spring Dock, Edge Latency Matrix, Git DAG Graph, and Vinyl Record Player" },
-    { version: "v5.2.0", date: "Aug 2026", changes: "Added NextGen CLI installer (npx nawfal-ui@latest), Design Studio Workbench, 16 interactive studio items, and theme-adaptive design system" },
-    { version: "v5.1.0", date: "Jul 2026", changes: "AI Vision Inspector, Neural Voice AI spectrum component, dark/light mode contrast refinements" },
-    { version: "v5.0.0", date: "Jun 2026", changes: "Major architectural redesign — monochromatic v2 scale, Framer Motion spring physics engine, 48 component milestone" },
-    { version: "v4.4.0", date: "May 2026", changes: "Audio architecture suite, Spotify player, vinyl controller, waveform visualizer" },
-    { version: "v4.0.0", date: "Apr 2026", changes: "Initial public open-source release with 32 enterprise primitives" },
+    { version: "v5.3.2", date: "Aug 2026", changes: "Synchronized package documentation for NPM, multi-framework installation guides, and monochrome tokens" },
+    { version: "v5.3.0", date: "Aug 2026", changes: "Added 8 interactive components: AI Reasoning Accordion, Voice Orb Visualizer, Spotlight Bento, Border Beam, macOS Spring Dock, Edge Latency Matrix, Git DAG Graph, and Vinyl Record Player" },
+    { version: "v5.2.0", date: "Aug 2026", changes: "Added CLI installer (npx nawfal-ui@latest), Design Studio Workbench, 16 interactive studio items, and theme-adaptive tokens" },
+    { version: "v5.1.0", date: "Jul 2026", changes: "AI Vision Inspector, Neural Voice spectrum component, dark and light mode contrast updates" },
+    { version: "v5.0.0", date: "Jun 2026", changes: "Architectural redesign with monochrome v2 scale, Framer Motion spring physics, and 48 component milestone" },
+    { version: "v4.4.0", date: "May 2026", changes: "Audio component suite, Spotify player, vinyl controller, waveform visualizer" },
+    { version: "v4.0.0", date: "Apr 2026", changes: "Initial public open-source release with 32 components" },
   ];
 
   const handleSubmitFeedback = async (e: React.FormEvent) => {
@@ -353,8 +330,8 @@ export function CommunitySection() {
     // 1. Smart Gambling / Slot Content Blocker (Full & Abbreviated)
     if (isSmartGambling(message) || isSmartGambling(name) || isSmartGambling(role)) {
       toast({
-        title: "Submission Blocked ⛔",
-        description: "Your message contains prohibited gambling / slot keywords or abbreviations and was automatically rejected.",
+        title: "Submission blocked",
+        description: "Your message contains prohibited gambling or spam keywords and was rejected.",
         variant: "destructive",
       });
       return;
@@ -373,13 +350,13 @@ export function CommunitySection() {
 
     if (messageCheck.hasProfanity || nameCheck.hasProfanity || roleCheck.hasProfanity) {
       toast({
-        title: "Content Auto-Censored 🛡️",
-        description: "Profanity, vulgar words, or shorthands in your feedback were automatically censored (***).",
+        title: "Content moderated",
+        description: "Profanity in your feedback was automatically masked before publishing.",
       });
     } else {
       toast({
-        title: "Feedback Published Globally! 🎉",
-        description: "Your review is now public and visible to ALL visitors globally in real time.",
+        title: "Feedback published",
+        description: "Your review is now live and visible to visitors.",
       });
     }
 
@@ -431,7 +408,7 @@ export function CommunitySection() {
             Nawfal UI Community Hub
           </h2>
           <p className="mt-1 text-xs text-neutral-600 dark:text-neutral-400 max-w-xl">
-            Join the growing community of developers building premium React applications with Nawfal UI&apos;s 56 enterprise-grade components.
+            Browse real GitHub metrics, release history, and public developer notes for Nawfal UI&apos;s 56 source-owned components.
           </p>
         </div>
 
@@ -483,35 +460,55 @@ export function CommunitySection() {
           </div>
 
           <div className="flex flex-col gap-3 max-h-[580px] overflow-y-auto pr-2 scrollbar-thin scrollbar-thumb-neutral-300 dark:scrollbar-thumb-neutral-800">
-            {feedbacks.map((f, idx) => (
-              <div
-                key={idx}
-                className="flex flex-col gap-2 rounded-xl border border-neutral-200 bg-white p-4 dark:border-neutral-800 dark:bg-neutral-950 font-sans shadow-xs transition-all hover:border-neutral-300 dark:hover:border-neutral-700"
-              >
-                <div className="flex items-start justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <div className="flex h-8 w-8 items-center justify-center rounded-full bg-neutral-900 text-xs font-mono font-bold text-white dark:bg-white dark:text-black">
-                      {f.avatar}
-                    </div>
-                    <div>
-                      <h4 className="text-xs font-bold text-neutral-900 dark:text-white leading-tight">
-                        {f.name}
-                      </h4>
-                      <span className="text-[10px] text-neutral-500 font-mono">
-                        {f.role}
-                      </span>
-                    </div>
-                  </div>
-                  <span className="font-mono text-[10px] text-neutral-400 shrink-0 flex items-center gap-1">
-                    <Cloud className="h-3 w-3 text-emerald-500" />
-                    {formatRelativeTime(f.rawDate)}
-                  </span>
-                </div>
-                <p className="text-xs text-neutral-700 dark:text-neutral-300 leading-relaxed font-mono">
-                  &ldquo;{f.text}&rdquo;
+            {feedbackError && (
+              <div role="status" className="rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs text-neutral-800 dark:text-neutral-200">
+                {feedbackError}
+              </div>
+            )}
+            {isLoadingFeedbacks ? (
+              <div className="rounded-xl border border-neutral-200 bg-white p-6 text-center font-mono text-xs text-neutral-600 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-400">
+                Loading public reviews from Firestore...
+              </div>
+            ) : feedbacks.length === 0 ? (
+              <div className="rounded-xl border border-dashed border-neutral-300 bg-white p-8 text-center dark:border-neutral-800 dark:bg-neutral-950">
+                <p className="text-sm font-semibold text-neutral-900 dark:text-white">
+                  No public reviews yet
+                </p>
+                <p className="mt-1 text-xs text-neutral-600 dark:text-neutral-400">
+                  Only real visitor submissions from Firestore are displayed here. Use the form on the right to post the first review.
                 </p>
               </div>
-            ))}
+            ) : (
+              feedbacks.map((f, idx) => (
+                <div
+                  key={f.id || idx}
+                  className="flex flex-col gap-2 rounded-xl border border-neutral-200 bg-white p-4 dark:border-neutral-800 dark:bg-neutral-950 font-sans shadow-xs transition-all hover:border-neutral-300 dark:hover:border-neutral-700"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-center gap-3">
+                      <div className="flex h-8 w-8 items-center justify-center rounded-full bg-neutral-900 text-xs font-mono font-bold text-white dark:bg-white dark:text-black">
+                        {f.avatar}
+                      </div>
+                      <div>
+                        <h4 className="text-xs font-bold text-neutral-900 dark:text-white leading-tight">
+                          {f.name}
+                        </h4>
+                        <span className="text-[10px] text-neutral-600 dark:text-neutral-400 font-mono">
+                          {f.role}
+                        </span>
+                      </div>
+                    </div>
+                    <span className="font-mono text-[10px] text-neutral-500 dark:text-neutral-400 shrink-0 flex items-center gap-1">
+                      <Cloud aria-hidden="true" className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />
+                      {formatRelativeTime(f.rawDate)}
+                    </span>
+                  </div>
+                  <p className="text-xs text-neutral-700 dark:text-neutral-300 leading-relaxed font-mono">
+                    &ldquo;{f.text}&rdquo;
+                  </p>
+                </div>
+              ))
+            )}
           </div>
         </div>
 
@@ -520,60 +517,63 @@ export function CommunitySection() {
 
           {/* Submit Feedback Form */}
           <div className="flex flex-col gap-3 rounded-xl border border-neutral-200 bg-white p-5 dark:border-neutral-800 dark:bg-neutral-950 font-mono text-xs shadow-xs">
-            <div className="flex items-center justify-between border-b border-neutral-200 pb-2.5 dark:border-neutral-800 font-bold uppercase tracking-wider text-neutral-500">
+            <div className="flex items-center justify-between border-b border-neutral-200 pb-2.5 dark:border-neutral-800 font-bold uppercase tracking-wider text-neutral-600 dark:text-neutral-400">
               <span className="flex items-center gap-2">
-                <Send className="h-3.5 w-3.5" />
+                <Send aria-hidden="true" className="h-3.5 w-3.5" />
                 <span>Share Public Feedback</span>
               </span>
-              <span className="text-[9px] text-emerald-500 flex items-center gap-0.5 font-bold">
-                <ShieldCheck className="h-3 w-3" /> Factual Data
+              <span className="text-[9px] text-emerald-600 dark:text-emerald-400 flex items-center gap-0.5 font-bold">
+                <ShieldCheck aria-hidden="true" className="h-3 w-3" /> Live Sync
               </span>
             </div>
 
             <form onSubmit={handleSubmitFeedback} className="flex flex-col gap-3">
               <div>
-                <label className="mb-1 block text-[10px] font-bold uppercase text-neutral-500">Your Name</label>
+                <label htmlFor="community-name" className="mb-1 block text-[10px] font-bold uppercase text-neutral-600 dark:text-neutral-400">Your Name</label>
                 <input
+                  id="community-name"
                   type="text"
-                  placeholder="e.g. Nawfal Irfan"
+                  placeholder="Your Name"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   disabled={isSubmitting}
-                  className="w-full rounded-lg border border-neutral-300 bg-neutral-50 px-3 py-1.5 text-xs text-neutral-900 dark:border-neutral-800 dark:bg-black dark:text-white outline-none focus:border-neutral-500 disabled:opacity-50"
+                  className="min-h-[40px] w-full rounded-lg border border-neutral-300 bg-neutral-50 px-3 py-1.5 text-xs text-neutral-900 dark:border-neutral-800 dark:bg-black dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
                 />
               </div>
 
               <div>
-                <label className="mb-1 block text-[10px] font-bold uppercase text-neutral-500">Role / Company (Optional)</label>
+                <label htmlFor="community-role" className="mb-1 block text-[10px] font-bold uppercase text-neutral-600 dark:text-neutral-400">Role / Team (Optional)</label>
                 <input
+                  id="community-role"
                   type="text"
-                  placeholder="e.g. Fullstack Developer"
+                  placeholder="Frontend Engineer"
                   value={role}
                   onChange={(e) => setRole(e.target.value)}
                   disabled={isSubmitting}
-                  className="w-full rounded-lg border border-neutral-300 bg-neutral-50 px-3 py-1.5 text-xs text-neutral-900 dark:border-neutral-800 dark:bg-black dark:text-white outline-none focus:border-neutral-500 disabled:opacity-50"
+                  className="min-h-[40px] w-full rounded-lg border border-neutral-300 bg-neutral-50 px-3 py-1.5 text-xs text-neutral-900 dark:border-neutral-800 dark:bg-black dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
                 />
               </div>
 
               <div>
-                <label className="mb-1 block text-[10px] font-bold uppercase text-neutral-500">Feedback / Review</label>
+                <label htmlFor="community-message" className="mb-1 block text-[10px] font-bold uppercase text-neutral-600 dark:text-neutral-400">Feedback / Review</label>
                 <textarea
+                  id="community-message"
                   rows={3}
-                  placeholder="Tell us what you think of Nawfal UI..."
+                  placeholder="Share specific feedback on Nawfal UI..."
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   disabled={isSubmitting}
-                  className="w-full rounded-lg border border-neutral-300 bg-neutral-50 px-3 py-1.5 text-xs text-neutral-900 dark:border-neutral-800 dark:bg-black dark:text-white outline-none focus:border-neutral-500 disabled:opacity-50"
+                  className="w-full rounded-lg border border-neutral-300 bg-neutral-50 px-3 py-2 text-xs text-neutral-900 dark:border-neutral-800 dark:bg-black dark:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={isSubmitting || !name.trim() || !message.trim()}
-                className="mt-1 flex items-center justify-center gap-1.5 rounded-lg border border-neutral-900 bg-neutral-900 py-2 font-bold text-white dark:border-neutral-100 dark:bg-neutral-100 dark:text-black hover:opacity-90 transition-all shadow-xs disabled:opacity-50"
+                className="mt-1 flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg border border-neutral-900 bg-neutral-900 py-2 font-bold text-white dark:border-neutral-100 dark:bg-neutral-100 dark:text-black hover:opacity-90 transition-all shadow-xs disabled:opacity-50"
               >
-                <Send className="h-3.5 w-3.5" />
-                <span>{isSubmitting ? "Publishing to Cloud..." : "Post Review Globally"}</span>
+                <Send aria-hidden="true" className="h-3.5 w-3.5" />
+                <span>{isSubmitting ? "Publishing..." : "Post Review"}</span>
               </button>
               <div className="flex items-center gap-1 text-[9px] text-neutral-400">
                 <ShieldAlert className="h-3 w-3 text-amber-500 shrink-0" />

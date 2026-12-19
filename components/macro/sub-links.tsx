@@ -2,62 +2,69 @@ import Link from "next/link";
 
 import {
   FileText,
-  Link2,
-  Heart,
-  Zap,
+  Layers,
+  Code2,
   MessageSquare,
 } from "lucide-react";
 
 const SubLinks = () => {
   return (
-    <div className="anim mt-4 grid h-fit w-full grid-cols-2 items-center justify-between border-y md:mt-8 md:flex lg:mt-12">
+    <div className="anim mt-4 grid h-fit w-full grid-cols-2 items-center border-y md:mt-8 md:grid-cols-4 lg:mt-12">
       <Link
-        href={"https://github.com/xFalzz"}
+        href="https://github.com/xFalzz"
         target="_blank"
-        className="md:pad-l anim group col-span-1 flex h-fit w-full items-center justify-center gap-x-2 py-4 font-medium transition-all duration-200 ease-in-out hover:w-full hover:bg-muted md:w-1/2"
+        rel="noopener noreferrer"
+        className="anim group col-span-1 flex min-h-[48px] w-full items-center justify-center gap-x-2 px-4 py-3.5 font-medium transition-colors duration-200 hover:bg-muted"
       >
-        <Zap
+        <Code2
           size={14}
-          className="anim delay-100 text-muted-foreground fill-transparent group-hover:text-yellow-400 group-hover:fill-yellow-400"
+          aria-hidden="true"
+          className="text-muted-foreground transition-colors group-hover:text-foreground"
         />
-        <p className="text-center text-xs font-medium text-muted-foreground anim group-hover:text-foreground">
-          Starter
-        </p>
+        <span className="text-center text-xs font-medium text-muted-foreground transition-colors group-hover:text-foreground">
+          GitHub
+        </span>
       </Link>
       <Link
-        href={
-          "https://drive.google.com/file/d/1EPzMt7K0beqd4LdEFN91OCAyxHGEUOje/view?usp=drive_link"
-        }
+        href="https://drive.google.com/file/d/1EPzMt7K0beqd4LdEFN91OCAyxHGEUOje/view?usp=drive_link"
         target="_blank"
-        className="anim group col-span-1 flex h-fit w-full items-center justify-center gap-x-2 border-l py-4 font-medium transition-all duration-200 ease-in-out hover:w-full hover:bg-muted md:w-1/2"
+        rel="noopener noreferrer"
+        className="anim group col-span-1 flex min-h-[48px] w-full items-center justify-center gap-x-2 border-l px-4 py-3.5 font-medium transition-colors duration-200 hover:bg-muted"
       >
         <FileText
           size={14}
-          className="anim delay-100 text-muted-foreground fill-transparent group-hover:text-rose-500"
+          aria-hidden="true"
+          className="text-muted-foreground transition-colors group-hover:text-foreground"
         />
-        <p className="text-center text-xs font-medium text-muted-foreground anim group-hover:text-foreground">
+        <span className="text-center text-xs font-medium text-muted-foreground transition-colors group-hover:text-foreground">
           Resume
-        </p>
+        </span>
       </Link>
       <Link
-        href={"/chat"}
-        className="anim group col-span-1 flex h-fit w-full items-center justify-center gap-x-2 border-t py-4 font-medium transition-all duration-200 ease-in-out hover:w-full hover:bg-muted md:w-1/2 md:border-l md:border-t-0"
+        href="/chat"
+        className="anim group col-span-1 flex min-h-[48px] w-full items-center justify-center gap-x-2 border-t px-4 py-3.5 font-medium transition-colors duration-200 hover:bg-muted md:border-l md:border-t-0"
       >
         <MessageSquare
           size={14}
-          className="anim delay-100 text-muted-foreground fill-transparent group-hover:text-foreground"
+          aria-hidden="true"
+          className="text-muted-foreground transition-colors group-hover:text-foreground"
         />
-        <p className="text-center text-xs font-medium text-muted-foreground anim group-hover:text-foreground">Chat</p>
+        <span className="text-center text-xs font-medium text-muted-foreground transition-colors group-hover:text-foreground">
+          AI Chat
+        </span>
       </Link>
       <Link
-        href={"https://nawfal.site/"}
-        className="md:pad-r anim group col-span-1 flex h-fit w-full items-center justify-center gap-x-2 border-l border-t py-4 font-medium transition-all duration-200 ease-in-out hover:w-full hover:bg-muted md:w-1/2 md:border-t-0"
+        href="/components"
+        className="anim group col-span-1 flex min-h-[48px] w-full items-center justify-center gap-x-2 border-l border-t px-4 py-3.5 font-medium transition-colors duration-200 hover:bg-muted md:border-t-0"
       >
-        <Link2
+        <Layers
           size={14}
-          className="anim delay-100 text-muted-foreground fill-transparent group-hover:text-sky-500"
+          aria-hidden="true"
+          className="text-muted-foreground transition-colors group-hover:text-foreground"
         />
-        <p className="text-center text-xs font-medium text-muted-foreground anim group-hover:text-foreground">Link</p>
+        <span className="text-center text-xs font-medium text-muted-foreground transition-colors group-hover:text-foreground">
+          UI Kit
+        </span>
       </Link>
     </div>
   );

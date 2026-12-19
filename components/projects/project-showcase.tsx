@@ -55,28 +55,35 @@ export function ProjectShowcase({ projects }: ProjectShowcaseProps) {
       {/* Filter & Search Bar Controls */}
       <div className="pad-x flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         {/* Category Tabs */}
-        <div className="flex flex-wrap items-center gap-1.5 rounded-xl border border-border/60 bg-popover/50 p-1.5 backdrop-blur-md">
+        <div
+          role="tablist"
+          aria-label="Filter projects by category"
+          className="flex flex-wrap items-center gap-1.5 rounded-xl border border-border bg-popover p-1.5"
+        >
           {CATEGORIES.map((cat) => {
             const Icon = cat.icon;
             const isActive = activeCategory === cat.id;
             return (
               <button
                 key={cat.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
                 onClick={() => setActiveCategory(cat.id)}
-                className={`relative flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-all ${
+                className={`relative flex min-h-[40px] items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-medium transition-colors ${
                   isActive
                     ? "text-primary-foreground font-semibold"
-                    : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
+                    : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
                 }`}
               >
                 {isActive && (
                   <motion.div
                     layoutId="activeCategoryIndicator"
                     className="absolute inset-0 rounded-lg bg-primary"
-                    transition={{ type: "spring", bounce: 0.2, duration: 0.4 }}
+                    transition={{ type: "spring", bounce: 0.2, duration: 0.35 }}
                   />
                 )}
-                <Icon className="relative z-10 h-3.5 w-3.5" />
+                <Icon aria-hidden="true" className="relative z-10 h-3.5 w-3.5" />
                 <span className="relative z-10">{cat.label}</span>
               </button>
             );
@@ -86,13 +93,14 @@ export function ProjectShowcase({ projects }: ProjectShowcaseProps) {
         {/* Search Input & Counter */}
         <div className="flex items-center gap-2">
           <div className="relative flex-1 md:w-64">
-            <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
+            <Search aria-hidden="true" className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
             <input
-              type="text"
+              type="search"
+              aria-label="Search projects by stack or title"
               placeholder="Search stack, title..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full rounded-lg border border-border bg-popover/60 pl-8 pr-3 py-1.5 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary"
+              className="min-h-[40px] w-full rounded-lg border border-border bg-popover pl-8 pr-3 py-2 text-xs text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             />
           </div>
           <span className="rounded-md border border-border bg-muted/40 px-2.5 py-1 text-xs font-mono text-muted-foreground shrink-0">

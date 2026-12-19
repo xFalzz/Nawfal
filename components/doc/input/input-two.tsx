@@ -4,7 +4,7 @@ const InputTwo = () => {
       <input
         type="text"
         name="input"
-        className="border-1 anim peer block w-full appearance-none rounded-md border bg-background px-3 py-2 text-foreground autofill:bg-transparent focus:border-primary focus:outline-none focus:ring-0"
+        className="border-1 anim peer block w-full appearance-none rounded-md border bg-background px-3 py-2 text-foreground autofill:bg-transparent focus-visible:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         placeholder=" "
       />
       <label

@@ -90,7 +90,7 @@ import {
   LiveFpsPerformanceMonitor,
 } from "@/components/uikit/imaginative-components";
 
-// Suite 6: NextGen Cutting-Edge Innovations
+// Suite 6: Advanced Interactive Components
 import {
   AINeuralVoiceSpectrum,
   QuantumParticleMatrix,
@@ -978,12 +978,12 @@ export function PhysicalKeyboardTracker() {
       name: "Magnetic Button",
       category: "Kinetic Motion & Physics",
       description: "Physics spring button magnetizing to cursor glare.",
-      component: <MagneticButton>Explore Motion</MagneticButton>,
+      component: <MagneticButton>Test Spring Physics</MagneticButton>,
       codeSnippet: `import { motion } from "framer-motion";
 import { useState, useRef } from "react";
 import { ArrowUpRight } from "lucide-react";
 
-export function MagneticButton({ children = "Explore Motion" }) {
+export function MagneticButton({ children = "Test Spring Physics" }) {
   const ref = useRef(null);
   const [position, setPosition] = useState({ x: 0, y: 0 });
 
@@ -1528,10 +1528,10 @@ export function SpotlightBentoGrid() {
 export function BorderBeamCard() {
   return (
     <div className="relative w-full max-w-[320px] overflow-hidden rounded-xl bg-neutral-950 p-[1.5px] font-mono text-[11px] text-white">
-      <motion.div animate={{ rotate: 360 }} transition={{ duration: 3.5, repeat: Infinity, ease: "linear" }} className="absolute -inset-[100%] bg-[conic-gradient(from_0deg,transparent_0deg,transparent_280deg,#38bdf8_320deg,#a855f7_360deg)]" />
+      <motion.div animate={{ rotate: 360 }} transition={{ duration: 3.5, repeat: Infinity, ease: "linear" }} className="absolute -inset-[100%] bg-[conic-gradient(from_0deg,transparent_0deg,transparent_280deg,#a3a3a3_320deg,#ffffff_360deg)]" />
       <div className="relative z-10 flex flex-col gap-2 rounded-[10px] bg-neutral-950 p-4">
-        <span className="font-bold text-sky-400">BORDER_BEAM_v2</span>
-        <p className="text-[10px] text-neutral-300">Conic-gradient continuous perimeter tracing.</p>
+        <span className="font-bold text-white">BORDER_BEAM_v2</span>
+        <p className="text-[10px] text-neutral-300">Monochrome conic-gradient perimeter tracing.</p>
       </div>
     </div>
   );
@@ -1656,29 +1656,33 @@ export function VinylDiscPlayer() {
               <span className="rounded border border-neutral-200 bg-neutral-100 px-2 py-0.5 font-mono text-[9px] uppercase text-neutral-700 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-300 sm:text-[10px]">
                 v5.3.2 Enterprise Edition
               </span>
-              <span className="flex items-center gap-1 font-mono text-[9px] text-emerald-600 dark:text-emerald-400 sm:text-[10px]">
-                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500 dark:bg-emerald-400 animate-pulse" /> {uikitComponents.length} Components Verified
+              <span className="flex items-center gap-1 font-mono text-[9px] text-emerald-700 dark:text-emerald-400 sm:text-[10px]">
+                <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-600 dark:bg-emerald-400" /> {uikitComponents.length} Components Verified
               </span>
             </div>
             <h1 className="mt-2 text-xl font-extrabold tracking-tight text-neutral-900 dark:text-white sm:text-2xl md:text-3xl">
               Nawfal UI Kit
             </h1>
             <p className="mt-1 text-[11px] text-neutral-600 dark:text-neutral-400 max-w-xl sm:text-xs">
-              Production-grade monochromatic component architecture featuring authoritative taxonomy, AI RAG engines, audio media suites, and full source code specs.
+              Source-owned monochrome component collection with interactive AI workflows, audio interfaces, telemetry layouts, and copyable TSX/JSX/Vue/HTML code.
             </p>
           </div>
 
           {/* CLI Copy Bar */}
-          <div 
+          <button
+            type="button"
             onClick={handleCopyCli}
-            className="group flex w-full cursor-pointer items-center gap-2 rounded-lg border border-neutral-200 bg-neutral-50 px-3 py-2 font-mono text-[11px] text-neutral-800 transition-all hover:border-neutral-400 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-300 dark:hover:border-neutral-600 sm:w-auto sm:gap-3 sm:px-3.5 sm:text-xs"
+            aria-label="Copy CLI command npx nawfal-ui@latest init"
+            className="group flex min-h-[44px] w-full items-center justify-between gap-2 rounded-lg border border-neutral-200 bg-neutral-50 px-3 py-2 font-mono text-[11px] text-neutral-800 transition-colors hover:border-neutral-400 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-300 dark:hover:border-neutral-600 sm:w-auto sm:gap-3 sm:px-3.5 sm:text-xs"
           >
-            <Terminal className="h-3.5 w-3.5 shrink-0 text-neutral-500 dark:text-neutral-400 sm:h-4 sm:w-4" />
-            <span className="truncate">npx nawfal-ui@latest init</span>
-            <button className="shrink-0 rounded border border-neutral-300 bg-neutral-200 p-1 text-neutral-700 hover:text-black dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-300 dark:hover:text-white">
+            <span className="flex min-w-0 items-center gap-2">
+              <Terminal aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-neutral-500 dark:text-neutral-400 sm:h-4 sm:w-4" />
+              <span className="truncate">npx nawfal-ui@latest init</span>
+            </span>
+            <span aria-hidden="true" className="shrink-0 rounded border border-neutral-300 bg-neutral-200 p-1 text-neutral-700 group-hover:text-black dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-300 dark:group-hover:text-white">
               {copiedCli ? <Check className="h-3 w-3 text-emerald-600 dark:text-emerald-400" /> : <Copy className="h-3 w-3" />}
-            </button>
-          </div>
+            </span>
+          </button>
         </div>
       </section>
 
@@ -1852,13 +1856,14 @@ export function VinylDiscPlayer() {
 
               {/* Search Input */}
               <div className="relative w-full shrink-0 sm:w-44 md:w-48">
-                <Search className="absolute left-2.5 top-1/2 h-3 w-3 -translate-y-1/2 text-neutral-400" />
+                <Search aria-hidden="true" className="absolute left-2.5 top-1/2 h-3 w-3 -translate-y-1/2 text-neutral-500" />
                 <input
-                  type="text"
+                  type="search"
+                  aria-label="Filter UI Kit components"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Filter components..."
-                  className="w-full rounded border border-neutral-300 bg-white py-1.5 pl-8 pr-2.5 text-xs text-neutral-900 outline-none focus:border-neutral-900 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-100 dark:focus:border-white sm:py-1"
+                  className="min-h-[36px] w-full rounded border border-neutral-300 bg-white py-1.5 pl-8 pr-2.5 text-xs text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-100 sm:py-1"
                 />
               </div>
             </div>

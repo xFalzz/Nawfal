@@ -128,17 +128,18 @@ export function GlobalCommandPalette() {
             className="relative w-full max-w-xl overflow-hidden rounded-2xl border border-neutral-300 bg-white font-sans text-xs shadow-2xl dark:border-neutral-800 dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100"
           >
             {/* Search Input Bar */}
-            <div className="flex items-center gap-3 border-b border-neutral-200 px-4 py-3.5 dark:border-neutral-800">
-              <Search className="h-4 w-4 shrink-0 text-neutral-400" />
+            <div className="flex items-center gap-3 border-b border-neutral-200 px-4 py-3.5 focus-within:bg-neutral-50 dark:border-neutral-800 dark:focus-within:bg-neutral-900/60">
+              <Search aria-hidden="true" className="h-4 w-4 shrink-0 text-neutral-500" />
               <input
-                type="text"
+                type="search"
+                aria-label="Search pages and commands"
                 autoFocus
                 placeholder="Navigate to page or search command..."
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                className="w-full bg-transparent text-xs sm:text-sm text-neutral-900 dark:text-white outline-none placeholder-neutral-400 font-mono"
+                className="w-full rounded-sm bg-transparent text-xs sm:text-sm text-neutral-900 dark:text-white placeholder-neutral-500 font-mono focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               />
-              <kbd className="rounded border border-neutral-200 bg-neutral-100 px-2 py-0.5 text-[10px] text-neutral-500 dark:border-neutral-800 dark:bg-neutral-900 font-mono shrink-0">
+              <kbd className="rounded border border-neutral-200 bg-neutral-100 px-2 py-0.5 text-[10px] text-neutral-600 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300 font-mono shrink-0">
                 ESC
               </kbd>
             </div>

@@ -77,70 +77,76 @@ export function AIReasoningAccordion() {
 
       {/* Synthesized Response Box */}
       <div className="mt-3 rounded-lg border border-neutral-800/60 bg-neutral-900/40 p-2.5 text-[10px] text-neutral-300">
-        <div className="flex items-center gap-1.5 text-violet-400 font-bold mb-1">
-          <CheckCircle2 className="h-3 w-3" /> Answer Generated
+        <div className="flex items-center justify-between gap-1.5 text-neutral-200 font-bold mb-1">
+          <span className="flex items-center gap-1.5">
+            <CheckCircle2 aria-hidden="true" className="h-3 w-3" /> Answer Generated
+          </span>
+          <span className="text-[8px] uppercase text-neutral-500">Demo sample</span>
         </div>
-        Optimal system throughput achieved at 14,200 req/s with 99.98% cache hit ratio.
+        Sample telemetry: 14,200 req/s simulated throughput with 99.98% mock cache hit ratio.
       </div>
     </div>
   );
 }
 
 // ============================================================================
-// 2. Gemini / Siri Interactive Voice Orb Visualizer
+// 2. Interactive Voice Orb Visualizer
 // ============================================================================
 export function VoiceOrbVisualizer() {
   const [isSpeaking, setIsSpeaking] = useState(true);
 
   return (
-    <div className="flex w-full max-w-[320px] flex-col items-center justify-between gap-3 rounded-xl border border-neutral-800 bg-neutral-950 p-4 font-mono text-[11px] text-white shadow-xl">
+    <div className="flex w-full max-w-[320px] flex-col items-center justify-between gap-3 rounded-xl border border-neutral-800 bg-neutral-950 p-4 font-mono text-[11px] text-white">
       <div className="flex w-full items-center justify-between border-b border-neutral-800/80 pb-2">
         <span className="flex items-center gap-1.5 font-bold uppercase tracking-wider text-neutral-300">
-          <Radio className="h-3.5 w-3.5 text-cyan-400 animate-pulse" /> Neural Audio Core
+          <Radio aria-hidden="true" className="h-3.5 w-3.5 text-neutral-300" /> Audio Visualizer
         </span>
-        <span className="rounded-full bg-cyan-500/10 px-2 py-0.5 text-[9px] font-semibold text-cyan-400">
+        <span className="rounded bg-neutral-900 border border-neutral-800 px-2 py-0.5 text-[9px] font-semibold text-neutral-200">
           {isSpeaking ? "LISTENING" : "STANDBY"}
         </span>
       </div>
 
-      {/* Multi-layered Pulsating Liquid Orb */}
-      <div
+      {/* Multi-layered Monochrome Orb */}
+      <button
+        type="button"
+        aria-pressed={isSpeaking}
+        aria-label={isSpeaking ? "Pause audio visualizer" : "Start audio visualizer"}
         onClick={() => setIsSpeaking(!isSpeaking)}
-        className="relative flex h-24 w-24 cursor-pointer items-center justify-center"
+        className="relative flex h-24 w-24 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
       >
-        {/* Layer 1: Outer Aurora Glow */}
+        {/* Layer 1: Outer Monochrome Ring */}
         <motion.div
           animate={{
-            scale: isSpeaking ? [1, 1.25, 1] : 1,
+            scale: isSpeaking ? [1, 1.18, 1] : 1,
             rotate: isSpeaking ? 360 : 0,
           }}
           transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
-          className="absolute inset-0 rounded-full bg-gradient-to-tr from-cyan-500/30 via-indigo-500/30 to-fuchsia-500/30 blur-md"
+          className="absolute inset-0 rounded-full bg-gradient-to-tr from-white/25 via-neutral-500/20 to-neutral-800/30 blur-sm"
         />
 
-        {/* Layer 2: Middle Kinetic Plasma */}
+        {/* Layer 2: Middle Kinetic Ring */}
         <motion.div
           animate={{
-            scale: isSpeaking ? [1.1, 0.95, 1.1] : 1,
+            scale: isSpeaking ? [1.08, 0.96, 1.08] : 1,
             rotate: isSpeaking ? -360 : 0,
           }}
           transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute inset-2 rounded-full bg-gradient-to-bl from-cyan-400 via-violet-500 to-pink-500 opacity-80 blur-[2px]"
+          className="absolute inset-2 rounded-full bg-gradient-to-bl from-white/50 via-neutral-400/40 to-neutral-700/50 opacity-80"
         />
 
         {/* Layer 3: Center Core Bubble */}
-        <div className="relative z-10 flex h-14 w-14 items-center justify-center rounded-full bg-neutral-950/90 shadow-inner border border-white/20 backdrop-blur-md">
-          <Mic className={`h-6 w-6 transition-colors ${isSpeaking ? "text-cyan-300 animate-pulse" : "text-neutral-500"}`} />
+        <div className="relative z-10 flex h-14 w-14 items-center justify-center rounded-full bg-neutral-950 border border-white/25">
+          <Mic aria-hidden="true" className={`h-6 w-6 transition-colors ${isSpeaking ? "text-white" : "text-neutral-500"}`} />
         </div>
-      </div>
+      </button>
 
-      <p className="text-[10px] text-neutral-400">Click orb to toggle live audio stream capture</p>
+      <p className="text-[10px] text-neutral-400">Click orb to toggle simulated audio state</p>
     </div>
   );
 }
 
 // ============================================================================
-// 3. Spotlight Cursor-Follow Bento Grid Card
+// 3. Spotlight Cursor-Follow Card
 // ============================================================================
 export function SpotlightBentoGrid() {
   const cardRef = useRef<HTMLDivElement>(null);
@@ -162,29 +168,29 @@ export function SpotlightBentoGrid() {
       onMouseMove={handleMouseMove}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className="relative w-full max-w-[320px] overflow-hidden rounded-xl border border-neutral-800 bg-neutral-950 p-4 font-mono text-[11px] text-white shadow-xl transition-all"
+      className="relative w-full max-w-[320px] overflow-hidden rounded-xl border border-neutral-800 bg-neutral-950 p-4 font-mono text-[11px] text-white transition-all"
     >
       {/* Spotlight Radial Light Beam */}
       <div
         className="pointer-events-none absolute -inset-px opacity-0 transition-opacity duration-300"
         style={{
           opacity: isHovered ? 1 : 0,
-          background: `radial-gradient(220px circle at ${mousePos.x}px ${mousePos.y}px, rgba(99, 102, 241, 0.18), transparent 80%)`,
+          background: `radial-gradient(220px circle at ${mousePos.x}px ${mousePos.y}px, rgba(255, 255, 255, 0.14), transparent 80%)`,
         }}
       />
 
       <div className="relative z-10 flex flex-col gap-2">
         <div className="flex items-center justify-between">
-          <span className="flex items-center gap-1.5 text-indigo-400 font-bold uppercase tracking-wider">
-            <Zap className="h-3.5 w-3.5" /> Spotlight Bento
+          <span className="flex items-center gap-1.5 text-neutral-100 font-bold uppercase tracking-wider">
+            <Zap aria-hidden="true" className="h-3.5 w-3.5" /> Spotlight Card
           </span>
           <span className="rounded bg-neutral-900 border border-neutral-800 px-1.5 py-0.5 text-[9px] text-neutral-400">
             x: {Math.round(mousePos.x)}px
           </span>
         </div>
-        <h4 className="text-xs font-semibold text-neutral-100">Dynamic Luminescence Physics</h4>
+        <h4 className="text-xs font-semibold text-neutral-100">Cursor-Tracked Luminescence</h4>
         <p className="text-[10px] leading-relaxed text-neutral-400">
-          Hardware-accelerated mathematical spotlight shader calculating localized light attenuation on mouse coordinate displacement.
+          Radial gradient spotlight that updates smoothly from pointer coordinates inside the card bounds.
         </p>
       </div>
     </div>
@@ -192,26 +198,26 @@ export function SpotlightBentoGrid() {
 }
 
 // ============================================================================
-// 4. Animated Border Beam Card
+// 4. Animated Border Beam Card (Monochrome)
 // ============================================================================
 export function BorderBeamCard() {
   return (
-    <div className="relative w-full max-w-[320px] overflow-hidden rounded-xl bg-neutral-950 p-[1.5px] font-mono text-[11px] text-white shadow-xl">
-      {/* Continuous Rotating Border Beam Gradient */}
+    <div className="relative w-full max-w-[320px] overflow-hidden rounded-xl bg-neutral-950 p-[1.5px] font-mono text-[11px] text-white">
+      {/* Continuous Rotating Monochrome Border Beam */}
       <motion.div
         animate={{ rotate: 360 }}
         transition={{ duration: 3.5, repeat: Infinity, ease: "linear" }}
-        className="absolute -inset-[100%] bg-[conic-gradient(from_0deg,transparent_0deg,transparent_280deg,#38bdf8_320deg,#a855f7_360deg)]"
+        className="absolute -inset-[100%] bg-[conic-gradient(from_0deg,transparent_0deg,transparent_280deg,#a3a3a3_320deg,#ffffff_360deg)]"
       />
 
       {/* Inner Card Surface */}
       <div className="relative z-10 flex flex-col gap-2.5 rounded-[10px] bg-neutral-950 p-4">
         <div className="flex items-center justify-between border-b border-neutral-800 pb-1.5">
-          <span className="font-bold text-sky-400">BORDER_BEAM_v2</span>
-          <span className="rounded bg-sky-500/10 px-1.5 py-0.5 text-[9px] text-sky-300 font-semibold">ACTIVE</span>
+          <span className="font-bold text-white">BORDER_BEAM_v2</span>
+          <span className="rounded bg-neutral-900 border border-neutral-700 px-1.5 py-0.5 text-[9px] text-neutral-200 font-semibold">ACTIVE</span>
         </div>
         <p className="text-[10px] leading-relaxed text-neutral-300">
-          Seamless Conic-gradient beam tracing card perimeter with buttery smooth 60fps compositor thread rotation.
+          Monochrome conic-gradient beam tracing the card border using GPU-composited rotation.
         </p>
       </div>
     </div>
@@ -224,49 +230,53 @@ export function BorderBeamCard() {
 export function MacOSFloatingDock() {
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
   const items = [
-    { label: "Finder", icon: FolderGit2, color: "text-blue-400" },
-    { label: "Terminal", icon: Activity, color: "text-emerald-400" },
-    { label: "Database", icon: Server, color: "text-amber-400" },
-    { label: "Globe", icon: Globe2, color: "text-purple-400" },
-    { label: "AI Core", icon: Brain, color: "text-pink-400" },
+    { label: "Finder", icon: FolderGit2 },
+    { label: "Terminal", icon: Activity },
+    { label: "Database", icon: Server },
+    { label: "Globe", icon: Globe2 },
+    { label: "AI Core", icon: Brain },
   ];
 
   return (
-    <div className="flex w-full max-w-[320px] flex-col items-center justify-center gap-2 rounded-xl border border-neutral-800 bg-neutral-950 p-4 font-mono text-[11px] text-white shadow-xl">
-      <div className="flex items-center gap-2 rounded-2xl border border-white/15 bg-neutral-900/80 p-2 backdrop-blur-xl shadow-2xl">
+    <div className="flex w-full max-w-[320px] flex-col items-center justify-center gap-2 rounded-xl border border-neutral-800 bg-neutral-950 p-4 font-mono text-[11px] text-white">
+      <div className="flex items-center gap-2 rounded-2xl border border-neutral-800 bg-neutral-900 p-2">
         {items.map((item, idx) => {
           const Icon = item.icon;
           const isHovered = hoveredIdx === idx;
           const isNeighbor = hoveredIdx !== null && Math.abs(hoveredIdx - idx) === 1;
 
-          const scale = isHovered ? 1.4 : isNeighbor ? 1.15 : 1;
+          const scale = isHovered ? 1.35 : isNeighbor ? 1.12 : 1;
 
           return (
-            <motion.div
+            <motion.button
+              type="button"
               key={item.label}
+              aria-label={item.label}
               onMouseEnter={() => setHoveredIdx(idx)}
               onMouseLeave={() => setHoveredIdx(null)}
-              animate={{ scale, y: isHovered ? -6 : isNeighbor ? -2 : 0 }}
+              onFocus={() => setHoveredIdx(idx)}
+              onBlur={() => setHoveredIdx(null)}
+              animate={{ scale, y: isHovered ? -5 : isNeighbor ? -2 : 0 }}
               transition={{ type: "spring", stiffness: 400, damping: 25 }}
-              className="relative flex h-8 w-8 cursor-pointer items-center justify-center rounded-xl bg-neutral-800/90 border border-neutral-700 shadow-md transition-colors hover:bg-neutral-700"
+              className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-neutral-800 border border-neutral-700 transition-colors hover:bg-neutral-700"
             >
-              <Icon className={`h-4 w-4 ${item.color}`} />
+              <Icon aria-hidden="true" className="h-4 w-4 text-neutral-100" />
               {isHovered && (
-                <span className="absolute -top-7 whitespace-nowrap rounded bg-black/90 px-1.5 py-0.5 text-[8px] font-bold text-white border border-white/20 shadow">
+                <span className="absolute -top-7 whitespace-nowrap rounded bg-black px-1.5 py-0.5 text-[8px] font-bold text-white border border-neutral-700">
                   {item.label}
                 </span>
               )}
-            </motion.div>
+            </motion.button>
           );
         })}
       </div>
-      <span className="text-[9px] text-neutral-400">Hover icons to trigger spring scaling magnification</span>
+      <span className="text-[9px] text-neutral-400">Hover or focus icons to trigger spring magnification</span>
     </div>
   );
 }
 
 // ============================================================================
-// 6. Global Server Latency & Uptime Heartbeat
+// 6. Global Server Latency Demo Preview
 // ============================================================================
 export function ServerLatencyMatrix() {
   const [nodes, setNodes] = useState([
@@ -289,13 +299,13 @@ export function ServerLatencyMatrix() {
   }, []);
 
   return (
-    <div className="flex w-full max-w-[320px] flex-col gap-2 rounded-xl border border-neutral-800 bg-neutral-950 p-3.5 font-mono text-[10px] text-white shadow-xl">
+    <div className="flex w-full max-w-[320px] flex-col gap-2 rounded-xl border border-neutral-800 bg-neutral-950 p-3.5 font-mono text-[10px] text-white">
       <div className="flex items-center justify-between border-b border-neutral-800 pb-1.5">
-        <span className="flex items-center gap-1.5 font-bold uppercase text-emerald-400">
-          <Server className="h-3.5 w-3.5" /> Edge Fleet Telemetry
+        <span className="flex items-center gap-1.5 font-bold uppercase text-neutral-200">
+          <Server aria-hidden="true" className="h-3.5 w-3.5" /> Edge Latency (Demo)
         </span>
-        <span className="rounded bg-emerald-500/10 px-1.5 py-0.5 text-[8px] text-emerald-400 font-bold">
-          100% UP
+        <span className="rounded bg-neutral-900 border border-neutral-700 px-1.5 py-0.5 text-[8px] text-neutral-300 font-bold">
+          SIMULATED
         </span>
       </div>
 
@@ -303,7 +313,7 @@ export function ServerLatencyMatrix() {
         {nodes.map((node) => (
           <div key={node.region} className="flex items-center justify-between rounded bg-neutral-900/60 px-2 py-1 border border-neutral-800/60">
             <div className="flex items-center gap-1.5">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
               <span className="text-neutral-300">{node.region}</span>
             </div>
             <span className="font-bold text-neutral-200">{node.ping}ms</span>

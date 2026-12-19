@@ -37,17 +37,17 @@ export default function Page() {
         <div className="pad-x flex w-full flex-col justify-center py-4 md:grow md:py-8 lg:py-12">
           <div className="grid grid-cols-1 items-end gap-x-6 md:grid-cols-2">
             <div className="flex flex-col justify-between">
-              <Shine className="anim mb-2 inline-flex w-fit items-center justify-center py-1">
-                <span>🟢 I&apos;m open for work</span>
+              <Shine className="anim mb-2 inline-flex w-fit items-center justify-center gap-2 py-1">
+                <span aria-hidden="true" className="h-2 w-2 rounded-full bg-emerald-600 dark:bg-emerald-500" />
+                <span>Open for work</span>
               </Shine>
               <h2 className="mb-3 w-full max-w-lg text-balance text-xl font-semibold text-foreground md:mb-4 md:text-2xl lg:text-3xl">
-                I create intuitive, visually stunning and highly functional Web.
+                I build fast, clear web applications and spatial 3D interfaces.
               </h2>
               <p className="text-balance text-base text-muted-foreground md:max-w-sm md:text-lg lg:max-w-lg">
-                Ciao, I&apos;m{" "}
+                Hello, I&apos;m{" "}
                 <span className="font-medium text-foreground">Nawfal</span>. I
-                design and build digital products, focusing on web design, web
-                development, and product management. Feel free to surf around 👋
+                design and engineer fullstack web products, AI workflows, and open-source UI systems from Yogyakarta.
               </p>
 
               <h2 className="mt-8 text-sm font-semibold uppercase text-foreground md:text-base">
@@ -90,17 +90,18 @@ export default function Page() {
                     <Link
                       href="https://kelir-phi.vercel.app/"
                       target="_blank"
-                      className="rounded-sm border bg-popover px-2 text-popover-foreground"
+                      rel="noopener noreferrer"
+                      className="rounded-sm border bg-popover px-2.5 py-1 text-popover-foreground transition-colors hover:bg-muted"
                     >
                       <code className="text-xs font-medium md:text-sm">
-                        Visit Project
+                        Open Live Demo
                       </code>
                     </Link>
                   </div>
                 </AccordionContent>
               </AccordionItem>
               <AccordionItem value="item-verdara">
-                <AccordionTrigger>Verdara - Spatial Eco-Twin 🌿</AccordionTrigger>
+                <AccordionTrigger>Verdara - Spatial Eco-Twin</AccordionTrigger>
                 <AccordionContent>
                   <p className="mb-4 text-muted-foreground">
                     Interactive 3D Living Eco-Town platform developed for the{" "}
@@ -114,13 +115,13 @@ export default function Page() {
                         variant="secondary"
                         className="relative flex w-fit items-center gap-x-2 rounded-full"
                       >
-                        <div className="h-1.5 w-1.5 animate-ping rounded-full bg-green-500" />
-                        <div className="absolute left-2.5 h-1.5 w-1.5 rounded-full bg-green-500" />
+                        <div className="h-1.5 w-1.5 rounded-full bg-emerald-600 dark:bg-emerald-500" />
                         Live
                       </Badge>
                       <Link
                         href="https://github.com/xFalzz/verdara"
                         target="_blank"
+                        rel="noopener noreferrer"
                         className="rounded-sm border bg-popover px-2 py-0.5 text-popover-foreground hover:bg-accent transition-colors"
                       >
                         <code className="text-xs font-medium">GitHub</code>
@@ -129,23 +130,24 @@ export default function Page() {
                     <Link
                       href="https://verdaraa.vercel.app/"
                       target="_blank"
-                      className="rounded-sm border bg-popover px-2 text-popover-foreground"
+                      rel="noopener noreferrer"
+                      className="rounded-sm border bg-popover px-2.5 py-1 text-popover-foreground transition-colors hover:bg-muted"
                     >
                       <code className="text-xs font-medium md:text-sm">
-                        Visit Project
+                        Open Live Demo
                       </code>
                     </Link>
                   </div>
                 </AccordionContent>
               </AccordionItem>
               <AccordionItem value="item-0">
-                <AccordionTrigger>Hijara - AI Sustainability 🌿</AccordionTrigger>
+                <AccordionTrigger>Hijara - Sustainability Platform</AccordionTrigger>
                 <AccordionContent>
                   <p className="mb-4 text-muted-foreground">
-                    AI-Powered Sustainability Platform built for Google{" "}
+                    Sustainability web platform built for Google{" "}
                     <span className="text-foreground">#JuaraVibeCoding</span>. Integrates{" "}
                     <span className="text-foreground">Gemini Vision</span> for waste classification,{" "}
-                    energy monitoring, and recycling tracking. Fully serverless on{" "}
+                    energy monitoring, and recycling tracking. Runs serverless on{" "}
                     <span className="text-foreground">Google Cloud Run</span>.
                   </p>
                   <div className="flex items-center justify-between gap-x-4">
@@ -153,48 +155,48 @@ export default function Page() {
                       variant="secondary"
                       className="relative flex w-fit items-center gap-x-2 rounded-full"
                     >
-                      <div className="h-1.5 w-1.5 animate-ping rounded-full bg-green-500" />
-                      <div className="absolute left-2.5 h-1.5 w-1.5 rounded-full bg-green-500" />
+                      <div className="h-1.5 w-1.5 rounded-full bg-emerald-600 dark:bg-emerald-500" />
                       Live
                     </Badge>
                     <Link
                       href="https://hijara.vercel.app/"
                       target="_blank"
-                      className="rounded-sm border bg-popover px-2 text-popover-foreground"
+                      rel="noopener noreferrer"
+                      className="rounded-sm border bg-popover px-2.5 py-1 text-popover-foreground transition-colors hover:bg-muted"
                     >
                       <code className="text-xs font-medium md:text-sm">
-                        Visit Project
+                        Open Live Demo
                       </code>
                     </Link>
                   </div>
                 </AccordionContent>
               </AccordionItem>
               <AccordionItem value="item-1">
-                <AccordionTrigger>KURA - Game Discovery</AccordionTrigger>
+                <AccordionTrigger>KURA - Game Encyclopedia</AccordionTrigger>
                 <AccordionContent>
                   <p className="mb-4 text-muted-foreground">
-                    A scalable game discovery platform with 897,000+ games. Built with{" "}
+                    Game catalog platform indexing 897,000+ titles. Built with{" "}
                     <span className="text-foreground">Next.js</span>,{" "}
                     <span className="text-foreground">TypeScript</span>,{" "}
                     <span className="text-foreground">Firebase</span>, and{" "}
-                    <span className="text-foreground">RAWG API</span>. Features trending systems, community, and dynamic content exploration.
+                    <span className="text-foreground">RAWG API</span> with filtering, community lists, and real-time search.
                   </p>
                   <div className="flex items-center justify-between gap-x-4">
                     <Badge
                       variant="secondary"
                       className="relative flex w-fit items-center gap-x-2 rounded-full"
                     >
-                      <div className="h-1.5 w-1.5 animate-ping rounded-full bg-green-500" />
-                      <div className="absolute left-2.5 h-1.5 w-1.5 rounded-full bg-green-500" />
+                      <div className="h-1.5 w-1.5 rounded-full bg-emerald-600 dark:bg-emerald-500" />
                       Live
                     </Badge>
                     <Link
                       href="https://kuraa.vercel.app"
                       target="_blank"
-                      className="rounded-sm border bg-popover px-2 text-popover-foreground"
+                      rel="noopener noreferrer"
+                      className="rounded-sm border bg-popover px-2.5 py-1 text-popover-foreground transition-colors hover:bg-muted"
                     >
                       <code className="text-xs font-medium md:text-sm">
-                        Visit Project
+                        Open Live Demo
                       </code>
                     </Link>
                   </div>
@@ -204,27 +206,27 @@ export default function Page() {
                 <AccordionTrigger>MacOS Clone</AccordionTrigger>
                 <AccordionContent>
                   <p className="mb-4 text-muted-foreground">
-                    A highly detailed MacOS desktop clone built with{" "}
+                    Browser-based macOS desktop recreation built with{" "}
                     <span className="text-foreground">Next.js</span>,{" "}
                     <span className="text-foreground">TypeScript</span>, and{" "}
-                    <span className="text-foreground">Tailwind CSS</span>. Features a functional dock, menu bar, and window system.
+                    <span className="text-foreground">Tailwind CSS</span>, with a draggable window manager, dock, and menu bar.
                   </p>
                   <div className="flex items-center justify-between gap-x-4">
                     <Badge
                       variant="secondary"
                       className="relative flex w-fit items-center gap-x-2 rounded-full"
                     >
-                      <div className="h-1.5 w-1.5 animate-ping rounded-full bg-green-500" />
-                      <div className="absolute left-2.5 h-1.5 w-1.5 rounded-full bg-green-500" />
+                      <div className="h-1.5 w-1.5 rounded-full bg-emerald-600 dark:bg-emerald-500" />
                       Live
                     </Badge>
                     <Link
                       href="https://github.com/xFalzz/MacOS-clone"
                       target="_blank"
-                      className="rounded-sm border bg-popover px-2 text-popover-foreground"
+                      rel="noopener noreferrer"
+                      className="rounded-sm border bg-popover px-2.5 py-1 text-popover-foreground transition-colors hover:bg-muted"
                     >
                       <code className="text-xs font-medium md:text-sm">
-                        Visit Project
+                        View Repository
                       </code>
                     </Link>
                   </div>
@@ -234,7 +236,7 @@ export default function Page() {
                 <AccordionTrigger>QRQuick</AccordionTrigger>
                 <AccordionContent>
                   <p className="mb-4 text-muted-foreground">
-                    A functional QR code generator focusing on utility and simplicity. Built with{" "}
+                    Fast QR code generator built for direct sharing and customization with{" "}
                     <span className="text-foreground">TypeScript</span>,{" "}
                     <span className="text-foreground">Next.js</span>, and{" "}
                     <span className="text-foreground">Prisma</span>.
@@ -244,17 +246,17 @@ export default function Page() {
                       variant="secondary"
                       className="relative flex w-fit items-center gap-x-2 rounded-full"
                     >
-                      <div className="h-1.5 w-1.5 animate-ping rounded-full bg-green-500" />
-                      <div className="absolute left-2.5 h-1.5 w-1.5 rounded-full bg-green-500" />
+                      <div className="h-1.5 w-1.5 rounded-full bg-emerald-600 dark:bg-emerald-500" />
                       Live
                     </Badge>
                     <Link
                       href="https://qrquicks.vercel.app/"
                       target="_blank"
-                      className="rounded-sm border bg-popover px-2 text-popover-foreground"
+                      rel="noopener noreferrer"
+                      className="rounded-sm border bg-popover px-2.5 py-1 text-popover-foreground transition-colors hover:bg-muted"
                     >
                       <code className="text-xs font-medium md:text-sm">
-                        Visit Project
+                        Open Live Demo
                       </code>
                     </Link>
                   </div>
@@ -264,27 +266,27 @@ export default function Page() {
                 <AccordionTrigger>Particle Flow Squash</AccordionTrigger>
                 <AccordionContent>
                   <p className="mb-4 text-muted-foreground">
-                    An interactive particle game using the{" "}
-                    <span className="text-foreground">Canvas API</span>,{" "}
-                    <span className="text-foreground">React</span>, and{" "}
-                    <span className="text-foreground">TypeScript</span>. Experience smooth animations and physics-based interactions.
+                    Interactive 3D particle simulation using{" "}
+                    <span className="text-foreground">MediaPipe</span>,{" "}
+                    <span className="text-foreground">React Three Fiber</span>, and{" "}
+                    <span className="text-foreground">TypeScript</span> with hand-gesture physics controls.
                   </p>
                   <div className="flex items-center justify-between gap-x-4">
                     <Badge
                       variant="secondary"
                       className="relative flex w-fit items-center gap-x-2 rounded-full"
                     >
-                      <div className="h-1.5 w-1.5 animate-ping rounded-full bg-green-500" />
-                      <div className="absolute left-2.5 h-1.5 w-1.5 rounded-full bg-green-500" />
+                      <div className="h-1.5 w-1.5 rounded-full bg-emerald-600 dark:bg-emerald-500" />
                       Live
                     </Badge>
                     <Link
                       href="https://particleflowsquash.vercel.app/"
                       target="_blank"
-                      className="rounded-sm border bg-popover px-2 text-popover-foreground"
+                      rel="noopener noreferrer"
+                      className="rounded-sm border bg-popover px-2.5 py-1 text-popover-foreground transition-colors hover:bg-muted"
                     >
                       <code className="text-xs font-medium md:text-sm">
-                        Visit Project
+                        Open Live Demo
                       </code>
                     </Link>
                   </div>

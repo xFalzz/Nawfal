@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Nawfal UI Kit — Enterprise Monochromatic React & Multi-Framework UI Library",
+  title: "Nawfal UI Kit | Monochrome React & Multi-Framework UI Library",
   description:
-    "Official component ecosystem built by Nawfal Irfan Ramadhan. 56+ production-ready, source-owned components for Next.js 15, React 19, Vue 3, and HTML5. Built with Framer Motion spring physics and strict monochromatic design tokens.",
+    "Source-owned monochrome component library built by Nawfal Irfan Ramadhan: 56 components for Next.js, React, Vue 3, and HTML5 with Framer Motion spring physics.",
   keywords: [
     "Nawfal UI Kit",
     "Nawfal UI",
@@ -19,9 +19,9 @@ export const metadata: Metadata = {
     canonical: "/components",
   },
   openGraph: {
-    title: "Nawfal UI Kit — Enterprise Monochromatic React & Multi-Framework UI Library",
+    title: "Nawfal UI Kit | Monochrome React & Multi-Framework UI Library",
     description:
-      "56+ production-ready, source-owned enterprise components for Next.js 15, React 19, Vue 3, and HTML5. Crafted with strict monochromatic precision by Nawfal Irfan Ramadhan.",
+      "56 source-owned monochrome components for Next.js, React, Vue 3, and HTML5 built by Nawfal Irfan Ramadhan.",
     url: "https://nawfal.site/components",
     type: "website",
   },

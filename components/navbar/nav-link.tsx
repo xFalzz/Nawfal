@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useRef } from "react";
 
 import Link from "next/link";
 
@@ -13,31 +13,45 @@ interface NavLinkProps {
 const NavLink: React.FC<NavLinkProps> = ({ href = "/", name = "Link", isLive = false }) => {
   const letters =
     "ABCDEFGHIJKLMNOPQRSTUVWXYZ,.!?@#$%^&*()_+-=<>{}[]|/\\";
-  let interval: NodeJS.Timeout | null = null;
+  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (intervalRef.current) clearInterval(intervalRef.current);
+    };
+  }, []);
 
   const handleMouseOver = (
-    event: React.MouseEvent<HTMLHeadingElement, MouseEvent>
+    event: React.MouseEvent<HTMLSpanElement, MouseEvent>
   ) => {
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+
     let iteration = 0;
 
-    if (interval) clearInterval(interval);
+    if (intervalRef.current) clearInterval(intervalRef.current);
 
-    interval = setInterval(() => {
-      if (!event.target) return;
-      const headingElement = event.target as HTMLHeadingElement;
-      headingElement.innerText = (headingElement.dataset.value || "")
+    const targetEl = event.currentTarget;
+    const originalValue = targetEl.dataset.value || "";
+
+    intervalRef.current = setInterval(() => {
+      targetEl.innerText = originalValue
         .split("")
-        .map((letter: string, index: number) => {
+        .map((_letter: string, index: number) => {
           if (index < iteration) {
-            return (headingElement.dataset.value || "")[index];
+            return originalValue[index];
           }
 
           return letters[Math.floor(Math.random() * 52)];
         })
         .join("");
 
-      if (iteration >= (headingElement.dataset.value || "").length) {
-        if (interval) clearInterval(interval);
+      if (iteration >= originalValue.length) {
+        if (intervalRef.current) clearInterval(intervalRef.current);
       }
 
       iteration += 1 / 3;
@@ -45,19 +59,22 @@ const NavLink: React.FC<NavLinkProps> = ({ href = "/", name = "Link", isLive = f
   };
 
   return (
-    <Link href={href} className="inline-flex items-center gap-1.5 group">
-      <p
+    <Link
+      href={href}
+      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-sm px-1 group"
+    >
+      <span
         data-value={name}
         onMouseOver={handleMouseOver}
         className="font-medium text-sm uppercase font-mono text-muted-foreground hover:text-foreground transition-colors"
       >
         {name}
-      </p>
+      </span>
       {isLive && (
-        <span className="relative flex h-1.5 w-1.5 items-center justify-center">
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-          <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500" />
-        </span>
+        <span
+          aria-hidden="true"
+          className="inline-flex h-1.5 w-1.5 rounded-full bg-emerald-600 dark:bg-emerald-500"
+        />
       )}
     </Link>
   );

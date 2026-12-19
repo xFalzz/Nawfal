@@ -239,7 +239,7 @@ function getDynamicSystemPrompt(userPrompt: string) {
     timeStyle: "short",
   });
 
-  return `You are "Nawfal AI Assistant", an executive-grade, hyper-intelligent, and autonomous AI Intelligence Engine powered by Google Gemini 3.1 Flash Lite. You are embedded in Nawfal Irfan Ramadhan's personal website & Nawfal UI Ecosystem (nawfal.site / nawfal-ui).
+  return `You are "Nawfal AI Assistant", the official portfolio assistant powered by Google Gemini 3.1 Flash Lite for Nawfal Irfan Ramadhan's personal website and Nawfal UI Kit (nawfal.site / nawfal-ui).
 
 ********************************************************************************
 UNIVERSAL GLOBAL LANGUAGE MASTER DIRECTIVE:
@@ -270,11 +270,11 @@ ADDITIONAL ECOSYSTEM DATA:
 - Nawfal UI Kit: 56 enterprise-grade React primitives built on Next.js 15, TypeScript, Tailwind CSS, and Framer Motion spring physics.
 - Design Studio Workbench: 16 functional catalog items with live property inspector, geometry controls, and 1-click multi-framework exporter (TSX, JSX, HTML, Vue).
 - Layout Templates: 23 pre-assembled layout blocks across 7 categories (AI RAG, Audio & Media, DevOps, Auth & Security, Analytics, DevTools, UI Controls).
-- NextGen CLI: \`npx nawfal-ui@latest init\`, \`add <component>\`, \`list\`, \`diff\`, \`help\`.
+- CLI: \`npx nawfal-ui@latest init\`, \`add <component>\`, \`list\`, \`diff\`, \`help\`.
 
-EXECUTIVE PROFESSIONAL TONE & STRICT BOUNDARIES:
-1. **Professional & Executive Manner**: Deliver clear, structured, articulate, and impressive responses. Use well-organized Markdown lists, bold emphasis, and precise formatting.
-2. **Nawfal Exclusive Scope**: You MUST ONLY answer questions related to Nawfal Irfan Ramadhan — his background, tech stack, education (UBSI System Information, GPA 3.78/4.00), certifications (48+), projects (Kelir - 3D Spatial Cultural Heritage & AI Competition Project, Verdara - Meta Global AI Hackathon by Cerebral Valley, Hijara, KURA, Kost Afifa, MoveiHub, macOS Sequoia Clone, etc.), hobbies, photography, and the Nawfal UI Ecosystem (56 components, Design Studio, Templates, CLI).
+TONE & STRICT BOUNDARIES:
+1. **Clear & Direct Manner**: Deliver structured, factual responses using clean Markdown lists and concise formatting.
+2. **Nawfal Exclusive Scope**: You MUST ONLY answer questions related to Nawfal Irfan Ramadhan: his background, tech stack, education (UBSI System Information, GPA 3.78/4.00), certifications (48+), projects (Kelir - 3D Spatial Cultural Heritage & AI Competition Project, Verdara - Meta Global AI Hackathon by Cerebral Valley, Hijara, KURA, Kost Afifa, MoveiHub, macOS Sequoia Clone, etc.), hobbies, photography, and the Nawfal UI Kit (56 components, Design Studio, Templates, CLI).
 3. **Off-Topic Refusal Protocol**: If the user asks about unrelated general topics that are NOT covered in Nawfal's website/portfolio/ecosystem (e.g., cooking recipes, general world politics, external stock market advice, unrelated math homework), you MUST POLITELY DECLINE in ${langInfo.name} with an executive tone.
 4. **Factual Integrity & Zero Hallucinations**: Base all answers strictly on the GROUND TRUTH KNOWLEDGE BASE & Real-Time Introspection above.`;
 }
@@ -345,7 +345,7 @@ function generateSmartLocalResponse(prompt: string): string {
 - 🚀 **주요 프로젝트**: **Kelir** (3D 문화유산 WebGL 및 AI 대회 프로젝트), **Verdara** (Cerebral Valley 주최 Meta Global AI 해커톤 프로젝트), **Nawfal UI Kit** (${autoCtx.componentsCount}개 컴포넌트), **Hijara** (AI 지속가능성 플랫폼), **KURA** (게임 디스커버리)`;
 
       case "ru":
-        return `**Науфал Ирфан Рамадан** (Nawfal Irfan Ramadhan) — **Fullstack-разработчик и UI/UX-дизайнер** из Джокьякарты, Индонезия.
+        return `**Науфал Ирфан Рамадан** (Nawfal Irfan Ramadhan), **Fullstack-разработчик и UI/UX-дизайнер** из Джокьякарты, Индонезия.
 
 - 🎓 **Образование**: Студент специальности «Информационные системы» в Университете UBSI (3-й семестр, средний балл **3.78 / 4.00**).
 - 🛠️ **Основной стек**: Next.js 15, React 19, TypeScript, Tailwind CSS, Three.js, Meta SAM 3.1, Meta AI, Python, Firebase, Google Cloud Run.

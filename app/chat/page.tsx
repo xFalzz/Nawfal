@@ -4,9 +4,9 @@ import SubLinks from "@/components/macro/sub-links";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Chat Room & AI Assistant | Nawfal Irfan Ramadhan",
+  title: "Chat Room & AI Assistant",
   description:
-    "Experience Nawfal's real-time chat room and intelligent AI Assistant. A premium digital space to connect, explore projects, and discuss software engineering with Nawfal Irfan Ramadhan.",
+    "Real-time chat room and portfolio AI assistant for Nawfal Irfan Ramadhan. Ask about projects, certifications, tech stack, and engineering work.",
   keywords: [
     "Nawfal Irfan Ramadhan",
     "Chat Room",
@@ -83,7 +83,7 @@ export default function ChatPage() {
       applicationCategory: "EducationalApplication",
       operatingSystem: "All",
       description:
-        "An intelligent digital assistant providing accurate insights into Nawfal Irfan Ramadhan's professional portfolio, certifications, and skills.",
+        "Digital assistant providing grounded answers about Nawfal Irfan Ramadhan's portfolio, projects, certifications, and skills.",
       author: {
         "@type": "Person",
         name: "Nawfal Irfan Ramadhan",
