@@ -1,27 +1,29 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
-import { motion, AnimatePresence } from "framer-motion";
-import { 
-  Layers, 
-  BookOpen, 
-  Sliders, 
-  Users, 
-  Search, 
-  Code2, 
-  Terminal, 
+import {
+  BookOpen,
   Check,
-  Copy,
-  Zap,
   ChevronLeft,
   ChevronRight,
+  Code2,
+  Columns2,
+  Copy,
+  Grid3X3,
+  Layers,
   LayoutGrid,
-  FlaskConical
+  RotateCcw,
+  Search,
+  Sliders,
+  Terminal,
+  Users,
+  X,
 } from "lucide-react";
 
 // Hub Sections (code-split non-default tabs for fast initial route load)
 import { ComponentCard } from "@/components/uikit/component-card";
+import { KineticLineReveal } from "@/components/motion/kinetic-scroll";
 
 const TabLoader = () => (
   <div className="rounded-xl border border-neutral-200 bg-white p-8 text-center font-mono text-xs text-neutral-500 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-400">
@@ -162,41 +164,112 @@ import {
   ContextualActionDrawer,
 } from "@/components/uikit/expert-studio-components";
 
+// Suite 10: Fintech, Commerce, RBAC & Security Primitives (v5.5)
+import {
+  RbacPermissionMatrix,
+  InvoiceLineItemBuilder,
+  CurrencyConverterCard,
+  PricingTierComparator,
+  PasskeySessionManager,
+  AuditTrailTimeline,
+  CheckoutOrderSummary,
+} from "@/components/uikit/production-saas-components";
+
+// Suite 11: Workflow, Collaboration, Scheduling & Forms (v5.5)
+import {
+  RichMarkdownComposer,
+  ThreadCommentResolver,
+  MeetingSlotScheduler,
+  TeamPresenceBoard,
+  NotificationInboxCenter,
+  StepperCheckoutForm,
+  PasswordStrengthVault,
+} from "@/components/uikit/collaboration-workflow-components";
+
+// Suite 12: DevTools, API, Cron, JSON Schema & Uptime Ops (v5.5)
+import {
+  HttpRequestPlayground,
+  EnvVariableEditor,
+  CronScheduleBuilder,
+  SchemaJsonExplorer,
+  UptimeStatusGrid,
+  HeatmapContributionGrid,
+} from "@/components/uikit/devtools-pro-components";
+
+type HubTab =
+  | "components"
+  | "documents"
+  | "tools"
+  | "templates"
+  | "playground"
+  | "learn"
+  | "community";
+
+const VALID_TABS: readonly HubTab[] = [
+  "components",
+  "documents",
+  "tools",
+  "templates",
+  "playground",
+  "learn",
+  "community",
+] as const;
+
 export default function ComponentsHubPage() {
-  const [activeTab, setActiveTab] = useState<"components" | "documents" | "tools" | "templates" | "playground" | "learn" | "community">("components");
-  const [selectedCategory, setSelectedCategory] = useState<string>("All System Components");
+  const [activeTab, setActiveTab] = useState<HubTab>("components");
+  const [selectedCategory, setSelectedCategory] = useState<string>(
+    "All System Components"
+  );
   const [searchQuery, setSearchQuery] = useState("");
+  const [onlyNew, setOnlyNew] = useState(false);
+  const [gridDensity, setGridDensity] = useState<"spacious" | "compact">(
+    "compact"
+  );
+  const [cliLang, setCliLang] = useState<"ts" | "js">("ts");
   const [copiedCli, setCopiedCli] = useState(false);
 
-  // Tab Listener from URL parameters (?tab=...) & Hashes (#...)
-  React.useEffect(() => {
-    const handleSyncTabFromUrl = () => {
+  const switchTab = useCallback((next: HubTab) => {
+    setActiveTab(next);
+    if (typeof window !== "undefined") {
+      const url = new URL(window.location.href);
+      if (next === "components") {
+        url.searchParams.delete("tab");
+      } else {
+        url.searchParams.set("tab", next);
+      }
+      url.hash = "";
+      window.history.replaceState({}, "", url.toString());
+    }
+  }, []);
+
+  // Event-driven URL (?tab= / #hash) synchronization (zero polling)
+  useEffect(() => {
+    const syncFromUrl = () => {
       if (typeof window === "undefined") return;
       const params = new URLSearchParams(window.location.search);
-      const tabParam = params.get("tab");
+      const tabParam = params.get("tab") as HubTab | null;
       const hash = window.location.hash.replace("#", "");
 
-      if (tabParam && ["components", "documents", "tools", "templates", "playground", "learn", "community"].includes(tabParam)) {
-        setActiveTab(tabParam as any);
-      } else if (hash && ["components", "documents", "tools", "templates", "playground", "learn", "community", "studio"].includes(hash)) {
-        if (hash === "studio") setActiveTab("tools");
-        else setActiveTab(hash as any);
+      if (tabParam && VALID_TABS.includes(tabParam)) {
+        setActiveTab(tabParam);
+      } else if (hash === "studio") {
+        setActiveTab("tools");
+      } else if (hash && VALID_TABS.includes(hash as HubTab)) {
+        setActiveTab(hash as HubTab);
       }
     };
 
-    handleSyncTabFromUrl();
-    window.addEventListener("popstate", handleSyncTabFromUrl);
-    window.addEventListener("hashchange", handleSyncTabFromUrl);
-    const interval = setInterval(handleSyncTabFromUrl, 300);
+    syncFromUrl();
+    window.addEventListener("popstate", syncFromUrl);
+    window.addEventListener("hashchange", syncFromUrl);
     return () => {
-      window.removeEventListener("popstate", handleSyncTabFromUrl);
-      window.removeEventListener("hashchange", handleSyncTabFromUrl);
-      clearInterval(interval);
+      window.removeEventListener("popstate", syncFromUrl);
+      window.removeEventListener("hashchange", syncFromUrl);
     };
   }, []);
 
   // Category Drag & Scroll Ref + Handlers
-  const categoryScrollRef = React.useRef<HTMLDivElement>(null);
+  const categoryScrollRef = useRef<HTMLDivElement>(null);
   const [isDragging, setIsDragging] = useState(false);
   const [startX, setStartX] = useState(0);
   const [scrollLeftState, setScrollLeftState] = useState(0);
@@ -222,20 +295,26 @@ export default function ComponentsHubPage() {
 
   const scrollCategory = (direction: "left" | "right") => {
     if (categoryScrollRef.current) {
-      const scrollAmount = direction === "left" ? -220 : 220;
-      categoryScrollRef.current.scrollBy({ left: scrollAmount, behavior: "smooth" });
+      const scrollAmount = direction === "left" ? -240 : 240;
+      categoryScrollRef.current.scrollBy({
+        left: scrollAmount,
+        behavior: "smooth",
+      });
     }
   };
 
   const categories = [
     "All System Components",
+    "Fintech & Commerce",
+    "Workflow & Collaboration",
+    "DevTools & System Ops",
+    "Security, Auth & DevOps",
     "Enterprise Data & SaaS",
     "AI RAG & Intelligence Engines",
-    "Security, Auth & DevOps",
     "Interactive Inputs & Controls",
+    "Telemetry & System Signals",
     "Kinetic Motion & Physics",
     "Structural Containers & Surfaces",
-    "Telemetry & System Signals",
     "Audio Architecture & Media",
     "Bespoke Widgets & Utilities",
   ];
@@ -2040,190 +2119,707 @@ export function SpotlightMetricBento() {
   );
 }`,
     },
-  ];
 
-  const filteredComponents = uikitComponents.filter((item) => {
-    const matchesCategory = selectedCategory === "All System Components" || item.category === selectedCategory;
-    const matchesSearch = item.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
-                          item.description.toLowerCase().includes(searchQuery.toLowerCase());
-    return matchesCategory && matchesSearch;
+    // ─── Suite 10-12: v5.5.0 Production SaaS, Workflow & DevTools (20 New) ─────
+    {
+      id: "rbac-permission-matrix",
+      name: "RBAC Permission Matrix",
+      category: "Security, Auth & DevOps",
+      description: "Interactive role-by-capability access matrix with Owner lock guard, live grant tally, and reset.",
+      isNew: true,
+      component: <RbacPermissionMatrix />,
+      codeSnippet: `import { useState } from "react";
+
+const ROLES = ["Owner", "Admin", "Editor", "Viewer"] as const;
+const CAPS = ["Read", "Write", "Deploy", "Billing"] as const;
+
+export function RbacPermissionMatrix() {
+  const [grants, setGrants] = useState<Record<string, boolean>>({
+    "Owner:Read": true, "Owner:Write": true, "Owner:Deploy": true, "Owner:Billing": true,
+    "Admin:Read": true, "Admin:Write": true, "Admin:Deploy": true,
+    "Editor:Read": true, "Editor:Write": true, "Viewer:Read": true,
   });
 
+  return (
+    <table className="w-full max-w-sm rounded-xl border border-neutral-200 bg-white font-mono text-xs dark:border-neutral-800 dark:bg-neutral-950">
+      <thead>
+        <tr><th className="p-2 text-left">Role</th>{CAPS.map((c) => <th key={c} className="p-2">{c}</th>)}</tr>
+      </thead>
+      <tbody>
+        {ROLES.map((role) => (
+          <tr key={role} className="border-t border-neutral-200 dark:border-neutral-800">
+            <td className="p-2 font-semibold">{role}</td>
+            {CAPS.map((cap) => {
+              const key = \`\${role}:\${cap}\`;
+              const on = Boolean(grants[key]);
+              return (
+                <td key={cap} className="p-2 text-center">
+                  <button type="button" disabled={role === "Owner"} onClick={() => setGrants((g) => ({ ...g, [key]: !g[key] }))} className={\`h-6 w-6 rounded border \${on ? "bg-neutral-900 text-white dark:bg-white dark:text-black" : "border-neutral-300 dark:border-neutral-700"}\`}>
+                    {on ? "✓" : ""}
+                  </button>
+                </td>
+              );
+            })}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}`,
+    },
+    {
+      id: "invoice-line-item-builder",
+      name: "Invoice Line-Item Builder",
+      category: "Fintech & Commerce",
+      description: "Live invoice composer with add/remove rows, quantity steppers, toggleable 11% VAT, and tabular totals.",
+      isNew: true,
+      component: <InvoiceLineItemBuilder />,
+      codeSnippet: `import { useState } from "react";
+
+export function InvoiceLineItemBuilder() {
+  const [rows, setRows] = useState([{ id: "1", label: "Frontend Architecture", qty: 1, rate: 1200 }]);
+  const [taxOn, setTaxOn] = useState(true);
+  const subtotal = rows.reduce((sum, r) => sum + r.qty * r.rate, 0);
+  const total = subtotal + (taxOn ? Math.round(subtotal * 0.11) : 0);
+
+  return (
+    <div className="w-full max-w-sm space-y-2 rounded-xl border border-neutral-200 bg-white p-4 font-mono text-xs dark:border-neutral-800 dark:bg-neutral-950">
+      {rows.map((r) => (
+        <div key={r.id} className="flex items-center justify-between">
+          <span>{r.label} × {r.qty}</span>
+          <span className="tabular-nums">\${(r.qty * r.rate).toLocaleString()}</span>
+        </div>
+      ))}
+      <div className="flex justify-between border-t border-neutral-200 pt-2 font-bold dark:border-neutral-800">
+        <button type="button" onClick={() => setTaxOn((v) => !v)}>Total (VAT {taxOn ? "11%" : "0%"})</button>
+        <span className="tabular-nums">\${total.toLocaleString()}</span>
+      </div>
+    </div>
+  );
+}`,
+    },
+    {
+      id: "currency-converter-card",
+      name: "Multi-Currency FX Converter",
+      category: "Fintech & Commerce",
+      description: "Real-time 5-currency FX calculator (USD/IDR/EUR/SGD/JPY) with swap control and Intl formatting.",
+      isNew: true,
+      component: <CurrencyConverterCard />,
+      codeSnippet: `import { useState } from "react";
+
+const RATES = { USD: 1, IDR: 16250, EUR: 0.92, SGD: 1.34, JPY: 154.2 } as const;
+
+export function CurrencyConverterCard() {
+  const [amount, setAmount] = useState(250);
+  const [from, setFrom] = useState<keyof typeof RATES>("USD");
+  const [to, setTo] = useState<keyof typeof RATES>("IDR");
+  const result = (amount / RATES[from]) * RATES[to];
+
+  return (
+    <div className="w-full max-w-sm space-y-2 rounded-xl border border-neutral-200 bg-white p-4 font-mono text-xs dark:border-neutral-800 dark:bg-neutral-950">
+      <div className="flex gap-2">
+        <input type="number" value={amount} onChange={(e) => setAmount(Number(e.target.value))} className="w-full rounded border px-2 py-1" />
+        <button type="button" onClick={() => { setFrom(to); setTo(from); }} className="rounded border px-2">Swap</button>
+      </div>
+      <p className="text-base font-bold tabular-nums">{new Intl.NumberFormat("en-US", { style: "currency", currency: to }).format(result)}</p>
+    </div>
+  );
+}`,
+    },
+    {
+      id: "pricing-tier-comparator",
+      name: "SaaS Seat & Plan Estimator",
+      category: "Fintech & Commerce",
+      description: "Interactive seat slider, Starter/Pro/Scale selector, and Annual (-20%) billing total estimator.",
+      isNew: true,
+      component: <PricingTierComparator />,
+      codeSnippet: `import { useState } from "react";
+
+const PRICES = { Starter: 12, Pro: 29, Scale: 59 } as const;
+
+export function PricingTierComparator() {
+  const [tier, setTier] = useState<keyof typeof PRICES>("Pro");
+  const [annual, setAnnual] = useState(true);
+  const [seats, setSeats] = useState(8);
+  const unit = annual ? Math.round(PRICES[tier] * 0.8) : PRICES[tier];
+
+  return (
+    <div className="w-full max-w-sm space-y-3 rounded-xl border border-neutral-200 bg-white p-4 font-mono text-xs dark:border-neutral-800 dark:bg-neutral-950">
+      <div className="flex justify-between">
+        <span>{tier} ({seats} seats)</span>
+        <button type="button" onClick={() => setAnnual((v) => !v)}>{annual ? "Annual -20%" : "Monthly"}</button>
+      </div>
+      <input type="range" min={1} max={40} value={seats} onChange={(e) => setSeats(Number(e.target.value))} className="w-full" />
+      <p className="text-lg font-bold tabular-nums">\${(unit * seats).toLocaleString()}/mo</p>
+    </div>
+  );
+}`,
+    },
+    {
+      id: "passkey-session-manager",
+      name: "Passkey & Device Session Manager",
+      category: "Security, Auth & DevOps",
+      description: "Active device and passkey security list with individual session revoke and Revoke Others action.",
+      isNew: true,
+      component: <PasskeySessionManager />,
+      codeSnippet: `import { useState } from "react";
+
+export function PasskeySessionManager() {
+  const [sessions, setSessions] = useState([
+    { id: "1", device: "Chrome · Windows 11", current: true },
+    { id: "2", device: "Safari Passkey · iPhone", current: false },
+  ]);
+
+  return (
+    <ul className="w-full max-w-sm space-y-2 rounded-xl border border-neutral-200 bg-white p-4 font-mono text-xs dark:border-neutral-800 dark:bg-neutral-950">
+      {sessions.map((s) => (
+        <li key={s.id} className="flex items-center justify-between">
+          <span>{s.device}</span>
+          {s.current ? <span>Current</span> : <button type="button" onClick={() => setSessions((p) => p.filter((x) => x.id !== s.id))}>Revoke</button>}
+        </li>
+      ))}
+    </ul>
+  );
+}`,
+    },
+    {
+      id: "audit-trail-timeline",
+      name: "Security Audit Trail Timeline",
+      category: "Security, Auth & DevOps",
+      description: "Filterable Auth/Deploy/Billing audit ledger with expandable structured JSON event metadata.",
+      isNew: true,
+      component: <AuditTrailTimeline />,
+      codeSnippet: `import { useState } from "react";
+
+const EVENTS = [
+  { id: "1", scope: "Deploy", action: "Promoted v5.5.0 to production", meta: '{"region":"sin1"}' },
+  { id: "2", scope: "Auth", action: "Rotated webhook signing key", meta: '{"alg":"HMAC-SHA256"}' },
+];
+
+export function AuditTrailTimeline() {
+  const [openId, setOpenId] = useState<string | null>("1");
+  return (
+    <div className="w-full max-w-sm space-y-2 rounded-xl border border-neutral-200 bg-white p-4 font-mono text-xs dark:border-neutral-800 dark:bg-neutral-950">
+      {EVENTS.map((ev) => (
+        <div key={ev.id} className="rounded border border-neutral-200 p-2 dark:border-neutral-800">
+          <button type="button" onClick={() => setOpenId(openId === ev.id ? null : ev.id)} className="w-full text-left font-semibold">{ev.action}</button>
+          {openId === ev.id && <pre className="mt-1 text-[10px] text-neutral-500">{ev.meta}</pre>}
+        </div>
+      ))}
+    </div>
+  );
+}`,
+    },
+    {
+      id: "checkout-order-summary",
+      name: "Checkout Order & Promo Summary",
+      category: "Fintech & Commerce",
+      description: "Interactive cart summary with quantity stepper, promo codes (NAWFAL20/FREESHIP), shipping, and receipt.",
+      isNew: true,
+      component: <CheckoutOrderSummary />,
+      codeSnippet: `import { useState } from "react";
+
+export function CheckoutOrderSummary() {
+  const [qty, setQty] = useState(2);
+  const [promo, setPromo] = useState("");
+  const subtotal = qty * 49;
+  const discount = promo.toUpperCase() === "NAWFAL20" ? Math.round(subtotal * 0.2) : 0;
+
+  return (
+    <div className="w-full max-w-sm space-y-2 rounded-xl border border-neutral-200 bg-white p-4 font-mono text-xs dark:border-neutral-800 dark:bg-neutral-950">
+      <div className="flex justify-between"><span>Pro License × {qty}</span><button type="button" onClick={() => setQty((q) => q + 1)}>+1</button></div>
+      <input value={promo} onChange={(e) => setPromo(e.target.value)} placeholder="Code: NAWFAL20" className="w-full rounded border px-2 py-1" />
+      <p className="font-bold tabular-nums">Total: \${subtotal - discount}</p>
+    </div>
+  );
+}`,
+    },
+    {
+      id: "rich-markdown-composer",
+      name: "Rich Markdown Composer",
+      category: "Workflow & Collaboration",
+      description: "Tabbed Write/Preview Markdown editor with formatting toolbar insertions and live word/character counter.",
+      isNew: true,
+      component: <RichMarkdownComposer />,
+      codeSnippet: `import { useState } from "react";
+
+export function RichMarkdownComposer() {
+  const [mode, setMode] = useState<"write" | "preview">("write");
+  const [text, setText] = useState("## Release Notes\\n- Shipped v5.5");
+
+  return (
+    <div className="w-full max-w-sm rounded-xl border border-neutral-200 bg-white p-3 font-mono text-xs dark:border-neutral-800 dark:bg-neutral-950">
+      <div className="mb-2 flex gap-2">
+        <button type="button" onClick={() => setMode("write")}>Write</button>
+        <button type="button" onClick={() => setMode("preview")}>Preview</button>
+      </div>
+      {mode === "write" ? <textarea rows={4} value={text} onChange={(e) => setText(e.target.value)} className="w-full bg-transparent" /> : <div className="whitespace-pre-wrap">{text}</div>}
+    </div>
+  );
+}`,
+    },
+    {
+      id: "thread-comment-resolver",
+      name: "PR Thread Comment Resolver",
+      category: "Workflow & Collaboration",
+      description: "Inline code review discussion thread with live reply form, reaction toggle, and Resolve/Reopen state.",
+      isNew: true,
+      component: <ThreadCommentResolver />,
+      codeSnippet: `import { useState } from "react";
+
+export function ThreadCommentResolver() {
+  const [resolved, setResolved] = useState(false);
+  const [reply, setReply] = useState("");
+  const [items, setItems] = useState(["Protect LCP with below-the-fold deferral."]);
+
+  return (
+    <div className="w-full max-w-sm space-y-2 rounded-xl border border-neutral-200 bg-white p-4 font-mono text-xs dark:border-neutral-800 dark:bg-neutral-950">
+      <button type="button" onClick={() => setResolved((v) => !v)}>{resolved ? "Reopen" : "Resolve"}</button>
+      {items.map((body, i) => <p key={i}>{body}</p>)}
+      <form onSubmit={(e) => { e.preventDefault(); if (reply) { setItems([...items, reply]); setReply(""); } }}>
+        <input value={reply} onChange={(e) => setReply(e.target.value)} placeholder="Reply..." className="w-full rounded border px-2 py-1" />
+      </form>
+    </div>
+  );
+}`,
+    },
+    {
+      id: "meeting-slot-scheduler",
+      name: "Meeting Slot Scheduler",
+      category: "Workflow & Collaboration",
+      description: "Timezone-aware appointment slot picker (WIB/UTC/EST) with date selector and live booking confirmation.",
+      isNew: true,
+      component: <MeetingSlotScheduler />,
+      codeSnippet: `import { useState } from "react";
+
+export function MeetingSlotScheduler() {
+  const [tz, setTz] = useState<"WIB" | "UTC">("WIB");
+  const [slot, setSlot] = useState("14:00");
+  const [booked, setBooked] = useState(false);
+
+  return (
+    <div className="w-full max-w-sm space-y-2 rounded-xl border border-neutral-200 bg-white p-4 font-mono text-xs dark:border-neutral-800 dark:bg-neutral-950">
+      <div className="flex justify-between"><span>30m Call</span><button type="button" onClick={() => setTz(tz === "WIB" ? "UTC" : "WIB")}>{tz}</button></div>
+      <div className="grid grid-cols-2 gap-1.5">{["09:30", "14:00"].map((s) => <button key={s} type="button" onClick={() => setSlot(s)} className="rounded border py-1">{s}</button>)}</div>
+      <button type="button" onClick={() => setBooked(true)} className="w-full rounded bg-neutral-900 py-1.5 text-white dark:bg-white dark:text-black">{booked ? "Reserved" : \`Confirm \${slot} \${tz}\`}</button>
+    </div>
+  );
+}`,
+    },
+    {
+      id: "team-presence-board",
+      name: "Team Presence & Invite Board",
+      category: "Workflow & Collaboration",
+      description: "Workspace roster with live personal status selector and working email invite submission.",
+      isNew: true,
+      component: <TeamPresenceBoard />,
+      codeSnippet: `import { useState } from "react";
+
+export function TeamPresenceBoard() {
+  const [status, setStatus] = useState("In Focus");
+  const [members, setMembers] = useState(["Nawfal Irfan", "Raka Pratama"]);
+  const [email, setEmail] = useState("");
+
+  return (
+    <div className="w-full max-w-sm space-y-2 rounded-xl border border-neutral-200 bg-white p-4 font-mono text-xs dark:border-neutral-800 dark:bg-neutral-950">
+      <select value={status} onChange={(e) => setStatus(e.target.value)} className="rounded border px-2 py-1"><option>Available</option><option>In Focus</option></select>
+      {members.map((m) => <p key={m}>{m}</p>)}
+      <form onSubmit={(e) => { e.preventDefault(); if (email.includes("@")) { setMembers([...members, email]); setEmail(""); } }}>
+        <input value={email} onChange={(e) => setEmail(e.target.value)} placeholder="dev@company.com" className="w-full rounded border px-2 py-1" />
+      </form>
+    </div>
+  );
+}`,
+    },
+    {
+      id: "notification-inbox-center",
+      name: "Notification Inbox Center",
+      category: "Workflow & Collaboration",
+      description: "Filterable All/Unread alert center with individual read toggle, bulk Mark All Read, dismiss, and empty state.",
+      isNew: true,
+      component: <NotificationInboxCenter />,
+      codeSnippet: `import { useState } from "react";
+
+export function NotificationInboxCenter() {
+  const [alerts, setAlerts] = useState([{ id: "1", title: "Deploy succeeded", unread: true }]);
+  return (
+    <div className="w-full max-w-sm space-y-2 rounded-xl border border-neutral-200 bg-white p-4 font-mono text-xs dark:border-neutral-800 dark:bg-neutral-950">
+      <button type="button" onClick={() => setAlerts((a) => a.map((x) => ({ ...x, unread: false })))}>Mark all read</button>
+      {alerts.map((a) => <p key={a.id}>{a.title} ({a.unread ? "Unread" : "Read"})</p>)}
+    </div>
+  );
+}`,
+    },
+    {
+      id: "stepper-checkout-form",
+      name: "Validated Multi-Step Form",
+      category: "Interactive Inputs & Controls",
+      description: "3-step workspace onboarding flow with live email/slug validation, preserved input on error, and review.",
+      isNew: true,
+      component: <StepperCheckoutForm />,
+      codeSnippet: `import { useState } from "react";
+
+export function StepperCheckoutForm() {
+  const [step, setStep] = useState(1);
+  const [email, setEmail] = useState("dev@nawfal.site");
+  return (
+    <div className="w-full max-w-sm space-y-2 rounded-xl border border-neutral-200 bg-white p-4 font-mono text-xs dark:border-neutral-800 dark:bg-neutral-950">
+      <p>Step {step} / 3</p>
+      {step === 1 && <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} className="w-full rounded border px-2 py-1" />}
+      <button type="button" onClick={() => setStep((s) => Math.min(3, s + 1))}>Continue</button>
+    </div>
+  );
+}`,
+    },
+    {
+      id: "password-strength-vault",
+      name: "Password Entropy Vault",
+      category: "Security, Auth & DevOps",
+      description: "Live 5-rule password strength meter with Web Crypto generator, visibility toggle, and clipboard copy.",
+      isNew: true,
+      component: <PasswordStrengthVault />,
+      codeSnippet: `import { useState } from "react";
+
+export function PasswordStrengthVault() {
+  const [pw, setPw] = useState("Nwf!2026#EdgeKey");
+  const score = [pw.length >= 12, /[A-Z]/.test(pw), /[a-z]/.test(pw), /[0-9]/.test(pw), /[^A-Za-z0-9]/.test(pw)].filter(Boolean).length;
+
+  return (
+    <div className="w-full max-w-sm space-y-2 rounded-xl border border-neutral-200 bg-white p-4 font-mono text-xs dark:border-neutral-800 dark:bg-neutral-950">
+      <input value={pw} onChange={(e) => setPw(e.target.value)} className="w-full rounded border px-2 py-1" />
+      <p>Strength: {score}/5</p>
+    </div>
+  );
+}`,
+    },
+    {
+      id: "http-request-playground",
+      name: "HTTP Request Playground",
+      category: "DevTools & System Ops",
+      description: "Interactive REST endpoint runner supporting GET/POST/PATCH/DELETE, latency readout, and JSON copy.",
+      isNew: true,
+      component: <HttpRequestPlayground />,
+      codeSnippet: `import { useState } from "react";
+
+export function HttpRequestPlayground() {
+  const [method, setMethod] = useState("GET");
+  const [path, setPath] = useState("/api/v1/registry");
+  const [status, setStatus] = useState(200);
+
+  return (
+    <div className="w-full max-w-sm space-y-2 rounded-xl border border-neutral-200 bg-white p-4 font-mono text-xs dark:border-neutral-800 dark:bg-neutral-950">
+      <div className="flex gap-1.5">
+        <select value={method} onChange={(e) => setMethod(e.target.value)} className="rounded border px-2 py-1"><option>GET</option><option>POST</option></select>
+        <input value={path} onChange={(e) => setPath(e.target.value)} className="flex-1 rounded border px-2 py-1" />
+        <button type="button" onClick={() => setStatus(method === "POST" ? 201 : 200)} className="rounded bg-neutral-900 px-2 text-white">Send</button>
+      </div>
+      <pre className="rounded bg-neutral-950 p-2 text-neutral-200">HTTP {status} OK</pre>
+    </div>
+  );
+}`,
+    },
+    {
+      id: "env-variable-editor",
+      name: "Environment Secret (.env) Editor",
+      category: "DevTools & System Ops",
+      description: "Interactive .env vault with mask/reveal toggles, Prod/Preview/Dev scope tags, add/delete, and .env copy.",
+      isNew: true,
+      component: <EnvVariableEditor />,
+      codeSnippet: `import { useState } from "react";
+
+export function EnvVariableEditor() {
+  const [rows, setRows] = useState([{ key: "DATABASE_URL", value: "postgres://sin1", revealed: false }]);
+  return (
+    <div className="w-full max-w-sm space-y-2 rounded-xl border border-neutral-200 bg-white p-4 font-mono text-xs dark:border-neutral-800 dark:bg-neutral-950">
+      {rows.map((r, i) => (
+        <div key={r.key} className="flex justify-between">
+          <span>{r.key}={r.revealed ? r.value : "••••••"}</span>
+          <button type="button" onClick={() => setRows((p) => p.map((x, idx) => idx === i ? { ...x, revealed: !x.revealed } : x))}>Toggle</button>
+        </div>
+      ))}
+    </div>
+  );
+}`,
+    },
+    {
+      id: "cron-schedule-builder",
+      name: "Cron Schedule Builder",
+      category: "DevTools & System Ops",
+      description: "5-field Cron studio with 5m/Hourly/Daily/Weekly presets, human summary, next runs, and clipboard copy.",
+      isNew: true,
+      component: <CronScheduleBuilder />,
+      codeSnippet: `import { useState } from "react";
+
+const PRESETS = [{ label: "5m", expr: "*/5 * * * *" }, { label: "Daily", expr: "0 2 * * *" }];
+
+export function CronScheduleBuilder() {
+  const [idx, setIdx] = useState(0);
+  return (
+    <div className="w-full max-w-sm space-y-2 rounded-xl border border-neutral-200 bg-white p-4 font-mono text-xs dark:border-neutral-800 dark:bg-neutral-950">
+      <div className="flex gap-1">{PRESETS.map((p, i) => <button key={p.label} type="button" onClick={() => setIdx(i)} className="rounded border px-2 py-0.5">{p.label}</button>)}</div>
+      <p className="font-bold">{PRESETS[idx].expr}</p>
+    </div>
+  );
+}`,
+    },
+    {
+      id: "schema-json-explorer",
+      name: "JSON Schema & Path Explorer",
+      category: "DevTools & System Ops",
+      description: "Filterable collapsible JSON tree with type labels and click-to-copy JSONPath expressions.",
+      isNew: true,
+      component: <SchemaJsonExplorer />,
+      codeSnippet: `import { useState } from "react";
+
+const ROWS = [{ path: "$.package", val: '"nawfal-ui"' }, { path: "$.version", val: '"5.5.0"' }];
+
+export function SchemaJsonExplorer() {
+  const [copied, setCopied] = useState("");
+  return (
+    <ul className="w-full max-w-sm space-y-1 rounded-xl border border-neutral-200 bg-white p-4 font-mono text-xs dark:border-neutral-800 dark:bg-neutral-950">
+      {ROWS.map((r) => (
+        <li key={r.path}><button type="button" onClick={() => { navigator.clipboard.writeText(r.path); setCopied(r.path); }}>{r.path}: {r.val} {copied === r.path ? "(Copied)" : ""}</button></li>
+      ))}
+    </ul>
+  );
+}`,
+    },
+    {
+      id: "uptime-status-grid",
+      name: "30-Day Service Uptime Grid",
+      category: "Telemetry & System Signals",
+      description: "Multi-service availability bar matrix with interactive day-level inspection and SLA readouts.",
+      isNew: true,
+      component: <UptimeStatusGrid />,
+      codeSnippet: `export function UptimeStatusGrid() {
+  return (
+    <div className="w-full max-w-sm space-y-2 rounded-xl border border-neutral-200 bg-white p-4 font-mono text-xs dark:border-neutral-800 dark:bg-neutral-950">
+      <div className="flex justify-between"><span>API Gateway</span><span className="tabular-nums">99.98%</span></div>
+      <div className="grid grid-cols-12 gap-0.5">{Array.from({ length: 12 }, (_, i) => <div key={i} className="h-4 rounded-[2px] bg-neutral-900 dark:bg-white" />)}</div>
+    </div>
+  );
+}`,
+    },
+    {
+      id: "heatmap-contribution-grid",
+      name: "Activity Contribution Heatmap",
+      category: "Enterprise Data & SaaS",
+      description: "8-week monochrome activity heatmap with Deploys/Commits/PRs metric switch and cell inspector.",
+      isNew: true,
+      component: <HeatmapContributionGrid />,
+      codeSnippet: `import { useState } from "react";
+
+export function HeatmapContributionGrid() {
+  const [selected, setSelected] = useState<number | null>(null);
+  return (
+    <div className="w-full max-w-sm space-y-2 rounded-xl border border-neutral-200 bg-white p-4 font-mono text-xs dark:border-neutral-800 dark:bg-neutral-950">
+      <p>{selected !== null ? \`Day \${selected + 1}\` : "Hover or click a day"}</p>
+      <div className="grid grid-cols-14 gap-1">{Array.from({ length: 28 }, (_, i) => <button key={i} type="button" onClick={() => setSelected(i)} className="aspect-square rounded bg-neutral-900/60 dark:bg-white/60" />)}</div>
+    </div>
+  );
+}`,
+    },
+  ];
+
+  const newComponentsCount = uikitComponents.filter(
+    (item) => "isNew" in item && item.isNew
+  ).length;
+
+  const filteredComponents = uikitComponents.filter((item) => {
+    const matchesNew = !onlyNew || ("isNew" in item && Boolean(item.isNew));
+    const matchesCategory =
+      selectedCategory === "All System Components" ||
+      item.category === selectedCategory;
+    const q = searchQuery.trim().toLowerCase();
+    const matchesSearch =
+      !q ||
+      item.name.toLowerCase().includes(q) ||
+      item.id.toLowerCase().includes(q) ||
+      item.category.toLowerCase().includes(q) ||
+      item.description.toLowerCase().includes(q);
+    return matchesNew && matchesCategory && matchesSearch;
+  });
+
+  const activeCliInit =
+    cliLang === "js" ? "npx nawfal-ui@latest init --js" : "npx nawfal-ui@latest init";
+
   const handleCopyCli = () => {
-    navigator.clipboard.writeText("npx nawfal-ui@latest init");
+    navigator.clipboard.writeText(activeCliInit);
     setCopiedCli(true);
     setTimeout(() => setCopiedCli(false), 2000);
   };
 
+  const hasFilters =
+    selectedCategory !== "All System Components" ||
+    searchQuery.trim() !== "" ||
+    onlyNew;
+
   return (
-    <div className="pad-x min-h-[100svh] w-full pb-8 pt-4 sm:pb-12 md:pt-8">
-      {/* Ecosystem Hero Header */}
-      <section className="relative overflow-hidden rounded-xl border border-neutral-200 bg-white p-4 text-neutral-900 dark:border-neutral-800 dark:bg-black dark:text-white shadow-xs sm:p-5 md:p-6">
-        <div className="flex flex-col items-start justify-between gap-3 sm:gap-4 md:flex-row md:items-center">
-          <div className="min-w-0 flex-1">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded border border-neutral-200 bg-neutral-100 px-2 py-0.5 font-mono text-[9px] uppercase text-neutral-700 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-300 sm:text-[10px]">
-                v5.4.0 Enterprise Edition
-              </span>
-              <span className="flex items-center gap-1 font-mono text-[9px] text-emerald-700 dark:text-emerald-400 sm:text-[10px]">
-                <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-600 dark:bg-emerald-400" /> {uikitComponents.length} Components Verified
-              </span>
-            </div>
-            <h1 className="mt-2 text-xl font-extrabold tracking-tight text-neutral-900 dark:text-white sm:text-2xl md:text-3xl">
-              Nawfal UI Kit
+    <div className="flex min-h-[100svh] w-full flex-col bg-background text-foreground">
+      {/* Editorial Header Matching /projects & /certificate */}
+      <header className="border-b border-border/80">
+        <div className="pad-x grid grid-cols-1 gap-8 py-12 md:py-16 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.95fr)] lg:items-end lg:gap-12">
+          <div className="flex flex-col gap-3.5">
+            <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
+              Nawfal UI Ecosystem · v5.5.0 Source-Owned
+            </p>
+            <h1 className="font-sans text-[clamp(2.2rem,5vw,4.2rem)] font-semibold leading-[0.98] tracking-[-0.035em] text-foreground">
+              <KineticLineReveal immediate>
+                <span className="block">Nawfal UI Kit</span>
+              </KineticLineReveal>
             </h1>
-            <p className="mt-1 text-[11px] text-neutral-600 dark:text-neutral-400 max-w-xl sm:text-xs">
-              Source-owned monochrome component library covering enterprise SaaS tables, AI agent traces, auth vaults, motion primitives, and copyable TSX/JSX/Vue/HTML code.
+            <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+              {uikitComponents.length} interactive monochrome primitives built for real SaaS, fintech, auth/RBAC, collaboration, DevTools, and AI interfaces. Copy clean source directly in TSX, JSX, Vue 3, or HTML.
             </p>
           </div>
 
-          {/* CLI Copy Bar */}
-          <button
-            type="button"
-            onClick={handleCopyCli}
-            aria-label="Copy CLI command npx nawfal-ui@latest init"
-            className="group flex min-h-[44px] w-full items-center justify-between gap-2 rounded-lg border border-neutral-200 bg-neutral-50 px-3 py-2 font-mono text-[11px] text-neutral-800 transition-colors hover:border-neutral-400 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-300 dark:hover:border-neutral-600 sm:w-auto sm:gap-3 sm:px-3.5 sm:text-xs"
-          >
-            <span className="flex min-w-0 items-center gap-2">
-              <Terminal aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-neutral-500 dark:text-neutral-400 sm:h-4 sm:w-4" />
-              <span className="truncate">npx nawfal-ui@latest init</span>
-            </span>
-            <span aria-hidden="true" className="shrink-0 rounded border border-neutral-300 bg-neutral-200 p-1 text-neutral-700 group-hover:text-black dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-300 dark:group-hover:text-white">
-              {copiedCli ? <Check className="h-3 w-3 text-emerald-600 dark:text-emerald-400" /> : <Copy className="h-3 w-3" />}
-            </span>
-          </button>
+          <div className="flex flex-col gap-4 border-t border-border pt-6 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+            <dl className="grid grid-cols-3 gap-4">
+              <div>
+                <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
+                  Primitives
+                </dt>
+                <dd className="mt-1 font-sans text-2xl font-semibold tabular-nums tracking-tight text-foreground sm:text-3xl">
+                  {uikitComponents.length}
+                </dd>
+              </div>
+              <div>
+                <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
+                  Templates
+                </dt>
+                <dd className="mt-1 font-sans text-2xl font-semibold tabular-nums tracking-tight text-foreground sm:text-3xl">
+                  32
+                </dd>
+              </div>
+              <div>
+                <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
+                  Dev Tools
+                </dt>
+                <dd className="mt-1 font-sans text-2xl font-semibold tabular-nums tracking-tight text-foreground sm:text-3xl">
+                  10
+                </dd>
+              </div>
+            </dl>
+
+            {/* Interactive CLI Copy Bar with TS/JS Toggle */}
+            <div className="flex flex-col gap-2 border-t border-border pt-4 sm:flex-row sm:items-center">
+              <div
+                role="group"
+                aria-label="Choose CLI project language"
+                className="inline-flex shrink-0 rounded-md border border-border bg-card p-0.5 font-mono text-[10px]"
+              >
+                {(["ts", "js"] as const).map((lang) => (
+                  <button
+                    key={lang}
+                    type="button"
+                    aria-pressed={cliLang === lang}
+                    onClick={() => setCliLang(lang)}
+                    className={`min-h-[34px] rounded px-2.5 uppercase transition-colors ${
+                      cliLang === lang
+                        ? "bg-primary font-semibold text-primary-foreground"
+                        : "text-muted-foreground hover:text-foreground"
+                    }`}
+                  >
+                    {lang}
+                  </button>
+                ))}
+              </div>
+              <button
+                type="button"
+                onClick={handleCopyCli}
+                aria-label={`Copy CLI command ${activeCliInit}`}
+                className="kinetic-press group flex min-h-[42px] min-w-0 flex-1 items-center justify-between gap-2 rounded-md border border-border bg-card px-3 py-2 font-mono text-xs text-foreground hover:border-foreground/35"
+              >
+                <span className="flex min-w-0 items-center gap-2">
+                  <Terminal
+                    aria-hidden="true"
+                    className="h-3.5 w-3.5 shrink-0 text-muted-foreground"
+                  />
+                  <span className="truncate">{activeCliInit}</span>
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="shrink-0 rounded border border-border bg-muted p-1 text-foreground"
+                >
+                  {copiedCli ? (
+                    <Check className="h-3.5 w-3.5" />
+                  ) : (
+                    <Copy className="h-3.5 w-3.5" />
+                  )}
+                </span>
+              </button>
+            </div>
+          </div>
         </div>
-      </section>
+      </header>
 
-      {/* Sticky Navigation Tabs */}
-      <nav className="sticky top-[57px] z-30 my-3 flex items-center justify-between gap-1 overflow-x-auto rounded-lg border border-neutral-200 bg-white/90 p-1 backdrop-blur-md no-scrollbar dark:border-neutral-800 dark:bg-neutral-950/90 sm:my-6 sm:gap-2 touch-pan-x scroll-smooth">
-        <div className="flex shrink-0 items-center gap-0.5 sm:gap-1">
-          <button
-            onClick={() => setActiveTab("components")}
-            className={`shrink-0 flex items-center gap-1.5 rounded px-2.5 py-1.5 text-[11px] sm:text-xs font-semibold whitespace-nowrap transition-all ${
-              activeTab === "components"
-                ? "bg-neutral-900 text-white dark:bg-white dark:text-black shadow-xs"
-                : "text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white"
-            }`}
-          >
-            <Layers className="h-3.5 w-3.5 shrink-0" />
-            <span className="whitespace-nowrap">Components ({uikitComponents.length})</span>
-          </button>
+      <div className="pad-x flex flex-1 flex-col pb-12 pt-5 sm:pb-16">
+        {/* Sticky Hub Section Navigation */}
+        <nav
+          aria-label="Nawfal UI Kit sections"
+          className="sticky top-[57px] z-30 mb-6 flex items-center justify-between gap-2 overflow-x-auto rounded-lg border border-border bg-background/95 p-1 backdrop-blur-md no-scrollbar touch-pan-x"
+        >
+          <div className="flex shrink-0 items-center gap-1">
+            {[
+              {
+                id: "components" as const,
+                label: `Components (${uikitComponents.length})`,
+                icon: Layers,
+              },
+              { id: "templates" as const, label: "Templates (32)", icon: LayoutGrid },
+              { id: "tools" as const, label: "Tools (10)", icon: Sliders },
+              { id: "playground" as const, label: "Design Studio", icon: Sliders },
+              { id: "documents" as const, label: "Docs", icon: Code2 },
+              { id: "learn" as const, label: "Learn & FAQ", icon: BookOpen },
+              { id: "community" as const, label: "Community", icon: Users },
+            ].map((tab) => {
+              const Icon = tab.icon;
+              const isActive = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  aria-current={isActive ? "page" : undefined}
+                  onClick={() => switchTab(tab.id)}
+                  className={`flex min-h-[38px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md px-3 py-1.5 font-mono text-[11px] font-semibold transition-colors ${
+                    isActive
+                      ? "bg-primary text-primary-foreground"
+                      : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                  }`}
+                >
+                  <Icon aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
+                  <span>{tab.label}</span>
+                </button>
+              );
+            })}
+          </div>
+        </nav>
 
-          <button
-            onClick={() => setActiveTab("documents")}
-            className={`shrink-0 flex items-center gap-1.5 rounded px-2.5 py-1.5 text-[11px] sm:text-xs font-semibold whitespace-nowrap transition-all ${
-              activeTab === "documents"
-                ? "bg-neutral-900 text-white dark:bg-white dark:text-black shadow-xs"
-                : "text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white"
-            }`}
-          >
-            <Code2 className="h-3.5 w-3.5 shrink-0" />
-            <span className="whitespace-nowrap">Documents</span>
-          </button>
-
-          <button
-            onClick={() => setActiveTab("tools")}
-            className={`shrink-0 flex items-center gap-1.5 rounded px-2.5 py-1.5 text-[11px] sm:text-xs font-semibold whitespace-nowrap transition-all ${
-              activeTab === "tools"
-                ? "bg-neutral-900 text-white dark:bg-white dark:text-black shadow-xs"
-                : "text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white"
-            }`}
-          >
-            <Sliders className="h-3.5 w-3.5 shrink-0" />
-            <span className="whitespace-nowrap">Tools</span>
-          </button>
-
-          <button
-            onClick={() => setActiveTab("templates")}
-            className={`shrink-0 flex items-center gap-1.5 rounded px-2.5 py-1.5 text-[11px] sm:text-xs font-semibold whitespace-nowrap transition-all ${
-              activeTab === "templates"
-                ? "bg-neutral-900 text-white dark:bg-white dark:text-black shadow-xs"
-                : "text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white"
-            }`}
-          >
-            <LayoutGrid className="h-3.5 w-3.5 shrink-0" />
-            <span className="whitespace-nowrap">Templates</span>
-          </button>
-
-          <button
-            onClick={() => setActiveTab("playground")}
-            className={`shrink-0 flex items-center gap-1.5 rounded px-2.5 py-1.5 text-[11px] sm:text-xs font-semibold whitespace-nowrap transition-all ${
-              activeTab === "playground"
-                ? "bg-neutral-900 text-white dark:bg-white dark:text-black shadow-xs"
-                : "text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white"
-            }`}
-          >
-            <Sliders className="h-3.5 w-3.5 shrink-0" />
-            <span className="whitespace-nowrap">Design Studio</span>
-          </button>
-
-          <button
-            onClick={() => setActiveTab("learn")}
-            className={`shrink-0 flex items-center gap-1.5 rounded px-2.5 py-1.5 text-[11px] sm:text-xs font-semibold whitespace-nowrap transition-all ${
-              activeTab === "learn"
-                ? "bg-neutral-900 text-white dark:bg-white dark:text-black shadow-xs"
-                : "text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white"
-            }`}
-          >
-            <BookOpen className="h-3.5 w-3.5 shrink-0" />
-            <span className="whitespace-nowrap">Learn & FAQ</span>
-          </button>
-
-          <button
-            onClick={() => setActiveTab("community")}
-            className={`shrink-0 flex items-center gap-1.5 rounded px-2.5 py-1.5 text-[11px] sm:text-xs font-semibold whitespace-nowrap transition-all ${
-              activeTab === "community"
-                ? "bg-neutral-900 text-white dark:bg-white dark:text-black shadow-xs"
-                : "text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white"
-            }`}
-          >
-            <Users className="h-3.5 w-3.5 shrink-0" />
-            <span className="whitespace-nowrap">Community</span>
-          </button>
-        </div>
-
-        <div className="hidden shrink-0 items-center gap-1.5 px-2 font-mono text-[10px] text-neutral-400 lg:flex">
-          <Zap className="h-3 w-3 text-neutral-400" />
-          <span>Enterprise Taxonomy</span>
-        </div>
-      </nav>
-
-      {/* Tab Content Display */}
-      <AnimatePresence mode="wait">
         {/* Tab 1: Components Sandbox */}
         {activeTab === "components" && (
-          <motion.div
-            key="tab-components"
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.15 }}
-            className="flex flex-col gap-4"
-          >
-            {/* Category Filter Toolbar */}
-            <div className="flex w-full flex-col gap-2 overflow-hidden rounded-lg border border-neutral-200 bg-neutral-50/50 p-2 backdrop-blur-md dark:border-neutral-800 dark:bg-neutral-900/40 sm:flex-row sm:items-center sm:gap-2">
-              {/* Category Pills Slider Container with Left & Right Arrow Controls */}
-              <div className="relative flex min-w-0 flex-1 items-center gap-1">
-                {/* Left Scroll Arrow Button */}
+          <div className="flex flex-col gap-5">
+            {/* Upgraded Filter, Search & Density Workbench */}
+            <div className="flex flex-col gap-3 rounded-xl border border-border bg-card p-3">
+              {/* Row 1: Category Slider */}
+              <div className="relative flex min-w-0 items-center gap-1.5">
                 <button
                   type="button"
                   onClick={() => scrollCategory("left")}
-                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded border border-neutral-200 bg-white text-neutral-600 shadow-xs transition-colors hover:bg-neutral-100 hover:text-black dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-white"
-                  title="Scroll Left"
                   aria-label="Scroll categories left"
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-border bg-background text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                 >
-                  <ChevronLeft className="h-3.5 w-3.5" />
+                  <ChevronLeft aria-hidden="true" className="h-4 w-4" />
                 </button>
 
-                {/* Draggable & Scrollable Category Bar */}
                 <div
                   ref={categoryScrollRef}
+                  role="tablist"
+                  aria-label="Filter components by category"
                   onMouseDown={handleMouseDown}
                   onMouseLeave={handleMouseLeaveOrUp}
                   onMouseUp={handleMouseLeaveOrUp}
                   onMouseMove={handleMouseMove}
-                  className={`flex min-w-0 flex-1 items-center gap-1 overflow-x-auto py-0.5 no-scrollbar select-none ${
+                  className={`flex min-w-0 flex-1 select-none items-center gap-1.5 overflow-x-auto py-0.5 no-scrollbar ${
                     isDragging ? "cursor-grabbing" : "cursor-grab"
                   }`}
                 >
@@ -2232,55 +2828,150 @@ export function SpotlightMetricBento() {
                       cat === "All System Components"
                         ? uikitComponents.length
                         : uikitComponents.filter((c) => c.category === cat).length;
+                    const isSelected = selectedCategory === cat;
                     return (
                       <button
                         key={cat}
+                        type="button"
+                        role="tab"
+                        aria-selected={isSelected}
                         onClick={() => {
                           if (!isDragging) setSelectedCategory(cat);
                         }}
-                        className={`flex shrink-0 items-center gap-1 rounded px-2.5 py-1 text-[10px] font-medium transition-all whitespace-nowrap sm:text-[11px] ${
-                          selectedCategory === cat
-                            ? "bg-neutral-900 text-white shadow-xs dark:bg-white dark:text-black font-semibold"
-                            : "bg-white text-neutral-600 hover:bg-neutral-200 dark:bg-neutral-800 dark:text-neutral-300 dark:hover:bg-neutral-700"
+                        className={`flex min-h-[36px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md border px-3 py-1 font-mono text-[11px] transition-colors ${
+                          isSelected
+                            ? "border-primary bg-primary font-semibold text-primary-foreground"
+                            : "border-border bg-background text-muted-foreground hover:border-foreground/30 hover:text-foreground"
                         }`}
                       >
                         <span>{cat}</span>
-                        <span className="font-mono text-[8px] opacity-70 sm:text-[9px]">({count})</span>
+                        <span className="tabular-nums text-[10px] opacity-75">
+                          {String(count).padStart(2, "0")}
+                        </span>
                       </button>
                     );
                   })}
                 </div>
 
-                {/* Right Scroll Arrow Button */}
                 <button
                   type="button"
                   onClick={() => scrollCategory("right")}
-                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded border border-neutral-200 bg-white text-neutral-600 shadow-xs transition-colors hover:bg-neutral-100 hover:text-black dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-white"
-                  title="Scroll Right"
                   aria-label="Scroll categories right"
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-border bg-background text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                 >
-                  <ChevronRight className="h-3.5 w-3.5" />
+                  <ChevronRight aria-hidden="true" className="h-4 w-4" />
                 </button>
               </div>
 
-              {/* Search Input */}
-              <div className="relative w-full shrink-0 sm:w-44 md:w-48">
-                <Search aria-hidden="true" className="absolute left-2.5 top-1/2 h-3 w-3 -translate-y-1/2 text-neutral-500" />
-                <input
-                  type="search"
-                  aria-label="Filter UI Kit components"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Filter components..."
-                  className="min-h-[36px] w-full rounded border border-neutral-300 bg-white py-1.5 pl-8 pr-2.5 text-xs text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-100 sm:py-1"
-                />
+              {/* Row 2: Search + New in v5.5 Filter + Grid Density + Counter */}
+              <div className="flex flex-col gap-2.5 border-t border-border pt-3 sm:flex-row sm:items-center sm:justify-between">
+                <div className="relative flex-1 sm:max-w-sm">
+                  <Search
+                    aria-hidden="true"
+                    className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground"
+                  />
+                  <input
+                    type="search"
+                    aria-label="Search UI Kit components by name, slug, or capability"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder="Search RBAC, invoice, cron, markdown, AI..."
+                    className="min-h-[40px] w-full rounded-md border border-border bg-background py-1.5 pl-9 pr-9 text-xs text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  />
+                  {searchQuery && (
+                    <button
+                      type="button"
+                      onClick={() => setSearchQuery("")}
+                      aria-label="Clear search query"
+                      className="absolute right-1.5 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded text-muted-foreground hover:bg-muted hover:text-foreground"
+                    >
+                      <X aria-hidden="true" className="h-3.5 w-3.5" />
+                    </button>
+                  )}
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    aria-pressed={onlyNew}
+                    onClick={() => setOnlyNew((v) => !v)}
+                    className={`min-h-[38px] rounded-md border px-3 font-mono text-[11px] font-semibold transition-colors ${
+                      onlyNew
+                        ? "border-primary bg-primary text-primary-foreground"
+                        : "border-border bg-background text-muted-foreground hover:text-foreground"
+                    }`}
+                  >
+                    New in v5.5 ({newComponentsCount})
+                  </button>
+
+                  <div
+                    role="group"
+                    aria-label="Grid column density"
+                    className="hidden rounded-md border border-border bg-background p-0.5 md:inline-flex"
+                  >
+                    <button
+                      type="button"
+                      aria-pressed={gridDensity === "spacious"}
+                      onClick={() => setGridDensity("spacious")}
+                      aria-label="Spacious 2-column grid"
+                      className={`inline-flex h-8 items-center gap-1 rounded px-2 font-mono text-[10px] ${
+                        gridDensity === "spacious"
+                          ? "bg-primary font-semibold text-primary-foreground"
+                          : "text-muted-foreground hover:text-foreground"
+                      }`}
+                    >
+                      <Columns2 aria-hidden="true" className="h-3.5 w-3.5" />
+                      <span>2-Col</span>
+                    </button>
+                    <button
+                      type="button"
+                      aria-pressed={gridDensity === "compact"}
+                      onClick={() => setGridDensity("compact")}
+                      aria-label="Compact 3-column grid"
+                      className={`inline-flex h-8 items-center gap-1 rounded px-2 font-mono text-[10px] ${
+                        gridDensity === "compact"
+                          ? "bg-primary font-semibold text-primary-foreground"
+                          : "text-muted-foreground hover:text-foreground"
+                      }`}
+                    >
+                      <Grid3X3 aria-hidden="true" className="h-3.5 w-3.5" />
+                      <span>3-Col</span>
+                    </button>
+                  </div>
+
+                  <span className="inline-flex min-h-[38px] items-center rounded-md border border-border bg-background px-2.5 font-mono text-[11px] tabular-nums text-muted-foreground">
+                    {String(filteredComponents.length).padStart(2, "0")} /{" "}
+                    {uikitComponents.length}
+                  </span>
+
+                  {hasFilters && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSelectedCategory("All System Components");
+                        setSearchQuery("");
+                        setOnlyNew(false);
+                      }}
+                      className="inline-flex min-h-[38px] items-center gap-1 rounded-md border border-border bg-background px-2.5 font-mono text-[11px] text-foreground hover:bg-muted"
+                    >
+                      <RotateCcw aria-hidden="true" className="h-3 w-3" />
+                      <span>Reset</span>
+                    </button>
+                  )}
+                </div>
               </div>
             </div>
 
-            {/* 3-Column Grid Layout */}
+            {/* Component Grid */}
             {filteredComponents.length > 0 ? (
-              <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
-                {filteredComponents.map((item) => (
+              <div
+                className={
+                  gridDensity === "spacious"
+                    ? "grid grid-cols-1 gap-5 lg:grid-cols-2"
+                    : "grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2 xl:grid-cols-3"
+                }
+              >
+                {filteredComponents.map((item, idx) => (
                   <ComponentCard
                     key={item.id}
                     id={item.id}
@@ -2289,65 +2980,46 @@ export function SpotlightMetricBento() {
                     description={item.description}
                     component={item.component}
                     codeSnippet={item.codeSnippet}
+                    isNew={"isNew" in item ? Boolean(item.isNew) : false}
+                    deferred={idx >= 6}
                   />
                 ))}
               </div>
             ) : (
-              <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-neutral-300 py-12 text-center dark:border-neutral-800">
-                <p className="text-xs text-neutral-500">No components found.</p>
+              <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-border bg-card px-6 py-16 text-center">
+                <p className="font-sans text-sm font-semibold text-foreground">
+                  No matching components found
+                </p>
+                <p className="mt-1 max-w-md text-xs text-muted-foreground">
+                  Zero primitives matched your current filter
+                  {searchQuery.trim() ? ` for "${searchQuery.trim()}"` : ""}.
+                  Reset filters to view all {uikitComponents.length} verified
+                  components.
+                </p>
                 <button
-                  onClick={() => { setSelectedCategory("All System Components"); setSearchQuery(""); }}
-                  className="mt-2 text-xs font-semibold underline text-neutral-900 dark:text-neutral-100"
+                  type="button"
+                  onClick={() => {
+                    setSelectedCategory("All System Components");
+                    setSearchQuery("");
+                    setOnlyNew(false);
+                  }}
+                  className="kinetic-press mt-4 inline-flex min-h-[40px] items-center gap-1.5 rounded-md bg-primary px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-primary-foreground"
                 >
-                  Reset filters
+                  <RotateCcw aria-hidden="true" className="h-3.5 w-3.5" />
+                  <span>Reset All Filters</span>
                 </button>
               </div>
             )}
-          </motion.div>
+          </div>
         )}
 
-        {/* Tab 2: Documents */}
-        {activeTab === "documents" && (
-          <motion.div key="tab-documents" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }}>
-            <DocsSection />
-          </motion.div>
-        )}
-
-        {/* Tab 3: Tools */}
-        {activeTab === "tools" && (
-          <motion.div key="tab-tools" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }}>
-            <ToolsSection />
-          </motion.div>
-        )}
-
-        {/* Tab 4: Templates */}
-        {activeTab === "templates" && (
-          <motion.div key="tab-templates" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }}>
-            <TemplatesSection />
-          </motion.div>
-        )}
-
-        {/* Tab 5: Playground */}
-        {activeTab === "playground" && (
-          <motion.div key="tab-playground" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }}>
-            <PlaygroundSection />
-          </motion.div>
-        )}
-
-        {/* Tab 6: Learn & FAQ */}
-        {activeTab === "learn" && (
-          <motion.div key="tab-learn" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }}>
-            <LearnSection />
-          </motion.div>
-        )}
-
-        {/* Tab 7: Community */}
-        {activeTab === "community" && (
-          <motion.div key="tab-community" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }}>
-            <CommunitySection />
-          </motion.div>
-        )}
-      </AnimatePresence>
+        {activeTab === "documents" && <DocsSection />}
+        {activeTab === "tools" && <ToolsSection />}
+        {activeTab === "templates" && <TemplatesSection />}
+        {activeTab === "playground" && <PlaygroundSection />}
+        {activeTab === "learn" && <LearnSection />}
+        {activeTab === "community" && <CommunitySection />}
+      </div>
     </div>
   );
 }

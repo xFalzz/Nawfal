@@ -15,7 +15,7 @@ const args = process.argv.slice(2);
 const command = args[0] || "init";
 
 console.log("\x1b[36m%s\x1b[0m", "==================================================");
-console.log("\x1b[1m\x1b[35m%s\x1b[0m", " NAWFAL UI KIT CLI - v5.4.0");
+console.log("\x1b[1m\x1b[35m%s\x1b[0m", " NAWFAL UI KIT CLI - v5.5.0");
 console.log("\x1b[36m%s\x1b[0m", "==================================================");
 
 if (command === "help" || command === "--help" || command === "-h") {
@@ -23,7 +23,7 @@ if (command === "help" || command === "--help" || command === "-h") {
 Usage:
   npx nawfal-ui@latest init         Initialize Nawfal UI Kit in current directory
   npx nawfal-ui@latest add <name>   Add specific UI Kit component
-  npx nawfal-ui@latest list         List all 72 available components
+  npx nawfal-ui@latest list         List all 92 available components
   npx nawfal-ui@latest help         Show CLI help menu
 
 Language & Framework Options:
@@ -40,23 +40,22 @@ General Options:
 }
 
 if (command === "list") {
-  console.log("\n\x1b[33mAvailable Enterprise Components (72 Total):\x1b[0m\n");
+  console.log("\n\x1b[33mAvailable Production Components (92 Total):\x1b[0m\n");
   const componentsList = [
+    "rbac-permission-matrix", "invoice-line-item-builder", "currency-converter-card", "pricing-tier-comparator",
+    "passkey-session-manager", "audit-trail-timeline", "checkout-order-summary", "rich-markdown-composer",
+    "thread-comment-resolver", "meeting-slot-scheduler", "team-presence-board", "notification-inbox-center",
+    "stepper-checkout-form", "password-strength-vault", "http-request-playground", "env-variable-editor",
+    "cron-schedule-builder", "schema-json-explorer", "uptime-status-grid", "heatmap-contribution-grid",
     "interactive-data-table", "kanban-task-card", "billing-usage-meter", "sparkline-kpi-deck",
     "api-key-vault-manager", "webhook-event-inspector", "feature-flag-matrix",
     "model-routing-matrix", "rag-citation-viewer", "agent-tool-call-trace",
     "date-range-preset-picker", "multi-tag-combobox", "file-upload-dropzone",
     "contextual-action-drawer", "before-after-compare-slider", "spotlight-metric-bento",
-    "ai-reasoning-accordion", "voice-orb-visualizer", "spotlight-bento-grid", "border-beam-card",
-    "macos-floating-dock", "server-latency-matrix", "git-commit-flow-graph", "vinyl-disc-player",
-    "ai-neural-voice-spectrum", "ai-prompt-token-calculator", "quantum-particle-matrix",
-    "cyber-parallax-hud-card", "multi-step-pipeline-wizard", "floating-command-palette",
-    "ai-generative-semantic-search", "ai-vision-prompt-inspector", "interactive-code-diff-viewer",
-    "audio-waveform-visualizer", "spotify-mini-player", "system-telemetry-monitor",
-    "particle-mesh-node", "terminal-code-window", "glass-input", "radar-sweep-badge"
+    "ai-reasoning-accordion", "voice-orb-visualizer", "spotlight-bento-grid", "border-beam-card"
   ];
   componentsList.forEach((c) => console.log(`  • \x1b[32m${c}\x1b[0m`));
-  console.log("  ... plus 32 additional primitives at https://nawfal.site/components");
+  console.log("  ... plus 52 additional primitives at https://nawfal.site/components");
   console.log("\nRun \x1b[36mnpx nawfal-ui add <component-name> [--js|--ts|--vue|--html]\x1b[0m to install.\n");
   process.exit(0);
 }
@@ -70,7 +69,7 @@ if (command === "init") {
 
   const defaultConfig = {
     $schema: "https://nawfal.site/schema.json",
-    version: "5.4.0",
+    version: "5.5.0",
     style: "monochrome-enterprise",
     language: isJs ? "javascript" : "typescript",
     tsx: !isJs,

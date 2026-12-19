@@ -13,7 +13,7 @@ import { useToast } from "@/components/ui/use-toast";
 const FAQS = [
   {
     q: "What is Nawfal UI and how is it different from Shadcn or MUI?",
-    a: "Nawfal UI is an enterprise-grade, monochromatic React component library shipping 72 production-ready components. Unlike traditional libraries that lock you into compiled npm packages, Nawfal UI provides source-owned TSX components that you copy directly into your project. It specializes in enterprise data tables, API key vaults, webhook inspectors, AI RAG citation viewers, agent traces, audio visualizers, and telemetry dashboards.",
+    a: "Nawfal UI is an enterprise-grade, monochromatic React component library shipping 92 production-ready components. Unlike traditional libraries that lock you into compiled npm packages, Nawfal UI provides source-owned TSX components that you copy directly into your project. It specializes in fintech & SaaS builders, RBAC & passkey security, workflow collaboration, DevTools, AI RAG citation viewers, agent traces, audio visualizers, and telemetry dashboards.",
     cat: "General",
   },
   {
@@ -87,7 +87,7 @@ npx nawfal-ui@latest add ai-semantic-search
 npx nawfal-ui@latest add audio-waveform
 npx nawfal-ui@latest add interactive-dock
 
-# 3. List all 72 components with status
+# 3. List all 92 components with status
 npx nawfal-ui@latest list
 \`\`\`
 
@@ -123,28 +123,29 @@ All padding, margin, and gaps adhere to a 4px base scale: 4px → 8px → 12px �
   },
   {
     id: "ai-telemetry-suite",
-    title: "4. Enterprise SaaS, Security & AI Operations (v5.4)",
-    category: "Enterprise & AI",
-    readTime: "5 min read",
-    summary: "Deploy sortable data tables, API key vaults, webhook inspectors, LLM routing matrices, RAG citation viewers, and agent tool-call traces.",
-    content: `Nawfal UI v5.4.0 expands the registry to 72 verified primitives with 16 production-grade components engineered for SaaS dashboards, security consoles, and AI operations.
+    title: "4. Production SaaS, Fintech, Security & DevTools (v5.5)",
+    category: "Production Suites",
+    readTime: "6 min read",
+    summary: "Deploy RBAC matrices, invoice builders, FX desks, markdown composers, scheduling slots, HTTP playgrounds, .env vaults, and AI observability.",
+    content: `Nawfal UI v5.5.0 expands the registry to 92 verified primitives with 20 new production-grade components engineered for real SaaS, fintech, collaboration, security, and DevTools teams.
 
-### Enterprise & Security Primitives
-- **Interactive Data Table (\`interactive-data-table\`)**: Sortable latency/RPM grid with live filtering and tabular numerals.
-- **API Key Vault Manager (\`api-key-vault-manager\`)**: Reveal/mask secrets, one-click clipboard copy, and live key rotation.
-- **Webhook Event Inspector (\`webhook-event-inspector\`)**: Delivery log selector with HTTP telemetry, JSON payloads, and replay trigger.
-- **Feature Flag Matrix (\`feature-flag-matrix\`)**: Multi-environment toggles (\`dev\`, \`staging\`, \`prod\`) paired with a canary rollout slider.
+### Fintech, Commerce & Security
+- **RBAC Permission Matrix (\`rbac-permission-matrix\`)**: Role-by-capability access toggles with Owner lock protection and reset.
+- **Invoice Line-Item Builder (\`invoice-line-item-builder\`)**: Add/remove items, live quantity controls, toggleable 11% VAT, and tabular totals.
+- **Passkey & Device Session Manager (\`passkey-session-manager\`)**: Inspect active devices and revoke remote sessions in one click.
+- **Password Entropy Vault (\`password-strength-vault\`)**: 5-rule live password meter with Web Crypto generator and clipboard copy.
 
-### AI Operations & Observability
-- **Model Routing Matrix (\`model-routing-matrix\`)**: Switch Fast, Balanced, and Reasoning model tiers with real-time TTFT and token cost metrics.
-- **RAG Citation Viewer (\`rag-citation-viewer\`)**: Clickable inline numbered references linked to grounded source chunks and cosine similarity scores.
-- **Agent Tool-Call Trace (\`agent-tool-call-trace\`)**: Expandable execution trace with arguments, structured JSON outputs, and per-step latency.
+### Collaboration & DevTools
+- **Rich Markdown Composer (\`rich-markdown-composer\`)**: Write/Preview editor with working Markdown toolbar insertions and word counter.
+- **Meeting Slot Scheduler (\`meeting-slot-scheduler\`)**: Timezone-aware WIB/UTC/EST slot reservation flow.
+- **HTTP Request Playground (\`http-request-playground\`)**: Interactive REST runner with method selector, latency readout, and JSON copy.
+- **Environment Secret Editor (\`env-variable-editor\`)**: Manage masked .env secrets by Prod/Preview/Dev scope and copy full .env blocks.
 
 ### Installation Example
 \`\`\`bash
-npx nawfal-ui@latest add interactive-data-table
-npx nawfal-ui@latest add rag-citation-viewer
-npx nawfal-ui@latest add api-key-vault-manager
+npx nawfal-ui@latest add rbac-permission-matrix
+npx nawfal-ui@latest add invoice-line-item-builder
+npx nawfal-ui@latest add http-request-playground
 \`\`\``,
   },
 ];
@@ -184,7 +185,7 @@ export function LearnSection() {
               <BookOpen className="h-3.5 w-3.5 text-neutral-700 dark:text-neutral-300" />
               <span>LEARN & FAQ ACADEMY</span>
               <span className="rounded border border-neutral-200 bg-neutral-100 px-2 py-0.5 text-neutral-700 dark:border-neutral-800 dark:bg-black dark:text-neutral-300 font-semibold">
-                v5.4.0 EDITION
+                v5.5.0 EDITION
               </span>
             </div>
             <h2 className="mt-1.5 text-2xl font-extrabold tracking-tight text-neutral-900 dark:text-white">
@@ -197,7 +198,7 @@ export function LearnSection() {
 
           <div className="flex items-center gap-2 font-mono text-xs">
             <span className="rounded-lg border border-neutral-200 bg-neutral-50 px-3 py-1.5 text-neutral-700 dark:border-neutral-800 dark:bg-black dark:text-neutral-300">
-              72 Verified Components
+              92 Verified Components
             </span>
           </div>
         </div>

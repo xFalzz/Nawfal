@@ -191,7 +191,7 @@ export function CommunitySection() {
     stars: "1",
     forks: "0",
     openSource: "MIT License",
-    components: "72 Components",
+    components: "92 Components",
   });
 
   const GITHUB_COMPONENTS_URL = "https://github.com/xFalzz/nawfal-ui";
@@ -206,7 +206,7 @@ export function CommunitySection() {
             stars: data.stargazers_count.toString(),
             forks: data.forks_count ? data.forks_count.toString() : "0",
             openSource: data.license?.spdx_id ? `${data.license.spdx_id} License` : "MIT License",
-            components: "72 Components",
+            components: "92 Components",
           });
         }
       })
@@ -314,6 +314,8 @@ export function CommunitySection() {
   ];
 
   const changelog = [
+    { version: "v5.5.0", date: "Dec 2026", changes: "Expanded to 92 production primitives (+20 Fintech, Collaboration, RBAC, and DevTools components), 32 templates, 10 dev tools, fullscreen dialog inspector, and 1-click CLI copy" },
+    { version: "v5.4.0", date: "Dec 2026", changes: "Added 16 enterprise SaaS & AI operations primitives (72 total), 25 templates, 8 dev tools, and code-split hub sections" },
     { version: "v5.3.2", date: "Aug 2026", changes: "Synchronized package documentation for NPM, multi-framework installation guides, and monochrome tokens" },
     { version: "v5.3.0", date: "Aug 2026", changes: "Added 8 interactive components: AI Reasoning Accordion, Voice Orb Visualizer, Spotlight Bento, Border Beam, macOS Spring Dock, Edge Latency Matrix, Git DAG Graph, and Vinyl Record Player" },
     { version: "v5.2.0", date: "Aug 2026", changes: "Added CLI installer (npx nawfal-ui@latest), Design Studio Workbench, 16 interactive studio items, and theme-adaptive tokens" },

@@ -158,7 +158,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     title: "Nawfal UI Kit",
     subtitle: "Source-owned monochrome React and multi-framework component library with CLI distribution.",
     year: "2026",
-    context: "Open Source Ecosystem (v5.4.0)",
+    context: "Open Source Ecosystem (v5.5.0)",
     role: "Creator & Maintainer",
     category: "Design System & Developer Tooling",
     liveUrl: "https://nawfal.site/components",
@@ -169,11 +169,11 @@ export const CASE_STUDIES: CaseStudy[] = [
     },
     imageAlt: "Nawfal UI Kit monochrome component workbench and multi-framework CLI architecture",
     summary:
-      "An open-source collection of 72 monochrome components, 25 production templates, 8 developer utilities, and a CLI engine (npx nawfal-ui@latest) delivering uncompiled source code for React TypeScript, React JavaScript, Vue 3 SFC, and Vanilla HTML + Tailwind.",
+      "An open-source collection of 92 monochrome components, 32 production templates, 10 developer utilities, and a CLI engine (npx nawfal-ui@latest) delivering uncompiled source code for React TypeScript, React JavaScript, Vue 3 SFC, and Vanilla HTML + Tailwind.",
     problem:
       "Compiled component libraries lock teams into opinionated runtime wrappers and version conflicts, while most copy-paste kits cover only basic buttons and forms without AI interfaces, audio controls, or telemetry patterns.",
     solution:
-      "Engineered a source-owned registry of 72 components spanning Enterprise SaaS, Security & DevOps, AI Operations, and Kinetic Motion, an interactive Design Studio workbench with live geometry sliders and framework conversion, and a zero-config Node CLI published to NPM as nawfal-ui.",
+      "Engineered a source-owned registry of 92 components spanning Fintech & Commerce, Workflow & Collaboration, DevTools & System Ops, Security & RBAC, Enterprise Data, AI Operations, and Kinetic Motion, an interactive Design Studio workbench with fullscreen dialog inspection and framework conversion, and a zero-config Node CLI published to NPM as nawfal-ui.",
     stack: [
       "Next.js",
       "React",
@@ -190,9 +190,9 @@ export const CASE_STUDIES: CaseStudy[] = [
           "Supports `npx nawfal-ui@latest init [--js]` and `add <component> [--ts|--js|--vue|--html]`, writing editable files straight into `components/uikit/`.",
       },
       {
-        title: "72 Categorized Components",
+        title: "92 Categorized Components",
         detail:
-          "Covers Enterprise Data & SaaS tables, Security/Auth vaults & feature flags, AI model routing & RAG citation viewers, telemetry matrices, audio players, navigation docks, and kinetic motion primitives.",
+          "Covers Fintech & Commerce builders, Workflow & Collaboration tools, DevTools (.env, Cron, REST, JSONPath), Security/RBAC matrices, AI model routing & RAG viewers, telemetry grids, audio players, and kinetic motion primitives.",
       },
       {
         title: "Live Design Studio & Multi-Framework Converter",
@@ -206,7 +206,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       },
     ],
     highlights: [
-      { label: "Components", value: "72 Verified" },
+      { label: "Components", value: "92 Verified" },
       { label: "Export Targets", value: "TSX / JSX / Vue / HTML" },
       { label: "Package", value: "npm: nawfal-ui" },
       { label: "License", value: "MIT Open Source" },

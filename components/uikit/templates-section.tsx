@@ -59,6 +59,22 @@ import {
   FeatureFlagMatrix,
 } from "@/components/uikit/expert-studio-components";
 
+// ─── Production SaaS, Collaboration & DevTools Imports (v5.5.0) ───────────────
+import {
+  RbacPermissionMatrix,
+  InvoiceLineItemBuilder,
+  CurrencyConverterCard,
+  PricingTierComparator,
+  PasskeySessionManager,
+  AuditTrailTimeline,
+} from "@/components/uikit/production-saas-components";
+import {
+  HttpRequestPlayground,
+  EnvVariableEditor,
+  CronScheduleBuilder,
+  SchemaJsonExplorer,
+} from "@/components/uikit/devtools-pro-components";
+
 // ─── Category & Filter Config ─────────────────────────────────────────────────
 type Category = "All" | "AI & Intelligence" | "Media & Audio" | "DevOps & Systems" | "Auth & Security" | "Data & Analytics" | "Developer Tools" | "UI Controls";
 
@@ -1077,6 +1093,101 @@ export function OpsWorkbench() {
         <DateRangePresetPicker />
         <MultiTagCombobox />
       </div>
+    </div>
+  );
+}`
+    },
+    // ─── v5.5.0 Production SaaS, Fintech & DevTools Templates ─────────────────
+    {
+      id: "rbac-passkey-security-console",
+      title: "RBAC & Passkey Security Console",
+      category: "Auth & Security" as Category,
+      difficulty: "Advanced",
+      components: ["RbacPermissionMatrix", "PasskeySessionManager", "AuditTrailTimeline"],
+      description: "Complete enterprise access governance suite combining role permissions, active device revocation, and audit logs.",
+      preview: (
+        <div className="flex w-full flex-col gap-3 rounded-xl border border-neutral-800 bg-black p-4 text-white">
+          <div className="flex items-center justify-between border-b border-neutral-800 pb-2 font-mono text-[10px] uppercase text-neutral-400">
+            <span>Access Governance</span>
+            <span>Zero-Trust</span>
+          </div>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <RbacPermissionMatrix />
+            <PasskeySessionManager />
+          </div>
+        </div>
+      ),
+      code: `import { RbacPermissionMatrix, PasskeySessionManager, AuditTrailTimeline } from "@/components/uikit/production-saas-components";
+
+export function SecurityGovernanceConsole() {
+  return (
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <RbacPermissionMatrix />
+      <PasskeySessionManager />
+      <AuditTrailTimeline />
+    </div>
+  );
+}`
+    },
+    {
+      id: "fintech-invoice-fx-studio",
+      title: "Fintech Invoice & FX Billing Studio",
+      category: "Data & Analytics" as Category,
+      difficulty: "Intermediate",
+      components: ["InvoiceLineItemBuilder", "CurrencyConverterCard", "PricingTierComparator"],
+      description: "Revenue operations layout pairing live invoice composition, multi-currency FX conversion, and team seat estimation.",
+      preview: (
+        <div className="flex w-full flex-col gap-3 rounded-xl border border-neutral-800 bg-black p-4 text-white">
+          <div className="flex items-center justify-between border-b border-neutral-800 pb-2 font-mono text-[10px] uppercase text-neutral-400">
+            <span>Billing & FX Desk</span>
+            <span>Multi-Currency</span>
+          </div>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <InvoiceLineItemBuilder />
+            <CurrencyConverterCard />
+          </div>
+        </div>
+      ),
+      code: `import { InvoiceLineItemBuilder, CurrencyConverterCard, PricingTierComparator } from "@/components/uikit/production-saas-components";
+
+export function FintechBillingStudio() {
+  return (
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <InvoiceLineItemBuilder />
+      <CurrencyConverterCard />
+      <PricingTierComparator />
+    </div>
+  );
+}`
+    },
+    {
+      id: "developer-api-cron-env-workbench",
+      title: "Developer API, Cron & Env Ops Workbench",
+      category: "Developer Tools" as Category,
+      difficulty: "Advanced",
+      components: ["HttpRequestPlayground", "EnvVariableEditor", "CronScheduleBuilder", "SchemaJsonExplorer"],
+      description: "Full backend operator workspace combining REST testing, .env secret management, cron scheduling, and JSONPath exploration.",
+      preview: (
+        <div className="flex w-full flex-col gap-3 rounded-xl border border-neutral-800 bg-black p-4 text-white">
+          <div className="flex items-center justify-between border-b border-neutral-800 pb-2 font-mono text-[10px] uppercase text-neutral-400">
+            <span>Backend Ops Workbench</span>
+            <span>v5.5.0</span>
+          </div>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <HttpRequestPlayground />
+            <EnvVariableEditor />
+          </div>
+        </div>
+      ),
+      code: `import { HttpRequestPlayground, EnvVariableEditor, CronScheduleBuilder, SchemaJsonExplorer } from "@/components/uikit/devtools-pro-components";
+
+export function DeveloperOpsWorkbench() {
+  return (
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <HttpRequestPlayground />
+      <EnvVariableEditor />
+      <CronScheduleBuilder />
+      <SchemaJsonExplorer />
     </div>
   );
 }`

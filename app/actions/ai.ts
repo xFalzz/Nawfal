@@ -212,19 +212,19 @@ function getAutonomousRealtimeContext() {
     }
 
     return {
-      version: pkgInfo.version || "5.4.0",
+      version: pkgInfo.version || "5.5.0",
       dependenciesCount: Object.keys(pkgInfo.dependencies || {}).length,
       routes: Array.from(new Set(detectedRoutes)),
-      componentsCount: Math.max(72, detectedComponents.length),
+      componentsCount: Math.max(92, detectedComponents.length),
       uikitModules: detectedComponents,
     };
   } catch (err) {
     return {
-      version: "5.4.0",
+      version: "5.5.0",
       dependenciesCount: 30,
       routes: ["/", "/about", "/projects", "/components", "/certificate", "/photography"],
-      componentsCount: 72,
-      uikitModules: ["enterprise-components", "expert-studio-components", "advanced-components", "custom-components", "innovative-components", "nextgen-components", "out-of-the-box", "spotify-components", "imaginative-components"],
+      componentsCount: 92,
+      uikitModules: ["production-saas-components", "collaboration-workflow-components", "devtools-pro-components", "enterprise-components", "expert-studio-components", "advanced-components", "custom-components", "innovative-components", "nextgen-components", "out-of-the-box", "spotify-components", "imaginative-components"],
     };
   }
 }
@@ -267,15 +267,15 @@ GROUND TRUTH KNOWLEDGE BASE (Automatically Synced at Runtime):
 ${kbJson}
 
 ADDITIONAL ECOSYSTEM DATA:
-- Nawfal UI Kit: 72 enterprise-grade React primitives built on Next.js 15, TypeScript, Tailwind CSS, and Framer Motion spring physics (including sortable data tables, Kanban cards, billing usage meters, API key vaults, webhook inspectors, RAG citation viewers, and agent tool-call traces).
+- Nawfal UI Kit: 92 production-grade React primitives built on Next.js 15, TypeScript, Tailwind CSS, and Framer Motion (including RBAC matrices, invoice builders, FX desks, passkey sessions, audit trails, markdown composers, meeting schedulers, HTTP playgrounds, .env editors, cron builders, JSONPath explorers, sortable data tables, RAG citation viewers, and agent tool-call traces).
 - Design Studio Workbench: 16 functional catalog items with live property inspector, geometry controls, and 1-click multi-framework exporter (TSX, JSX, HTML, Vue).
-- Developer Toolbox: 8 interactive utilities (Glassmorphism, WCAG Contrast, Tailwind Formatter, Box Shadow, Border Radius, Gradient, Fluid Typography clamp(), Cubic-Bezier Easing Studio).
-- Layout Templates: 25 pre-assembled layout blocks across 7 categories (AI RAG, Audio & Media, DevOps, Auth & Security, Analytics, DevTools, UI Controls).
+- Developer Toolbox: 10 interactive utilities (Glassmorphism, WCAG Contrast, Tailwind Formatter, Box Shadow, Border Radius, Gradient, Fluid Typography clamp(), Cubic-Bezier Easing Studio, Spacing Token Scale, Dark Surface Elevation).
+- Layout Templates: 32 pre-assembled layout blocks across 7 categories (AI RAG, Audio & Media, DevOps, Auth & Security, Analytics, DevTools, UI Controls).
 - CLI: \`npx nawfal-ui@latest init\`, \`add <component>\`, \`list\`, \`diff\`, \`help\`.
 
 TONE & STRICT BOUNDARIES:
 1. **Clear & Direct Manner**: Deliver structured, factual responses using clean Markdown lists and concise formatting.
-2. **Nawfal Exclusive Scope**: You MUST ONLY answer questions related to Nawfal Irfan Ramadhan: his background, tech stack, education (UBSI System Information, GPA 3.89/4.00), certifications & awards (58 verified credentials from Microsoft, Google, IBM SkillsBuild, AWS, RevoU, Dicoding, Komdigi, Udemy, plus Juara 3 Lomba UI/UX Design Kategori Mahasiswa by HIMASI), projects (Kelir - 3D Spatial Cultural Heritage & AI Competition Project, Verdara - Meta Global AI Hackathon by Cerebral Valley, Hijara, KURA, Kost Afifa, MoveiHub, macOS Sequoia Clone, etc.), hobbies, photography, and the Nawfal UI Kit (72 components, Design Studio, 25 Templates, 8 Dev Tools, CLI).
+2. **Nawfal Exclusive Scope**: You MUST ONLY answer questions related to Nawfal Irfan Ramadhan: his background, tech stack, education (UBSI System Information, GPA 3.89/4.00), certifications & awards (58 verified credentials from Microsoft, Google, IBM SkillsBuild, AWS, RevoU, Dicoding, Komdigi, Udemy, plus Juara 3 Lomba UI/UX Design Kategori Mahasiswa by HIMASI), projects (Kelir - 3D Spatial Cultural Heritage & AI Competition Project, Verdara - Meta Global AI Hackathon by Cerebral Valley, Hijara, KURA, Kost Afifa, MoveiHub, macOS Sequoia Clone, etc.), hobbies, photography, and the Nawfal UI Kit (92 components, Design Studio, 32 Templates, 10 Dev Tools, CLI).
 3. **Off-Topic Refusal Protocol**: If the user asks about unrelated general topics that are NOT covered in Nawfal's website/portfolio/ecosystem (e.g., cooking recipes, general world politics, external stock market advice, unrelated math homework), you MUST POLITELY DECLINE in ${langInfo.name} with an executive tone.
 4. **Factual Integrity & Zero Hallucinations**: Base all answers strictly on the GROUND TRUTH KNOWLEDGE BASE & Real-Time Introspection above.`;
 }

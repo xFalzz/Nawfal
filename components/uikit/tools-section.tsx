@@ -59,6 +59,25 @@ export function ToolsSection() {
   const [easingActive, setEasingActive] = useState(false);
   const [copiedEasing, setCopiedEasing] = useState(false);
 
+  // Tool 9: Spatial Rhythm & CSS Variable Scale Generator
+  const [spaceBase, setSpaceBase] = useState<4 | 8>(4);
+  const [copiedSpace, setCopiedSpace] = useState(false);
+
+  // Tool 10: Monochrome Surface Elevation Token Builder
+  const [surfaceProfile, setSurfaceProfile] = useState<"soft" | "standard" | "crisp">("standard");
+  const [copiedSurface, setCopiedSurface] = useState(false);
+
+  const spaceSteps = [1, 2, 3, 4, 6, 8];
+  const spaceCSS = `:root {\n${spaceSteps.map((n) => `  --space-${n}: ${n * spaceBase}px;`).join("\n")}\n}`;
+
+  const SURFACE_PROFILES = {
+    soft: { canvas: "#0D0D0F", surface: "#16161A", elevated: "#202026", border: "#2C2C34" },
+    standard: { canvas: "#0A0A0A", surface: "#141414", elevated: "#1F1F23", border: "#27272A" },
+    crisp: { canvas: "#000000", surface: "#0E0E10", elevated: "#1A1A1E", border: "#32323A" },
+  };
+  const activeSurface = SURFACE_PROFILES[surfaceProfile];
+  const surfaceCSS = `:root.dark {\n  --bg-canvas: ${activeSurface.canvas};\n  --bg-surface: ${activeSurface.surface};\n  --bg-elevated: ${activeSurface.elevated};\n  --border-hairline: ${activeSurface.border};\n}`;
+
   const clampCSS = (() => {
     const minRem = (minFontPx / 16).toFixed(3);
     const maxRem = (maxFontPx / 16).toFixed(3);
@@ -129,6 +148,20 @@ export function ToolsSection() {
     setTimeout(() => setCopiedEasing(false), 2000);
   };
 
+  const handleCopySpace = () => {
+    navigator.clipboard.writeText(spaceCSS);
+    setCopiedSpace(true);
+    toast({ title: "Spacing Scale Tokens Copied!" });
+    setTimeout(() => setCopiedSpace(false), 2000);
+  };
+
+  const handleCopySurface = () => {
+    navigator.clipboard.writeText(surfaceCSS);
+    setCopiedSurface(true);
+    toast({ title: "Monochrome Surface Tokens Copied!" });
+    setTimeout(() => setCopiedSurface(false), 2000);
+  };
+
   const contrastRatio = (() => {
     const luminance = (hex: string) => {
       const rgb = hex.replace("#", "").match(/.{2}/g)?.map(v => {
@@ -154,14 +187,14 @@ export function ToolsSection() {
       <section className="rounded-xl border border-neutral-200 bg-white/60 p-5 backdrop-blur-md dark:border-neutral-800 dark:bg-neutral-950/60">
         <div className="flex items-center gap-2 text-xs font-mono font-medium uppercase tracking-wider text-neutral-500">
           <Sliders className="h-4 w-4" />
-          <span>Interactive Developer Tools (8 Utilities)</span>
+          <span>Interactive Developer Tools (10 Utilities)</span>
         </div>
         <h2 className="mt-1 text-xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100">
           Nawfal UI Developer Toolbox
         </h2>
         <p className="mt-1 text-xs text-neutral-600 dark:text-neutral-400">
-          Real-time visual generators for glassmorphism, WCAG contrast validation, Tailwind class formatting, 
-          box shadow engineering, border radius visualization, and gradient composition.
+          Real-time visual generators for glassmorphism, WCAG contrast validation, Tailwind class formatting,
+          box shadows, radii, gradients, fluid clamp() scales, cubic-bezier easings, spacing tokens, and dark surface elevation.
         </p>
       </section>
 
@@ -476,6 +509,97 @@ export function ToolsSection() {
           <button onClick={handleCopyEasing} className="mt-auto flex items-center justify-center gap-1.5 rounded-lg bg-neutral-900 px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-neutral-800 dark:bg-white dark:text-black dark:hover:bg-neutral-200">
             {copiedEasing ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}
             <span>{copiedEasing ? "Copied" : "Copy CSS"}</span>
+          </button>
+        </div>
+
+        {/* Tool 9: Spatial Rhythm & CSS Variable Scale Generator */}
+        <div className="flex flex-col gap-4 rounded-xl border border-neutral-200 bg-white/80 p-5 backdrop-blur-md dark:border-neutral-800 dark:bg-neutral-950/80">
+          <div className="flex items-center justify-between border-b border-neutral-200 pb-3 dark:border-neutral-800">
+            <h3 className="text-sm font-bold text-neutral-900 dark:text-neutral-100">9. Spacing Token Scale</h3>
+            <span className="font-mono text-[9px] text-neutral-400">LAYOUT</span>
+          </div>
+
+          <div className="flex gap-1.5 font-mono text-[10px]">
+            {([4, 8] as const).map((unit) => (
+              <button
+                key={unit}
+                type="button"
+                onClick={() => setSpaceBase(unit)}
+                className={`flex-1 rounded border py-1 font-semibold ${
+                  spaceBase === unit
+                    ? "border-neutral-900 bg-neutral-900 text-white dark:border-white dark:bg-white dark:text-black"
+                    : "border-neutral-200 text-neutral-500 dark:border-neutral-800"
+                }`}
+              >
+                {unit}px Base Grid
+              </button>
+            ))}
+          </div>
+
+          <div className="space-y-1.5 font-mono text-[10px]">
+            {spaceSteps.map((step) => (
+              <div key={step} className="flex items-center gap-2">
+                <span className="w-16 text-neutral-500">--space-{step}</span>
+                <div
+                  style={{ width: `${Math.min(120, step * spaceBase * 2)}px` }}
+                  className="h-2.5 rounded-sm bg-neutral-900 dark:bg-white"
+                />
+                <span className="tabular-nums text-neutral-500">{step * spaceBase}px</span>
+              </div>
+            ))}
+          </div>
+
+          <button onClick={handleCopySpace} className="mt-auto flex items-center justify-center gap-1.5 rounded-lg bg-neutral-900 px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-neutral-800 dark:bg-white dark:text-black dark:hover:bg-neutral-200">
+            {copiedSpace ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}
+            <span>{copiedSpace ? "Copied" : "Copy :root Tokens"}</span>
+          </button>
+        </div>
+
+        {/* Tool 10: Monochrome Surface Elevation Token Builder */}
+        <div className="flex flex-col gap-4 rounded-xl border border-neutral-200 bg-white/80 p-5 backdrop-blur-md dark:border-neutral-800 dark:bg-neutral-950/80">
+          <div className="flex items-center justify-between border-b border-neutral-200 pb-3 dark:border-neutral-800">
+            <h3 className="text-sm font-bold text-neutral-900 dark:text-neutral-100">10. Dark Surface Elevation</h3>
+            <span className="font-mono text-[9px] text-neutral-400">TOKENS</span>
+          </div>
+
+          <div className="flex gap-1 font-mono text-[10px]">
+            {(["soft", "standard", "crisp"] as const).map((preset) => (
+              <button
+                key={preset}
+                type="button"
+                onClick={() => setSurfaceProfile(preset)}
+                className={`flex-1 rounded border py-1 capitalize ${
+                  surfaceProfile === preset
+                    ? "border-neutral-900 bg-neutral-900 font-semibold text-white dark:border-white dark:bg-white dark:text-black"
+                    : "border-neutral-200 text-neutral-500 dark:border-neutral-800"
+                }`}
+              >
+                {preset}
+              </button>
+            ))}
+          </div>
+
+          <div
+            style={{ backgroundColor: activeSurface.canvas, borderColor: activeSurface.border }}
+            className="rounded-lg border p-2.5 font-mono text-[10px] text-white"
+          >
+            <div
+              style={{ backgroundColor: activeSurface.surface, borderColor: activeSurface.border }}
+              className="rounded border p-2"
+            >
+              <div
+                style={{ backgroundColor: activeSurface.elevated, borderColor: activeSurface.border }}
+                className="flex items-center justify-between rounded border px-2.5 py-1.5"
+              >
+                <span>Elevated Layer</span>
+                <span className="text-[9px] text-neutral-400">{activeSurface.elevated}</span>
+              </div>
+            </div>
+          </div>
+
+          <button onClick={handleCopySurface} className="mt-auto flex items-center justify-center gap-1.5 rounded-lg bg-neutral-900 px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-neutral-800 dark:bg-white dark:text-black dark:hover:bg-neutral-200">
+            {copiedSurface ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}
+            <span>{copiedSurface ? "Copied" : "Copy Surface CSS"}</span>
           </button>
         </div>
       </div>

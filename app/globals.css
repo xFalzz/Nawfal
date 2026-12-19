@@ -255,15 +255,18 @@
   }
 
   /* Native Modal Dialog Scroll Containment & Deferred Sections */
-  dialog.certificate-dialog[open] {
+  dialog.certificate-dialog[open],
+  dialog.uikit-dialog[open] {
     display: flex;
   }
 
-  dialog.certificate-dialog:modal {
+  dialog.certificate-dialog:modal,
+  dialog.uikit-dialog:modal {
     overscroll-behavior: contain;
   }
 
-  dialog.certificate-dialog::backdrop {
+  dialog.certificate-dialog::backdrop,
+  dialog.uikit-dialog::backdrop {
     overflow: hidden;
     overscroll-behavior: contain;
     background-color: hsl(var(--background) / 0.82);
@@ -273,5 +276,10 @@
   .certificate-section-deferred {
     content-visibility: auto;
     contain-intrinsic-size: auto none auto 560px;
+  }
+
+  .uikit-card-deferred {
+    content-visibility: auto;
+    contain-intrinsic-size: auto none auto 340px;
   }
 }

@@ -115,7 +115,7 @@ export function InteractiveDataTable() {
                 {r.latency}
               </td>
               <td className="px-3 py-1.5 text-right tabular-nums text-neutral-400">
-                {r.rpm.toLocaleString()}
+                {r.rpm.toLocaleString("en-US")}
               </td>
             </tr>
           ))}

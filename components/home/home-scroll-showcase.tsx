@@ -225,9 +225,9 @@ export function HomeScrollShowcase() {
                   <div className="flex items-center justify-between border-b border-border pb-3 text-muted-foreground">
                     <span className="inline-flex items-center gap-2">
                       <Terminal aria-hidden="true" className="h-3.5 w-3.5" />
-                      nawfal-ui@5.4.0
+                      nawfal-ui@5.5.0
                     </span>
-                    <span>72 Components</span>
+                    <span>92 Components</span>
                   </div>
 
                   <div className="my-auto space-y-2.5 text-[11px] sm:text-xs">
@@ -263,13 +263,13 @@ export function HomeScrollShowcase() {
                       Nawfal UI Kit
                     </h3>
                     <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
-                      72 monochrome components, interactive Design Studio workbench, 25 templates, and multi-framework CLI dropping clean editable source directly into your repo.
+                      92 monochrome components, interactive Design Studio workbench, 32 templates, 10 dev tools, and multi-framework CLI dropping clean editable source directly into your repo.
                     </p>
                   </div>
 
                   <div className="flex flex-wrap gap-2">
                     {[
-                      "72 Modules",
+                      "92 Modules",
                       "CLI Engine",
                       "Design Studio",
                       "Multi-Framework",
