@@ -13,6 +13,7 @@ import Shine from "@/components/macro/shine";
 import ProfileHeader from "@/components/macro/profile-header";
 
 import KeyboardShortcutsBadge from "@/components/macro/keyboard-shortcuts-badge";
+import { HomeScrollShowcase } from "@/components/home/home-scroll-showcase";
 
 export default function Page() {
   return (
@@ -296,6 +297,8 @@ export default function Page() {
           </div>
         </div>
       </section>
+
+      <HomeScrollShowcase />
     </>
   );
 }

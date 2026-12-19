@@ -1,8 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { getCalApi } from "@calcom/embed-react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(ScrollTrigger);
+}
 
 // Components
 import Navbar from "@/components/navbar/nav-bar";
@@ -17,9 +24,18 @@ export default function ClientLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const pathname = usePathname();
   const [showIntro, setShowIntro] = useState(false);
   const [isBot, setIsBot] = useState(false);
   const [hasChecked, setHasChecked] = useState(false);
+
+  useEffect(() => {
+    if (!hasChecked || showIntro) return;
+    const timer = window.setTimeout(() => {
+      ScrollTrigger.refresh();
+    }, 180);
+    return () => window.clearTimeout(timer);
+  }, [pathname, hasChecked, showIntro]);
 
   useEffect(() => {
     // Check for performance bots / SEO crawlers

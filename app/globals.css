@@ -58,7 +58,7 @@
   html,
   body {
     @apply min-w-0;
-    overflow-x: hidden;
+    overflow-x: clip;
     -webkit-text-size-adjust: 100%;
   }
 
@@ -148,6 +148,56 @@
 
   .anim-faster {
     @apply transition-all duration-100 ease-in-out;
+  }
+
+  .perspective-stage {
+    perspective: 1200px;
+  }
+
+  .kinetic-press {
+    transition:
+      transform 150ms cubic-bezier(0.23, 1, 0.32, 1),
+      background-color 180ms ease,
+      border-color 180ms ease,
+      color 180ms ease,
+      opacity 180ms ease;
+  }
+
+  .kinetic-press:active {
+    transform: scale(0.97);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .kinetic-card-lift {
+      transition:
+        transform 240ms cubic-bezier(0.23, 1, 0.32, 1),
+        border-color 220ms ease,
+        background-color 220ms ease;
+    }
+    .kinetic-card-lift:hover {
+      transform: translateY(-2px);
+    }
+  }
+}
+
+@keyframes kinetic-view-rise {
+  entry 0% {
+    opacity: 0.4;
+    transform: translateY(18px);
+  }
+  entry 100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .kinetic-view-card {
+      animation: kinetic-view-rise auto linear both;
+      animation-timeline: view(block);
+      animation-range: entry 0% entry 35%;
+    }
   }
 }
 

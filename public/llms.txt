@@ -21,6 +21,9 @@
 ## Primary Routes
 - https://nawfal.site/ (Home)
 - https://nawfal.site/projects (Full Project Archive)
+- https://nawfal.site/projects/kelir (Kelir Case Study)
+- https://nawfal.site/projects/verdara (Verdara Case Study)
+- https://nawfal.site/projects/nawfal-ui (Nawfal UI Kit Case Study)
 - https://nawfal.site/components (Nawfal UI Kit Workbench, Docs, Playground)
 - https://nawfal.site/about (Background, Experience, Education)
 - https://nawfal.site/certificate (58 Verified Credentials & Awards)
