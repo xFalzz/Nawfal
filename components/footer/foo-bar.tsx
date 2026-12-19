@@ -125,12 +125,15 @@ const Footer = () => {
           </HoverCard>
         </div>
 
-        <div className="row-start-1 mx-auto flex h-full w-full flex-col justify-center px-4 py-6 md:row-span-2 md:px-8 lg:px-16 xl:px-24">
-          <p className="anim w-full text-left text-sm font-medium uppercase text-muted-foreground">
-            Contact Me
+        <div className="row-start-1 mx-auto flex h-full w-full flex-col justify-center px-4 py-8 md:row-span-2 md:px-8 lg:px-16 xl:px-24">
+          <p className="anim w-full font-mono text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground">
+            Direct Contact
           </p>
-          <p className="anim mb-8 mt-4 w-full max-w-sm text-balance text-left text-base font-medium text-foreground md:max-w-xs">
-            Have a project or role to discuss? Send a direct message below.
+          <h2 className="mt-3 font-serif text-4xl font-normal leading-[0.98] text-foreground sm:text-5xl">
+            Let&apos;s build something real.
+          </h2>
+          <p className="anim mb-7 mt-3 w-full max-w-sm text-balance text-left text-sm leading-relaxed text-muted-foreground md:max-w-xs">
+            Have a project, hackathon collaboration, or engineering role to discuss? Send a direct message below.
           </p>
           <Email />
         </div>

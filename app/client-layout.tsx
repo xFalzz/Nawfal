@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { getCalApi } from "@calcom/embed-react";
 
 // Components
 import Navbar from "@/components/navbar/nav-bar";
@@ -40,10 +39,21 @@ export default function ClientLayout({
   }, []);
 
   useEffect(() => {
-    (async function () {
-      const cal = await getCalApi({ namespace: "20-min-meeting" });
-      cal("ui", { hideEventTypeDetails: false, layout: "month_view" });
-    })();
+    const loadCal = () => {
+      import("@calcom/embed-react")
+        .then(({ getCalApi }) => getCalApi({ namespace: "20-min-meeting" }))
+        .then((cal) => {
+          cal("ui", { hideEventTypeDetails: false, layout: "month_view" });
+        })
+        .catch(() => {});
+    };
+
+    if (typeof window !== "undefined" && "requestIdleCallback" in window) {
+      const id = window.requestIdleCallback(loadCal, { timeout: 4000 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const timer = setTimeout(loadCal, 2000);
+    return () => clearTimeout(timer);
   }, []);
 
   return (

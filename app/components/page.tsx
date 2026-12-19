@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import dynamic from "next/dynamic";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
   Layers, 
@@ -19,14 +20,39 @@ import {
   FlaskConical
 } from "lucide-react";
 
-// Hub Sections
+// Hub Sections (code-split per active tab to reduce initial bundle)
 import { ComponentCard } from "@/components/uikit/component-card";
-import { DocsSection } from "@/components/uikit/docs-section";
-import { ToolsSection } from "@/components/uikit/tools-section";
-import { TemplatesSection } from "@/components/uikit/templates-section";
-import { PlaygroundSection } from "@/components/uikit/playground-section";
-import { LearnSection } from "@/components/uikit/learn-section";
-import { CommunitySection } from "@/components/uikit/community-section";
+
+const TabLoader = () => (
+  <div className="rounded-xl border border-neutral-200 bg-white p-8 text-center font-mono text-xs text-neutral-600 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-400">
+    Loading section...
+  </div>
+);
+
+const DocsSection = dynamic(
+  () => import("@/components/uikit/docs-section").then((m) => m.DocsSection),
+  { ssr: false, loading: TabLoader }
+);
+const ToolsSection = dynamic(
+  () => import("@/components/uikit/tools-section").then((m) => m.ToolsSection),
+  { ssr: false, loading: TabLoader }
+);
+const TemplatesSection = dynamic(
+  () => import("@/components/uikit/templates-section").then((m) => m.TemplatesSection),
+  { ssr: false, loading: TabLoader }
+);
+const PlaygroundSection = dynamic(
+  () => import("@/components/uikit/playground-section").then((m) => m.PlaygroundSection),
+  { ssr: false, loading: TabLoader }
+);
+const LearnSection = dynamic(
+  () => import("@/components/uikit/learn-section").then((m) => m.LearnSection),
+  { ssr: false, loading: TabLoader }
+);
+const CommunitySection = dynamic(
+  () => import("@/components/uikit/community-section").then((m) => m.CommunitySection),
+  { ssr: false, loading: TabLoader }
+);
 
 // Suite 1: Custom Monochrome Components
 import {

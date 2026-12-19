@@ -1,53 +1,94 @@
-import Image from "next/image";
-
-const TechStackItems = [
-  { name: "Figma", desc: "UI/UX Design Tool", icon: "/logos/figma-logo.svg" },
-  { name: "Photoshop", desc: "Graphic Design Tool", icon: "/logos/photoshop.svg" },
-  { name: "JavaScript", desc: "Programming Language", icon: "/logos/javascript.svg" },
-  { name: "TypeScript", desc: "Typed JavaScript", icon: "/logos/typescript.svg" },
-  { name: "Next JS", desc: "JavaScript Framework", icon: "/logos/next-js.svg" },
-  { name: "React", desc: "JavaScript Library", icon: "/logos/react.svg" },
-  { name: "Tailwind", desc: "CSS Framework", icon: "/logos/tailwind.svg" },
-  { name: "Bootstrap", desc: "Frontend Toolkit", icon: "/logos/bootstrap.svg" },
-  { name: "PHP", desc: "Programming Language", icon: "/logos/php.svg" },
-  { name: "Laravel", desc: "Backend Framework", icon: "/logos/laravel.svg" },
-  { name: "Supabase", desc: "Backend as a Service", icon: "/logos/supabase.svg" },
-  { name: "Firebase", desc: "Backend as a Service", icon: "/logos/firebase.svg" },
+const STACK_SECTIONS = [
+  {
+    index: "01",
+    category: "Frontend & Spatial 3D",
+    summary: "App architecture, interactive motion, and browser WebGL scenes.",
+    items: [
+      { name: "Next.js 15", role: "Fullstack React Framework" },
+      { name: "React 19", role: "UI Library" },
+      { name: "Svelte 5", role: "Compiled Reactive UI" },
+      { name: "TypeScript", role: "Strict Static Typing" },
+      { name: "Three.js / R3F", role: "Procedural WebGL & CAD" },
+      { name: "Tailwind CSS", role: "Design Token Styling" },
+      { name: "Framer Motion", role: "Spring Physics Motion" },
+    ],
+  },
+  {
+    index: "02",
+    category: "AI & Computer Vision",
+    summary: "Spatial segmentation, grounded retrieval, and browser vision.",
+    items: [
+      { name: "Gemini API", role: "Multimodal Reasoning" },
+      { name: "Meta SAM 3.1", role: "Spatial AI Segmentation" },
+      { name: "Meta AI", role: "Multi-Specialist Workflows" },
+      { name: "MediaPipe Hands", role: "21-Point Local Gestures" },
+      { name: "Okapi BM25", role: "Lexical Reference Retrieval" },
+      { name: "Python & OpenCV", role: "Vision & Automation" },
+    ],
+  },
+  {
+    index: "03",
+    category: "Backend, Data & Cloud",
+    summary: "Serverless APIs, relational data modeling, and production hosting.",
+    items: [
+      { name: "Node.js", role: "Runtime & CLI Tooling" },
+      { name: "PostgreSQL & Prisma", role: "Relational Data Layer" },
+      { name: "Supabase", role: "Postgres & Auth Platform" },
+      { name: "Firebase", role: "Firestore & Realtime Sync" },
+      { name: "Google Cloud Run", role: "Serverless Containers" },
+      { name: "Vercel", role: "Edge & Production Deploys" },
+    ],
+  },
 ];
 
 const TechStack = () => {
   return (
-    <section className="flex w-full flex-col gap-y-4 py-8">
-      <div className="pad-x flex w-full flex-col gap-y-2">
-        <h2 className="text-3xl font-semibold leading-tight">Stack/Tech</h2>
-        <p className="max-w-xl text-muted-foreground">
-          I&apos;m proficient in a range of modern technologies that empower me to
-          build highly functional solutions. These are some of my main
-          technologies.
+    <section className="flex w-full flex-col gap-y-8 border-t border-border py-12 md:py-16">
+      <div className="pad-x flex w-full flex-col gap-y-3">
+        <p className="font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">
+          Core Capabilities
+        </p>
+        <h2 className="font-serif text-4xl font-normal leading-none tracking-tight text-foreground sm:text-5xl">
+          2026 Engineering Stack
+        </h2>
+        <p className="max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+          Primary frameworks, 3D engines, AI models, and cloud infrastructure used across my production applications and competition builds.
         </p>
       </div>
 
-      <div className="pad-x grid w-full grid-cols-1 gap-3 xs:grid-cols-2 md:grid-cols-3 md:gap-4 lg:grid-cols-4">
-        {TechStackItems.map((item, index) => (
+      <div className="pad-x grid w-full grid-cols-1 gap-6 lg:grid-cols-3 lg:gap-8">
+        {STACK_SECTIONS.map((section) => (
           <div
-            key={index}
-            className="flex items-center gap-x-4 rounded-xl border bg-card p-4 text-card-foreground shadow-sm transition-colors hover:bg-accent/50"
+            key={section.category}
+            className="flex flex-col gap-5 rounded-xl border border-border bg-card p-6"
           >
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-background p-2 ring-1 ring-border">
-              <Image
-                src={item.icon}
-                alt={item.name}
-                width={32}
-                height={32}
-                className="h-8 w-8 object-contain"
-              />
-            </div>
-            <div className="flex flex-col">
-              <span className="font-semibold leading-none track-tight">
-                {item.name}
+            <div className="flex flex-col gap-1 border-b border-border pb-4">
+              <span className="font-mono text-xs text-muted-foreground">
+                {section.index}
               </span>
-              <span className="text-xs text-muted-foreground">{item.desc}</span>
+              <h3 className="font-serif text-2xl font-normal text-foreground">
+                {section.category}
+              </h3>
+              <p className="text-xs leading-relaxed text-muted-foreground">
+                {section.summary}
+              </p>
             </div>
+
+            <ul className="flex flex-col divide-y divide-border">
+              {section.items.map((item) => (
+                <li
+                  key={item.name}
+                  className="flex items-baseline justify-between gap-3 py-2.5"
+                >
+                  <span className="text-sm font-medium text-foreground">
+                    {item.name}
+                  </span>
+                  <span className="text-right font-mono text-[11px] text-muted-foreground">
+                    {item.role}
+                  </span>
+                </li>
+              ))}
+            </ul>
           </div>
         ))}
       </div>

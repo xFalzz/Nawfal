@@ -41,10 +41,15 @@ export const metadata: Metadata = {
 const Page = () => {
   return (
     <section id="about" className="flex h-full w-full grow flex-col">
-      <div className="pad-x flex w-full flex-col items-start gap-x-8 gap-y-6 py-4 md:flex-row md:py-8 lg:py-12">
-        <h1 className="w-full text-balance text-3xl font-medium leading-tight sm:text-left md:w-1/2 lg:text-4xl">
-          Software Engineer building modern fullstack web applications and AI-driven solutions.
-        </h1>
+      <div className="pad-x flex w-full flex-col items-start gap-x-8 gap-y-6 py-8 md:flex-row md:py-12 lg:py-16">
+        <div className="w-full md:w-1/2">
+          <p className="font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">
+            Biography &amp; Background
+          </p>
+          <h1 className="mt-3 text-balance font-serif text-4xl font-normal leading-[0.98] sm:text-left sm:text-5xl lg:text-6xl">
+            Software Engineer building fullstack web systems and spatial AI interfaces.
+          </h1>
+        </div>
         <div className="flex w-full flex-col gap-y-4 text-muted-foreground md:w-1/2">
           <p>
             <span className="font-medium text-foreground">Nawfal</span> is a{" "}

@@ -1,38 +1,41 @@
-# Design Direction: nawfal.site
+# Design Direction: nawfal.site (Editorial Monograph v6)
 
-Reading this as: Personal engineering portfolio and monochrome UI component hub for hiring engineers, hackathon judges, and web developers, in an editorial monochrome workbench style, dial ENERGY 2 / RHYTHM 2 / MOTION 1.
+Reading this as: Studio-grade editorial engineering portfolio and monochrome UI lab for hiring engineers, hackathon judges, and technical founders, in an Editorial Contrast Monochrome Gallery language, dial ENERGY 3 / RHYTHM 3 / MOTION 2.
 
-Dial: ENERGY 2 / RHYTHM 2 / MOTION 1
+Dial: ENERGY 3 / RHYTHM 3 / MOTION 2
 
 ## Identity & Character
-- **Product:** Personal software engineering portfolio of Nawfal Irfan Ramadhan (`https://nawfal.site/`) and the Nawfal UI Kit component library (`nawfal-ui`).
-- **Visual Language:** Editorial monochrome engineering workbench. High-contrast ink on paper in light mode; carbon and zinc surfaces with hairline borders in dark mode.
-- **Identity Motif:** Thin `1px` structural hairlines dividing sections and metadata rails, paired with restrained monospace labels strictly for technical metadata (versions, CLI commands, keyboard shortcuts, and code).
+- **Product:** Personal software engineering portfolio of Nawfal Irfan Ramadhan (`https://nawfal.site/`), Case Study Monograph (`/projects/[slug]`), and Nawfal UI Kit (`nawfal-ui`).
+- **Visual Language:** Museum-grade monochrome gallery canvas paired with monumental serif display headlines and technical monospace indexing. All UI chrome stays monochrome so project photography and screenshots (`Kelir`, `Verdara`) carry the page's chromatic focus.
+- **Identity Motif:** Architectural `1px` structural hairline grids, monumental `Instrument Serif` display typography paired with `Geist Mono` index numbers (`01`, `02`, `03`) strictly for ordered works.
 
 ## Palette (WCAG AA+ Verified)
-- **Light Mode:**
-  - Canvas (`--background`): `#FFFFFF`
-  - Surface (`--muted` / `--secondary`): `#F4F4F5`
-  - Primary Ink (`--foreground`): `#09090B` (19.9:1 on `#FFFFFF`)
-  - Muted Ink (`--muted-foreground`): `#52525B` (7.56:1 on `#FFFFFF`, 6.88:1 on `#F4F4F5`)
-  - Primary Control (`--primary` / `--primary-foreground`): `#111111` / `#FAFAFA` (18.9:1)
-  - Hairline Border (`--border`): `#E4E4E7`
-- **Dark Mode:**
-  - Canvas (`--background`): `#0A0A0A`
-  - Surface (`--card` / `--muted`): `#141414` / `#262626`
-  - Primary Ink (`--foreground`): `#F5F5F5` (18.1:1 on `#0A0A0A`)
-  - Muted Ink (`--muted-foreground`): `#A1A1AA` (7.71:1 on `#0A0A0A`, 5.90:1 on `#262626`)
-  - Primary Control (`--primary` / `--primary-foreground`): `#F5F5F5` / `#0A0A0A` (18.9:1)
-  - Hairline Border (`--border`): `#27272A`
-- **Functional Accent (State Only):**
-  - Live/Online status dot: `#16A34A` (static, never pulsing)
-  - Destructive/Error state: `#DC2626`
+- **Light Gallery Canvas (Auto System / Light):**
+  - Canvas (`--background`): `#F7F7F5`
+  - Elevated Surface (`--card` / `--popover`): `#FFFFFF`
+  - Muted Surface (`--muted` / `--secondary`): `#ECECE8`
+  - Primary Ink (`--foreground`): `#0A0A0A` (18.6:1 on `#F7F7F5`)
+  - Muted Ink (`--muted-foreground`): `#4B4B52` (7.9:1 on `#F7F7F5`, 7.1:1 on `#ECECE8`)
+  - Primary Control (`--primary` / `--primary-foreground`): `#0A0A0A` / `#FAFAFA` (19.1:1)
+  - Hairline Border (`--border`): `#DFDFDA`
+- **Dark Obsidian Studio (Auto System / Dark):**
+  - Canvas (`--background`): `#080808`
+  - Elevated Surface (`--card` / `--popover`): `#111111`
+  - Muted Surface (`--muted` / `--secondary`): `#1C1C1C`
+  - Primary Ink (`--foreground`): `#F5F5F5` (18.6:1 on `#080808`)
+  - Muted Ink (`--muted-foreground`): `#A1A1AA` (7.9:1 on `#080808`, 6.5:1 on `#1C1C1C`)
+  - Primary Control (`--primary` / `--primary-foreground`): `#F5F5F5` / `#080808` (18.6:1)
+  - Hairline Border (`--border`): `#242424`
+- **Functional Accent (Real State Only):**
+  - Live / Availability indicator: `#16A34A` (static dot, never pulsing)
+  - Destructive / Error state: `#DC2626`
 
 ## Typography
-- **UI & Display (`Geist Sans`):** Chosen for crisp geometric clarity at both large portfolio headings and dense documentation copy.
-- **Technical Metadata (`Geist Mono`):** Reserved strictly for CLI commands, version tags, URLs, and keyboard shortcuts. Never used for decorative hero headlines.
+- **Display (`Instrument Serif`, 400 regular & italic):** Monumental editorial headlines (`clamp(2.85rem, 7.5vw, 6.75rem)`, leading `0.95`, tracking `-0.02em`) giving unmistakable gallery authority.
+- **UI & Prose (`Geist Sans`):** Crisp neo-grotesque body copy, navigation, and controls.
+- **Technical Index (`Geist Mono`):** Reserved strictly for ordered project indices (`01`, `02`), years, live WIB clock (`tabular-nums`), CLI commands, and code blocks.
 
-## Dials & Motion Rules
-- **ENERGY 2 (Balanced):** Clear single focal point per viewport, crisp ink buttons, zero neon glows or gradient walls.
-- **RHYTHM 2 (Consistent with breaks):** Structured hairline grid with deliberate full-width dividers and asymmetric split sections (bio + experience, featured list + accordion).
-- **MOTION 1 (Purposeful transitions):** Hover, focus, accordion, and dialog transitions only (`150-220ms`). Zero perpetual `animate-ping` or `animate-pulse` loops. All non-essential motion disabled under `prefers-reduced-motion: reduce`.
+## Dials & Motion Choreography
+- **ENERGY 3 (Bold):** Monumental scale contrast between display serif headlines and compact monospace metadata rails; full-width alternating exhibition plates for flagship works.
+- **RHYTHM 3 (Asymmetric, Mixed Compositions):** Monumental typographic hero -> alternating 60/40 & 40/60 flagship exhibition plates -> interactive works index table -> live Nawfal UI craft strip -> sticky-left/scrolling-right credentials & stack -> architectural footer.
+- **MOTION 2 (Choreographed & Purposeful):** Single masked hero text reveal on load, scroll-linked subtle scale reveal on flagship plates, smooth hover/focus preview transitions on desktop index rows, and instant opt-out under `prefers-reduced-motion: reduce`.

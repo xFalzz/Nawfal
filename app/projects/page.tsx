@@ -53,17 +53,23 @@ const Projects = [
   {
     name: "Kelir - Spatial Cultural Heritage",
     url: "https://kelir-phi.vercel.app/",
+    repoUrl: "https://github.com/xFalzz/kelir",
+    caseStudySlug: "kelir",
+    featured: true,
     image: KelirImage,
-    type: "Competition Project | 3D WebGL & Cultural AI",
-    stack: ["Svelte 5", "Three.js", "MediaPipe", "Gemini AI"],
+    type: "Competition Project | Procedural WebGL 3D, Digital Twin CAD & Pamomong AI",
+    stack: ["Svelte 5", "Three.js", "MediaPipe", "Gemini + BM25"],
     price: "Live",
     category: "AI & 3D Graphics",
   },
   {
     name: "Verdara - Spatial Eco-Twin",
     url: "https://verdaraa.vercel.app/",
+    repoUrl: "https://github.com/xFalzz/verdara",
+    caseStudySlug: "verdara",
+    featured: true,
     image: VerdaraImage,
-    type: "Meta Global AI Hackathon by Cerebral Valley",
+    type: "Meta Global AI Hackathon by Cerebral Valley | 3D Eco-Town & Meta SAM 3.1",
     stack: ["Meta SAM 3.1", "Meta AI", "Three.js", "Next 15"],
     price: "Live",
     category: "AI & 3D Graphics",
@@ -177,10 +183,13 @@ const Page = () => {
       className="flex h-full w-full grow flex-col gap-y-4 py-4 md:gap-y-8 md:py-8 lg:gap-y-12 lg:py-12"
     >
       <div className="pad-x flex h-full w-full flex-col gap-y-4 md:gap-y-5">
-        <h1 className="text-balance text-left text-3xl font-semibold leading-tight lg:text-4xl">
+        <p className="font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">
+          Selected Engineering Archive (2024 - 2026)
+        </p>
+        <h1 className="font-serif text-balance text-left text-4xl font-normal leading-[0.98] tracking-tight sm:text-5xl lg:text-6xl">
           Featured &amp; Open Source Projects
         </h1>
-        <p className="w-full max-w-xl text-muted-foreground">
+        <p className="w-full max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
           Selected <span className="font-medium text-foreground">AI platforms</span>,{" "}
           <span className="font-medium text-foreground">full-stack web applications</span>,{" "}
           <span className="font-medium text-foreground">open-source libraries</span>, and{" "}
