@@ -2,13 +2,14 @@
 
 import Image, { StaticImageData } from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Calendar } from "lucide-react";
 import { TbBrandInstagram, TbBrandTwitter, TbBrandYoutube } from "react-icons/tb";
 
 import BTKP from "@/public/images/logos/BTKP.jpeg";
 import UBSI from "@/public/images/logos/UBSI.jpeg";
 import MicrosoftLogo from "@/public/images/logos/microsoft.svg";
 import { Inspiration } from "@/lib/constants";
+import { openCalMeeting } from "@/lib/cal";
 import {
   KineticLineReveal,
   ScrollRevealGroup,
@@ -16,7 +17,6 @@ import {
 } from "@/components/motion/kinetic-scroll";
 
 interface TimelineEntry {
-  index: string;
   org: string;
   role: string;
   period: string;
@@ -27,66 +27,60 @@ interface TimelineEntry {
 
 const EXPERIENCE: TimelineEntry[] = [
   {
-    index: "01",
     org: "Fiverr",
     role: "Freelance Web Developer · Remote",
     period: "Nov 2025 - Present",
     detail:
-      "Delivering production fullstack web applications, custom React/Next.js interfaces, and modern monochrome design systems for clients.",
+      "Delivering fullstack web applications, custom React/Next.js interfaces, and clean design systems for clients.",
     monogram: "FV",
   },
   {
-    index: "02",
     org: "Microsoft Elevate Training Center",
     role: "AI Engineering Apprenticeship · Remote",
     period: "Oct 2025 - Mar 2026 · 6 mos",
     detail:
-      "Intensive applied engineering track focused on Generative AI on Azure, Microsoft Fabric, and intelligent enterprise workflows.",
+      "Applied engineering track focused on Generative AI on Azure, Microsoft Fabric, and intelligent enterprise workflows.",
     logo: MicrosoftLogo,
   },
   {
-    index: "03",
     org: "Balai Teknologi Komunikasi Pendidikan DIY",
     role: "Multimedia Intern · On-site",
     period: "Mar 2024 - Aug 2024 · 6 mos",
     detail:
-      "Produced visual assets, motion graphics, and interactive digital educational media for regional education technology initiatives.",
+      "Produced visual assets, motion graphics, and interactive digital educational media for regional learning programs.",
     logo: BTKP,
   },
   {
-    index: "04",
     org: "Kopvie Film Community",
     role: "Video Editor & Second Cameraman · Hybrid",
     period: "Sep 2023 - Jun 2024 · 10 mos",
     detail:
-      "Handled narrative pacing, cinematography framing, and post-production workflows that shape my motion and visual rhythm on the web.",
+      "Handled narrative pacing, cinematography framing, and post-production workflows that inform my web motion craft.",
     monogram: "KF",
   },
 ];
 
 const EDUCATION: TimelineEntry[] = [
   {
-    index: "01",
     org: "Universitas Bina Sarana Informatika",
     role: "Bachelor of Science, Information Systems",
-    period: "2025 - 2029 · GPA 3.78 / 4.00",
+    period: "2025 - 2029 · GPA 3.89 / 4.00",
     detail:
-      "Focused on software architecture, systems analysis, databases, AI applications, and UI/UX engineering.",
+      "Focused on software architecture, database systems, web development, and applied AI engineering.",
     logo: UBSI,
   },
   {
-    index: "02",
     org: "SMK Negeri 2 Sewon",
     role: "Multimedia Engineering",
     period: "Jul 2022 - May 2025",
     detail:
-      "Built a multidisciplinary foundation across visual design, typography, 3D pipelines, and interactive digital production.",
+      "Built a multidisciplinary foundation across visual design, typography, 3D pipelines, and digital production.",
     monogram: "S2",
   },
 ];
 
 const METRICS = [
-  { label: "Academic GPA", value: "3.78 / 4.00" },
+  { label: "Academic GPA", value: "3.89 / 4.00" },
   { label: "Verified Credentials", value: "58 Certs & Awards" },
   { label: "Shipped Archive", value: "13 Projects" },
   { label: "Open Source UI Kit", value: "56 Components" },
@@ -95,18 +89,14 @@ const METRICS = [
 export default function AboutKinetic() {
   return (
     <section id="about" className="flex w-full flex-col bg-background text-foreground">
-      {/* Header Band */}
-      <header className="relative overflow-hidden border-b border-border">
-        <div
-          aria-hidden="true"
-          className="kinetic-grid-bg pointer-events-none absolute inset-0 opacity-50 [mask-image:radial-gradient(ellipse_at_top,black_25%,transparent_80%)]"
-        />
-        <div className="pad-x relative z-10 grid grid-cols-1 gap-10 py-12 md:py-16 lg:grid-cols-12 lg:items-end lg:py-20">
+      {/* Clean Header */}
+      <header className="border-b border-border/80">
+        <div className="pad-x grid grid-cols-1 gap-10 py-14 md:py-20 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
-              01 // Biography &amp; Profile
+            <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
+              About
             </p>
-            <h1 className="mt-4 font-display text-[clamp(2.4rem,6vw,5rem)] font-bold uppercase leading-[0.94] tracking-[-0.04em] text-foreground">
+            <h1 className="mt-3 font-display text-[clamp(2.4rem,5.8vw,4.8rem)] font-semibold leading-[0.98] tracking-[-0.035em] text-foreground">
               <KineticLineReveal immediate>
                 <span className="block">Software Engineer</span>
               </KineticLineReveal>
@@ -118,9 +108,9 @@ export default function AboutKinetic() {
             </h1>
           </div>
 
-          <div className="flex flex-col gap-4 rounded-xl border border-border bg-card p-6 lg:col-span-5">
+          <div className="flex flex-col gap-5 rounded-2xl border border-border bg-card p-6 lg:col-span-5">
             <div className="flex items-center gap-4">
-              <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-lg border border-border bg-muted">
+              <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-border bg-muted">
                 <Image
                   src="/images/falz.jpg"
                   alt="Nawfal Irfan Ramadhan"
@@ -131,32 +121,40 @@ export default function AboutKinetic() {
                 />
               </div>
               <div>
-                <p className="font-display text-sm font-bold text-foreground">
+                <p className="font-display text-sm font-semibold text-foreground">
                   Nawfal Irfan Ramadhan
                 </p>
-                <p className="font-mono text-xs text-muted-foreground">
-                  Yogyakarta, Indonesia
+                <p className="text-xs text-muted-foreground">
+                  Information Systems · GPA 3.89 / 4.00
                 </p>
               </div>
             </div>
             <p className="text-sm leading-relaxed text-muted-foreground">
-              Combining a multimedia foundation with modern fullstack engineering to ship scalable web applications, procedural 3D WebGL experiences, and grounded AI products.
+              Combining a multimedia background with fullstack engineering to craft scalable web systems, procedural 3D WebGL interfaces, and grounded AI applications.
             </p>
-            <div className="flex flex-wrap gap-2 pt-1">
+            <div className="flex flex-wrap gap-2.5">
+              <button
+                type="button"
+                onClick={() => openCalMeeting()}
+                className="kinetic-press inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-primary px-4 py-2 text-xs font-medium text-primary-foreground hover:opacity-90"
+              >
+                <Calendar aria-hidden="true" className="h-3.5 w-3.5" />
+                <span>Book a Meeting</span>
+              </button>
               <a
                 href="https://www.linkedin.com/in/nawfal-irfan/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="kinetic-press inline-flex min-h-[40px] items-center gap-1.5 rounded-md bg-primary px-4 py-2 font-display text-xs font-semibold uppercase tracking-wide text-primary-foreground hover:opacity-90"
+                className="kinetic-press inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-border bg-background px-4 py-2 text-xs font-medium text-foreground hover:bg-muted"
               >
                 <span>LinkedIn</span>
                 <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
               </a>
               <Link
                 href="/certificate"
-                className="kinetic-press inline-flex min-h-[40px] items-center gap-1.5 rounded-md border border-border bg-background px-4 py-2 font-mono text-xs uppercase tracking-wider text-foreground hover:bg-muted"
+                className="kinetic-press inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-border bg-background px-4 py-2 text-xs font-medium text-foreground hover:bg-muted"
               >
-                <span>58 Credentials</span>
+                <span>58 Certs</span>
                 <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
               </Link>
             </div>
@@ -165,48 +163,48 @@ export default function AboutKinetic() {
       </header>
 
       {/* Metrics Strip */}
-      <div className="grid grid-cols-2 border-b border-border bg-card sm:grid-cols-4">
+      <div className="grid grid-cols-2 border-b border-border/80 bg-card/60 sm:grid-cols-4">
         {METRICS.map((m, idx) => (
           <div
             key={m.label}
-            className={`pad-x flex flex-col gap-1 py-5 ${
-              idx % 2 === 1 ? "border-l border-border" : ""
-            } ${idx >= 2 ? "border-t border-border sm:border-l sm:border-t-0" : ""}`}
+            className={`pad-x flex flex-col gap-1 py-6 ${
+              idx % 2 === 1 ? "border-l border-border/80" : ""
+            } ${idx >= 2 ? "border-t border-border/80 sm:border-l sm:border-t-0" : ""}`}
           >
-            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+            <span className="font-mono text-[11px] text-muted-foreground">
               {m.label}
             </span>
-            <span className="font-display text-lg font-bold tabular-nums tracking-tight text-foreground sm:text-xl">
+            <span className="font-display text-lg font-semibold tabular-nums text-foreground sm:text-xl">
               {m.value}
             </span>
           </div>
         ))}
       </div>
 
-      {/* Scroll-Scrubbed Philosophy Band */}
-      <div className="pad-x border-b border-border py-16 md:py-24">
+      {/* Scroll-Scrubbed Philosophy */}
+      <div className="pad-x border-b border-border/80 py-20 md:py-28">
         <div className="mx-auto max-w-4xl">
           <ScrollScrubStatement
-            eyebrow="02 // Approach"
+            eyebrow="Approach"
             text="I do not just assemble components. I design end-to-end systems where visual discipline, scroll choreography, and backend reliability reinforce each other."
           />
         </div>
       </div>
 
-      {/* Chapter 03: Experience Timeline */}
-      <div className="pad-x border-b border-border py-16 md:py-24">
+      {/* Experience */}
+      <div className="pad-x border-b border-border/80 py-16 md:py-24">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="lg:sticky lg:top-24 lg:col-span-4 lg:self-start">
-            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
-              03 // Career Track
+            <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
+              Career
             </p>
             <KineticLineReveal>
-              <h2 className="mt-2 font-display text-3xl font-bold uppercase tracking-[-0.03em] text-foreground sm:text-4xl">
+              <h2 className="mt-2 font-display text-3xl font-semibold tracking-[-0.03em] text-foreground sm:text-4xl">
                 Experience
               </h2>
             </KineticLineReveal>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-              Freelance client builds, applied AI apprenticeship, and multimedia production work.
+              Freelance client builds, applied AI apprenticeship, and multimedia production.
             </p>
           </div>
 
@@ -225,21 +223,21 @@ export default function AboutKinetic() {
                       className="h-full w-full object-contain"
                     />
                   ) : (
-                    <span className="font-display text-sm font-bold tracking-tight text-foreground">
+                    <span className="font-display text-sm font-semibold text-foreground">
                       {item.monogram}
                     </span>
                   )}
                 </div>
-                <div className="flex flex-1 flex-col gap-1.5">
+                <div className="flex flex-1 flex-col gap-1">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <h3 className="font-display text-lg font-bold tracking-tight text-foreground">
+                    <h3 className="font-display text-lg font-semibold text-foreground">
                       {item.org}
                     </h3>
-                    <span className="font-mono text-[11px] tabular-nums text-muted-foreground">
+                    <span className="font-mono text-xs tabular-nums text-muted-foreground">
                       {item.period}
                     </span>
                   </div>
-                  <p className="font-mono text-xs text-foreground/80">
+                  <p className="text-xs font-medium text-foreground/80">
                     {item.role}
                   </p>
                   <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
@@ -252,20 +250,20 @@ export default function AboutKinetic() {
         </div>
       </div>
 
-      {/* Chapter 04: Education */}
-      <div className="pad-x border-b border-border py-16 md:py-24">
+      {/* Education */}
+      <div className="pad-x border-b border-border/80 py-16 md:py-24">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="lg:sticky lg:top-24 lg:col-span-4 lg:self-start">
-            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
-              04 // Academic
+            <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
+              Academic
             </p>
             <KineticLineReveal>
-              <h2 className="mt-2 font-display text-3xl font-bold uppercase tracking-[-0.03em] text-foreground sm:text-4xl">
+              <h2 className="mt-2 font-display text-3xl font-semibold tracking-[-0.03em] text-foreground sm:text-4xl">
                 Education
               </h2>
             </KineticLineReveal>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-              Formal Information Systems engineering combined with hands-on multimedia craft.
+              Information Systems study combined with multimedia foundations.
             </p>
           </div>
 
@@ -285,20 +283,20 @@ export default function AboutKinetic() {
                         className="h-full w-full object-contain"
                       />
                     ) : (
-                      <span className="font-display text-sm font-bold tracking-tight text-foreground">
+                      <span className="font-display text-sm font-semibold text-foreground">
                         {item.monogram}
                       </span>
                     )}
                   </div>
-                  <span className="font-mono text-[11px] tabular-nums text-muted-foreground">
+                  <span className="font-mono text-xs tabular-nums text-muted-foreground">
                     {item.period}
                   </span>
                 </div>
                 <div>
-                  <h3 className="font-display text-lg font-bold tracking-tight text-foreground">
+                  <h3 className="font-display text-lg font-semibold text-foreground">
                     {item.org}
                   </h3>
-                  <p className="mt-1 font-mono text-xs text-foreground/80">
+                  <p className="mt-1 text-xs font-medium text-foreground/80">
                     {item.role}
                   </p>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -311,20 +309,20 @@ export default function AboutKinetic() {
         </div>
       </div>
 
-      {/* Chapter 05: Inspirations & Influences */}
+      {/* Inspirations */}
       <div className="pad-x py-16 md:py-24">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
-              05 // Influences
+            <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
+              Influences
             </p>
             <KineticLineReveal>
-              <h2 className="mt-2 font-display text-3xl font-bold uppercase tracking-[-0.03em] text-foreground sm:text-4xl">
+              <h2 className="mt-2 font-display text-3xl font-semibold tracking-[-0.03em] text-foreground sm:text-4xl">
                 Inspiration
               </h2>
             </KineticLineReveal>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-              Engineers, creators, and thinkers who shaped my craft in software, design systems, and life.
+              Engineers and creators who shaped my craft.
             </p>
           </div>
 
@@ -335,7 +333,7 @@ export default function AboutKinetic() {
                 data-reveal-item
                 className="flex min-h-[42px] items-center gap-x-2.5 rounded-lg border border-border bg-card px-3.5 py-2 text-foreground"
               >
-                <span className="font-display text-xs font-semibold sm:text-sm">
+                <span className="font-display text-xs font-medium sm:text-sm">
                   {inspo.name}
                 </span>
                 <div className="flex items-center gap-x-2 border-l border-border pl-2.5">

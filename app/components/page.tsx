@@ -1674,29 +1674,21 @@ export function VinylDiscPlayer() {
 
   return (
     <div className="min-h-[100svh] w-full bg-background pb-12 text-foreground">
-      {/* Ecosystem Kinetic Header */}
-      <header className="relative overflow-hidden border-b border-border">
-        <div
-          aria-hidden="true"
-          className="kinetic-grid-bg pointer-events-none absolute inset-0 opacity-50 [mask-image:radial-gradient(ellipse_at_top,black_25%,transparent_80%)]"
-        />
-        <div className="pad-x relative z-10 flex flex-col items-start justify-between gap-6 py-10 md:flex-row md:items-end md:py-14">
+      {/* Ecosystem Header */}
+      <header className="border-b border-border/80">
+        <div className="pad-x flex flex-col items-start justify-between gap-6 py-12 md:flex-row md:items-end md:py-16">
           <div className="min-w-0 flex-1">
-            <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
-              <span className="rounded border border-border bg-card px-2 py-0.5 text-foreground">
-                v5.3.2 Enterprise
-              </span>
-              <span className="inline-flex items-center gap-1.5 text-foreground">
-                <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-600 dark:bg-emerald-500" />
-                {uikitComponents.length} Modules Verified
-              </span>
-              <span className="hidden sm:inline">TSX · JSX · Vue 3 · HTML</span>
+            <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-muted-foreground">
+              <span>v5.3.2</span>
+              <span>·</span>
+              <span>{uikitComponents.length} Components</span>
+              <span className="hidden sm:inline">· TSX, JSX, Vue 3, HTML</span>
             </div>
-            <h1 className="mt-4 font-display text-[clamp(2.2rem,5.4vw,4.4rem)] font-bold uppercase leading-[0.94] tracking-[-0.04em] text-foreground">
+            <h1 className="mt-3 font-display text-[clamp(2.2rem,5vw,4.2rem)] font-semibold leading-[0.98] tracking-[-0.035em] text-foreground">
               Nawfal UI Kit
             </h1>
             <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground">
-              Source-owned strict monochrome component library featuring AI workflows, audio widgets, telemetry displays, layout templates, and interactive Design Studio controls.
+              Source-owned monochrome component library with interactive studio controls and multi-framework CLI exports.
             </p>
           </div>
 

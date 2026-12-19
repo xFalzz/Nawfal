@@ -5,7 +5,7 @@
 ## Identity
 - Full Name: Nawfal Irfan Ramadhan
 - Location: Yogyakarta, Indonesia
-- Education: Bachelor of Science in Information Systems, Universitas Bina Sarana Informatika (UBSI), GPA 3.78 / 4.00
+- Education: Bachelor of Science in Information Systems, Universitas Bina Sarana Informatika (UBSI), GPA 3.89 / 4.00
 - Experience: Freelance Web Developer (Fiverr, Nov 2025 - Present), AI Training Apprenticeship (Microsoft Elevate Training Center, Oct 2025 - Mar 2026), Multimedia Intern (BTKP DIY, Mar 2024 - Aug 2024)
 - Certifications: 58 verified credentials & awards across Microsoft, Google Cloud, IBM SkillsBuild (AI Agents & LLM), AWS, RevoU (Data Analytics), Dicoding, Komdigi, Udemy, and Juara 3 Lomba UI/UX Design Kategori Mahasiswa (HIMASI, Dec 2026)
 - Contact: nawfalirfan005@gmail.com

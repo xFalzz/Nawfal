@@ -80,12 +80,12 @@ const TemplateCard = ({
 
       <div className="flex flex-1 flex-col justify-between gap-4 p-5">
         <div className="flex flex-col gap-2">
-          <div className="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+          <div className="flex items-center justify-between gap-2 font-mono text-[11px] text-muted-foreground">
             <span className="truncate">
-              {indexNumber ? `${indexNumber} // ` : ""}
+              {indexNumber ? `${indexNumber} · ` : ""}
               {category}
             </span>
-            <span className="inline-flex shrink-0 items-center gap-1 rounded border border-border bg-background px-2 py-0.5 text-[10px] text-foreground">
+            <span className="inline-flex shrink-0 items-center gap-1 rounded-md border border-border bg-background px-2 py-0.5 text-[10px] text-foreground">
               {price === "Locked" && (
                 <Lock aria-hidden="true" className="h-2.5 w-2.5" />
               )}
@@ -94,9 +94,9 @@ const TemplateCard = ({
           </div>
 
           <h2
-            className={`font-display font-bold tracking-[-0.025em] text-foreground ${
+            className={`font-display font-semibold tracking-[-0.02em] text-foreground ${
               featured
-                ? "text-2xl uppercase leading-tight sm:text-3xl"
+                ? "text-2xl leading-tight sm:text-3xl"
                 : "text-lg leading-snug"
             }`}
           >

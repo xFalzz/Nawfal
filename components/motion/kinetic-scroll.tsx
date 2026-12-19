@@ -30,7 +30,10 @@ export function ScrollProgressRail() {
       rafId = 0;
       const scrollable =
         document.documentElement.scrollHeight - window.innerHeight;
-      const pct = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
+      const pct =
+        scrollable > 0
+          ? Math.min(1, Math.max(0, window.scrollY / scrollable))
+          : 0;
       bar.style.transform = `scaleX(${pct})`;
     };
 
@@ -55,15 +58,14 @@ export function ScrollProgressRail() {
     >
       <div
         ref={barRef}
-        className="kinetic-progress-bar h-full w-full bg-foreground"
+        className="kinetic-progress-bar h-full w-full bg-foreground/75"
       />
     </div>
   );
 }
 
 /**
- * Masked architectural display line reveal.
- * Runs immediately when immediate=true (for Hero), or triggers via GSAP ScrollTrigger on scroll.
+ * Masked display line reveal.
  */
 export function KineticLineReveal({
   children,
@@ -130,7 +132,7 @@ export function KineticLineReveal({
 }
 
 /**
- * Scroll-scrubbed word-by-word illumination statement (Awwwards kinetic reading band).
+ * Scroll-scrubbed word-by-word illumination statement.
  */
 export function ScrollScrubStatement({
   text,
@@ -155,7 +157,7 @@ export function ScrollScrubStatement({
 
       gsap.fromTo(
         wordNodes,
-        { opacity: 0.16, y: 6 },
+        { opacity: 0.18, y: 5 },
         {
           opacity: 1,
           y: 0,
@@ -164,7 +166,7 @@ export function ScrollScrubStatement({
           scrollTrigger: {
             trigger: el,
             start: "top 82%",
-            end: "bottom 48%",
+            end: "bottom 50%",
             scrub: 0.6,
           },
         }
@@ -176,11 +178,11 @@ export function ScrollScrubStatement({
   return (
     <div ref={sectionRef} className={className}>
       {eyebrow && (
-        <p className="mb-5 font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
+        <p className="mb-5 font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
           {eyebrow}
         </p>
       )}
-      <p className="font-display text-[clamp(1.65rem,3.8vw,3.35rem)] font-medium leading-[1.12] tracking-[-0.03em] text-foreground">
+      <p className="font-display text-[clamp(1.6rem,3.5vw,3.1rem)] font-medium leading-[1.18] tracking-[-0.025em] text-foreground">
         {words.map((word, idx) => (
           <span
             key={`${word}-${idx}`}
@@ -196,7 +198,8 @@ export function ScrollScrubStatement({
 }
 
 /**
- * Scroll-linked parallax media frame with curtain reveal and inner depth travel.
+ * Scroll-linked 3D perspective parallax media plate.
+ * Adds subtle 3D pitch entry (rotateX 5deg -> 0deg) and smooth inner parallax travel.
  */
 export function ScrollParallaxPlate({
   children,
@@ -205,42 +208,44 @@ export function ScrollParallaxPlate({
   children: React.ReactNode;
   className?: string;
 }) {
+  const stageRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
   const mediaRef = useRef<HTMLDivElement>(null);
 
   useGSAP(
     () => {
+      const stage = stageRef.current;
       const frame = frameRef.current;
       const media = mediaRef.current;
-      if (!frame || !media) return;
+      if (!stage || !frame || !media) return;
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
       gsap.fromTo(
         frame,
-        { clipPath: "inset(8% 0% 0% 0% round 12px)", opacity: 0.6 },
+        { rotateX: 5, scale: 0.97, opacity: 0.78 },
         {
-          clipPath: "inset(0% 0% 0% 0% round 12px)",
+          rotateX: 0,
+          scale: 1,
           opacity: 1,
-          duration: 0.75,
-          ease: "power3.out",
-          clearProps: "clipPath",
+          ease: "none",
           scrollTrigger: {
-            trigger: frame,
-            start: "top 90%",
-            once: true,
+            trigger: stage,
+            start: "top 92%",
+            end: "top 45%",
+            scrub: 0.6,
           },
         }
       );
 
       gsap.fromTo(
         media,
-        { yPercent: -4, scale: 1.08 },
+        { yPercent: -4, scale: 1.07 },
         {
           yPercent: 4,
           scale: 1,
           ease: "none",
           scrollTrigger: {
-            trigger: frame,
+            trigger: stage,
             start: "top bottom",
             end: "bottom top",
             scrub: true,
@@ -248,21 +253,69 @@ export function ScrollParallaxPlate({
         }
       );
     },
-    { scope: frameRef }
+    { scope: stageRef }
   );
 
   return (
-    <div ref={frameRef} className={`relative overflow-hidden ${className}`}>
-      <div ref={mediaRef} className="relative h-full w-full will-change-transform">
-        {children}
+    <div ref={stageRef} className="perspective-stage">
+      <div
+        ref={frameRef}
+        className={`relative overflow-hidden will-change-transform ${className}`}
+      >
+        <div
+          ref={mediaRef}
+          className="relative h-full w-full will-change-transform"
+        >
+          {children}
+        </div>
       </div>
     </div>
   );
 }
 
 /**
+ * Interactive pointer-reactive 3D tilt container (desktop hover-capable pointers only).
+ */
+export function Tilt3DSurface({
+  children,
+  className = "",
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+
+  const handleMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "mouse") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const el = ref.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    el.style.transform = `perspective(1100px) rotateX(${(-y * 3.5).toFixed(2)}deg) rotateY(${(x * 3.5).toFixed(2)}deg)`;
+  };
+
+  const handleLeave = () => {
+    const el = ref.current;
+    if (!el) return;
+    el.style.transform = "perspective(1100px) rotateX(0deg) rotateY(0deg)";
+  };
+
+  return (
+    <div
+      ref={ref}
+      onPointerMove={handleMove}
+      onPointerLeave={handleLeave}
+      className={`transition-transform duration-300 ease-out will-change-transform ${className}`}
+    >
+      {children}
+    </div>
+  );
+}
+
+/**
  * Scroll-triggered stagger container using GSAP ScrollTrigger.batch().
- * Children marked with [data-reveal-item] cascade smoothly on viewport enter.
  */
 export function ScrollRevealGroup({
   children,
@@ -284,7 +337,7 @@ export function ScrollRevealGroup({
       const items = container.querySelectorAll<HTMLElement>("[data-reveal-item]");
       if (!items.length) return;
 
-      gsap.set(items, { opacity: 0, y: 24 });
+      gsap.set(items, { opacity: 0, y: 22 });
 
       ScrollTrigger.batch(items, {
         start: "top 90%",
@@ -313,9 +366,7 @@ export function ScrollRevealGroup({
 }
 
 /**
- * Sticky-stacking deck card wrapper.
- * On desktop, each card pins at a staggered top offset and softly scales back
- * as the user scrolls deeper past it.
+ * Sticky-stacking deck card wrapper with subtle 3D depth recession on desktop.
  */
 export function StickyDeckCard({
   children,
@@ -339,12 +390,12 @@ export function StickyDeckCard({
       const mm = gsap.matchMedia();
       mm.add("(min-width: 1024px)", () => {
         gsap.to(card, {
-          scale: 0.945,
-          opacity: 0.72,
+          scale: 0.95,
+          opacity: 0.74,
           ease: "none",
           scrollTrigger: {
             trigger: card,
-            start: `top ${88 + index * 20}px`,
+            start: `top ${92 + index * 20}px`,
             end: "+=520",
             scrub: true,
           },
@@ -360,7 +411,7 @@ export function StickyDeckCard({
     <div
       ref={cardRef}
       style={{
-        top: `${84 + index * 20}px`,
+        top: `${88 + index * 20}px`,
         zIndex: index + 1,
       }}
       className={`lg:sticky will-change-transform ${className}`}
@@ -371,7 +422,7 @@ export function StickyDeckCard({
 }
 
 /**
- * Scroll-velocity-reactive kinetic monochrome marquee with WCAG 2.2.2 Pause/Play control.
+ * Scroll-velocity-reactive kinetic marquee with WCAG 2.2.2 Pause/Play control.
  */
 export function VelocityMarquee({
   items,
@@ -397,7 +448,7 @@ export function VelocityMarquee({
     const ctx = gsap.context(() => {
       const tween = gsap.to(track, {
         xPercent: -50,
-        duration: 28,
+        duration: 34,
         ease: "none",
         repeat: -1,
       });
@@ -406,7 +457,7 @@ export function VelocityMarquee({
       ScrollTrigger.create({
         onUpdate: (self) => {
           if (!tweenRef.current || tweenRef.current.paused()) return;
-          const velocityBoost = Math.min(3.2, Math.abs(self.getVelocity()) / 450);
+          const velocityBoost = Math.min(2.8, Math.abs(self.getVelocity()) / 520);
           const dir = self.direction === -1 ? -1 : 1;
           gsap.to(tweenRef.current, {
             timeScale: dir * (1 + velocityBoost),
@@ -442,24 +493,22 @@ export function VelocityMarquee({
 
   return (
     <div
-      className={`relative flex w-full items-center overflow-hidden border-y border-border bg-card py-4 ${className}`}
+      className={`relative flex w-full items-center overflow-hidden border-y border-border/80 bg-card/60 py-4 ${className}`}
     >
       <div className="flex w-full overflow-hidden">
         <div
           ref={trackRef}
-          className="flex w-max shrink-0 items-center gap-8 pr-8 will-change-transform"
+          className="flex w-max shrink-0 items-center gap-10 pr-10 will-change-transform"
         >
           {repeated.map((label, idx) => (
-            <div key={`${label}-${idx}`} className="flex items-center gap-8">
-              <span className="font-display text-lg font-semibold uppercase tracking-[-0.02em] text-foreground sm:text-xl md:text-2xl">
+            <div key={`${label}-${idx}`} className="flex items-center gap-10">
+              <span className="font-display text-base font-medium tracking-[-0.015em] text-foreground/85 sm:text-lg">
                 {label}
               </span>
               <span
                 aria-hidden="true"
-                className="font-mono text-xs text-muted-foreground"
-              >
-                /
-              </span>
+                className="h-1 w-1 rounded-full bg-muted-foreground/50"
+              />
             </div>
           ))}
         </div>
@@ -468,13 +517,17 @@ export function VelocityMarquee({
       <button
         type="button"
         onClick={togglePause}
-        aria-label={paused ? "Play scrolling capabilities ticker" : "Pause scrolling capabilities ticker"}
-        className="kinetic-press absolute right-3 z-10 flex h-9 w-9 items-center justify-center rounded-md border border-border bg-background/95 text-foreground backdrop-blur-sm hover:bg-muted sm:right-5"
+        aria-label={
+          paused
+            ? "Play scrolling capabilities ticker"
+            : "Pause scrolling capabilities ticker"
+        }
+        className="kinetic-press absolute right-4 z-10 flex h-8 w-8 items-center justify-center rounded-md border border-border bg-background/95 text-muted-foreground backdrop-blur-sm hover:text-foreground sm:right-6"
       >
         {paused ? (
-          <Play aria-hidden="true" className="h-3.5 w-3.5" />
+          <Play aria-hidden="true" className="h-3 w-3" />
         ) : (
-          <Pause aria-hidden="true" className="h-3.5 w-3.5" />
+          <Pause aria-hidden="true" className="h-3 w-3" />
         )}
       </button>
     </div>

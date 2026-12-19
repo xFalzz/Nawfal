@@ -4,7 +4,7 @@ import React, { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Search, Cloud, Code2, Layers, Cpu, Briefcase } from "lucide-react";
 import TemplateCard, { TemplateCardProps } from "@/components/macro/template-card";
-import { ScrollRevealGroup } from "@/components/motion/kinetic-scroll";
+import { ScrollRevealGroup, Tilt3DSurface } from "@/components/motion/kinetic-scroll";
 
 export type ProjectItem = TemplateCardProps;
 
@@ -110,18 +110,20 @@ export function ProjectShowcase({ projects }: ProjectShowcaseProps) {
       {/* Featured Flagship Row */}
       {featuredProjects.length > 0 && (
         <div className="pad-x flex flex-col gap-5">
-          <div className="flex items-center justify-between border-b border-border pb-3 font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
-            <span>01 // Featured Flagship Works</span>
+          <div className="flex items-center justify-between border-b border-border pb-3 font-mono text-xs text-muted-foreground">
+            <span>Featured Flagship Works</span>
             <span>Case Studies Included</span>
           </div>
           <ScrollRevealGroup className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8">
             {featuredProjects.map((project, idx) => (
               <div key={project.name} data-reveal-item>
-                <TemplateCard
-                  {...project}
-                  featured
-                  indexNumber={String(idx + 1).padStart(2, "0")}
-                />
+                <Tilt3DSurface>
+                  <TemplateCard
+                    {...project}
+                    featured
+                    indexNumber={String(idx + 1).padStart(2, "0")}
+                  />
+                </Tilt3DSurface>
               </div>
             ))}
           </ScrollRevealGroup>
@@ -131,8 +133,8 @@ export function ProjectShowcase({ projects }: ProjectShowcaseProps) {
       {/* Archive Projects Grid */}
       <div className="pad-x flex flex-col gap-5">
         {featuredProjects.length > 0 && (
-          <div className="border-b border-border pb-3 font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
-            02 // Complete Project Archive
+          <div className="border-b border-border pb-3 font-mono text-xs text-muted-foreground">
+            Complete Archive
           </div>
         )}
         <div className="grid min-h-[260px] grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">

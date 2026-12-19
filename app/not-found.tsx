@@ -69,14 +69,14 @@ export default function NotFound() {
             />
           </div>
 
-          <div className="inline-flex items-center gap-2 rounded-md border border-border bg-card px-3 py-1 font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
-            <span className="font-semibold text-foreground">ERROR 404</span>
-            <span className="text-border">{"//"}</span>
-            <span>ROUTE_NOT_FOUND</span>
+          <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1 font-mono text-xs text-muted-foreground">
+            <span className="font-medium text-foreground">Error 404</span>
+            <span>·</span>
+            <span>Page not found</span>
           </div>
         </div>
 
-        <h1 className="mt-6 font-display text-[clamp(2.2rem,5.5vw,4.4rem)] font-bold uppercase leading-[0.95] tracking-[-0.04em] text-foreground">
+        <h1 className="mt-6 font-display text-[clamp(2.2rem,5vw,4rem)] font-semibold leading-[1.02] tracking-[-0.035em] text-foreground">
           <KineticLineReveal immediate>
             <span>Halaman Tidak Ditemukan</span>
           </KineticLineReveal>

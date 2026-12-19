@@ -56,7 +56,7 @@ const TechStack = () => {
           Core Capabilities
         </p>
         <KineticLineReveal>
-          <h2 className="font-display text-3xl font-bold uppercase leading-[0.96] tracking-[-0.035em] text-foreground sm:text-5xl">
+          <h2 className="font-display text-3xl font-semibold tracking-[-0.03em] text-foreground sm:text-5xl">
             2026 Engineering Stack
           </h2>
         </KineticLineReveal>
@@ -76,7 +76,7 @@ const TechStack = () => {
               <span className="font-mono text-[11px] text-muted-foreground">
                 {section.index}
               </span>
-              <h3 className="font-display text-xl font-bold uppercase tracking-tight text-foreground">
+              <h3 className="font-display text-xl font-semibold tracking-tight text-foreground">
                 {section.category}
               </h3>
               <p className="text-xs leading-relaxed text-muted-foreground">

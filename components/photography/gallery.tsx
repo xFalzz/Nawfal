@@ -13,14 +13,14 @@ if (typeof window !== "undefined") {
 }
 
 const FRAMES = [
-  { src: "/images/Photography/2121.jpg", title: "Frame 01 // Street Geometry", location: "Yogyakarta" },
-  { src: "/images/Photography/IMG_9417.jpg", title: "Frame 02 // Golden Study", location: "Yogyakarta" },
-  { src: "/images/Photography/Kampungku 2.jpg", title: "Frame 03 // Kampung Light II", location: "DIY" },
-  { src: "/images/Photography/Kampungku 2_1.jpg", title: "Frame 04 // Quiet Alley", location: "DIY" },
-  { src: "/images/Photography/Kampungku.jpg", title: "Frame 05 // Evening Rhythm", location: "DIY" },
-  { src: "/images/Photography/Tetangga.jpg", title: "Frame 06 // Neighborhood Study I", location: "Yogyakarta" },
-  { src: "/images/Photography/Tetangga111.jpg", title: "Frame 07 // Neighborhood Study II", location: "Yogyakarta" },
-  { src: "/images/Photography/anjay.png", title: "Frame 08 // Visual Composition", location: "Archive" },
+  { src: "/images/Photography/2121.jpg", title: "Street Geometry", location: "Yogyakarta", width: 4000, height: 6000 },
+  { src: "/images/Photography/IMG_9417.jpg", title: "Golden Study", location: "Yogyakarta", width: 4000, height: 6000 },
+  { src: "/images/Photography/Kampungku 2.jpg", title: "Kampung Light II", location: "DIY", width: 4000, height: 6000 },
+  { src: "/images/Photography/Kampungku 2_1.jpg", title: "Quiet Alley", location: "DIY", width: 4000, height: 6000 },
+  { src: "/images/Photography/Kampungku.jpg", title: "Evening Rhythm", location: "DIY", width: 4000, height: 6000 },
+  { src: "/images/Photography/Tetangga.jpg", title: "Neighborhood Study I", location: "Yogyakarta", width: 4000, height: 6000 },
+  { src: "/images/Photography/Tetangga111.jpg", title: "Neighborhood Study II", location: "Yogyakarta", width: 4000, height: 6000 },
+  { src: "/images/Photography/anjay.png", title: "Visual Composition", location: "Archive", width: 4000, height: 6000 },
 ];
 
 export function HorizontalGallery() {
@@ -88,38 +88,29 @@ export function HorizontalGallery() {
 
   return (
     <section className="flex w-full flex-col bg-background text-foreground">
-      {/* Exhibition Header */}
-      <header className="relative overflow-hidden border-b border-border">
-        <div
-          aria-hidden="true"
-          className="kinetic-grid-bg pointer-events-none absolute inset-0 opacity-50 [mask-image:radial-gradient(ellipse_at_top,black_25%,transparent_80%)]"
-        />
-        <div className="pad-x relative z-10 flex flex-col justify-between gap-6 py-12 md:flex-row md:items-end md:py-16 lg:py-20">
+      {/* Clean Header */}
+      <header className="border-b border-border/80">
+        <div className="pad-x flex flex-col justify-between gap-6 py-14 md:flex-row md:items-end md:py-20">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
-              Visual Archive // 08 Plates
+            <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
+              Photography
             </p>
-            <h1 className="mt-3 font-display text-[clamp(2.5rem,6.4vw,5.4rem)] font-bold uppercase leading-[0.94] tracking-[-0.04em] text-foreground">
+            <h1 className="mt-3 font-display text-[clamp(2.4rem,5.8vw,4.8rem)] font-semibold leading-[0.98] tracking-[-0.035em] text-foreground">
               <KineticLineReveal immediate>
-                <span className="block">Photography</span>
-              </KineticLineReveal>
-              <KineticLineReveal immediate delay={0.08}>
-                <span className="block text-muted-foreground">
-                  &amp; Street Frames.
-                </span>
+                <span className="block">Visual Archive</span>
               </KineticLineReveal>
             </h1>
           </div>
 
           <div className="flex flex-col items-start gap-3 md:items-end">
             <p className="max-w-xs text-sm leading-relaxed text-muted-foreground md:text-right">
-              Scroll vertically on desktop to glide horizontally across framed visual studies, or click any frame to inspect full size.
+              Original portrait frames presented in their uncropped 2:3 ratio.
             </p>
             <a
               href="https://www.instagram.com/nawfaljr__"
               target="_blank"
               rel="noopener noreferrer"
-              className="kinetic-press inline-flex min-h-[42px] items-center gap-2 rounded-md border border-border bg-card px-4 py-2 font-mono text-xs uppercase tracking-wider text-foreground hover:bg-muted"
+              className="kinetic-press inline-flex min-h-[42px] items-center gap-2 rounded-lg border border-border bg-card px-4 py-2 text-xs font-medium text-foreground hover:bg-muted"
             >
               <span>Instagram @nawfaljr__</span>
               <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
@@ -128,13 +119,13 @@ export function HorizontalGallery() {
         </div>
       </header>
 
-      {/* Desktop Pinned Horizontal Scroll Track */}
+      {/* Desktop Pinned Horizontal Portrait Exhibition Rail (True 2:3 Ratio) */}
       <div
         ref={pinSectionRef}
-        className="hidden overflow-hidden border-b border-border bg-background py-10 lg:flex lg:min-h-[calc(100vh-64px)] lg:flex-col lg:justify-between"
+        className="hidden overflow-hidden border-b border-border/80 bg-background py-8 lg:flex lg:min-h-[calc(100vh-64px)] lg:flex-col lg:justify-between"
       >
-        <div className="pad-x flex items-center justify-between font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">
-          <span>Horizontal Exhibition Rail · Scroll to Explore</span>
+        <div className="pad-x flex items-center justify-between font-mono text-xs text-muted-foreground">
+          <span>Scroll to browse gallery</span>
           <span className="tabular-nums text-foreground">
             {String(activeFrame + 1).padStart(2, "0")} /{" "}
             {String(FRAMES.length).padStart(2, "0")}
@@ -143,7 +134,7 @@ export function HorizontalGallery() {
 
         <div
           ref={trackRef}
-          className="pad-l flex w-max items-center gap-8 py-6 will-change-transform"
+          className="pad-l flex w-max items-center gap-8 py-4 will-change-transform"
         >
           {FRAMES.map((frame, index) => (
             <button
@@ -151,24 +142,25 @@ export function HorizontalGallery() {
               type="button"
               onClick={() => setLightboxIdx(index)}
               onContextMenu={(e) => e.preventDefault()}
-              className="group flex w-[540px] shrink-0 select-none flex-col overflow-hidden rounded-xl border border-border bg-card text-left transition-colors hover:border-foreground/40 xl:w-[620px]"
+              className="group flex shrink-0 select-none flex-col overflow-hidden rounded-xl border border-border bg-card text-left transition-colors hover:border-foreground/30"
             >
-              <div className="relative aspect-[16/10] w-full overflow-hidden bg-muted">
+              <div className="relative aspect-[2/3] h-[64vh] max-h-[580px] w-auto overflow-hidden bg-muted">
                 <Image
                   src={frame.src}
                   alt={frame.title}
-                  fill
-                  sizes="620px"
+                  width={frame.width}
+                  height={frame.height}
+                  sizes="(min-width: 1024px) 400px, 100vw"
                   priority={index < 3}
                   draggable={false}
-                  className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                  className="h-full w-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.02]"
                 />
               </div>
-              <div className="flex items-center justify-between border-t border-border px-4 py-3 font-mono text-[11px]">
-                <span className="font-semibold text-foreground">
-                  {frame.title}
+              <div className="flex items-center justify-between border-t border-border px-4 py-3 text-xs">
+                <span className="font-medium text-foreground">
+                  {String(index + 1).padStart(2, "0")} · {frame.title}
                 </span>
-                <span className="uppercase tracking-wider text-muted-foreground">
+                <span className="font-mono text-[11px] text-muted-foreground">
                   {frame.location}
                 </span>
               </div>
@@ -176,11 +168,11 @@ export function HorizontalGallery() {
           ))}
         </div>
 
-        {/* Horizontal Progress Scrubber Readout */}
+        {/* Horizontal Progress Scrubber */}
         <div className="pad-x flex items-center gap-4">
           <div className="h-[2px] flex-1 overflow-hidden bg-border">
             <div
-              className="h-full bg-foreground transition-transform duration-75"
+              className="h-full bg-foreground/80 transition-transform duration-75"
               style={{
                 transformOrigin: "0% 50%",
                 transform: `scaleX(${Math.max(0.06, progress)})`,
@@ -193,8 +185,8 @@ export function HorizontalGallery() {
         </div>
       </div>
 
-      {/* Mobile & Tablet Responsive Exhibition Grid */}
-      <div className="pad-x grid grid-cols-1 gap-5 py-10 md:grid-cols-2 lg:hidden">
+      {/* Mobile & Tablet True Natural Ratio Grid (Uncropped Portrait 2:3) */}
+      <div className="pad-x grid grid-cols-1 gap-6 py-10 sm:grid-cols-2 lg:hidden">
         {FRAMES.map((frame, index) => (
           <button
             key={frame.src}
@@ -203,26 +195,31 @@ export function HorizontalGallery() {
             onContextMenu={(e) => e.preventDefault()}
             className="kinetic-view-card group flex select-none flex-col overflow-hidden rounded-xl border border-border bg-card text-left"
           >
-            <div className="relative aspect-[4/3] w-full overflow-hidden bg-muted">
+            <div className="relative w-full overflow-hidden bg-muted">
               <Image
                 src={frame.src}
                 alt={frame.title}
-                fill
-                sizes="(max-width: 768px) 100vw, 50vw"
+                width={frame.width}
+                height={frame.height}
+                sizes="(max-width: 640px) 100vw, 50vw"
                 priority={index < 2}
                 draggable={false}
-                className="object-cover"
+                className="h-auto w-full object-contain"
               />
             </div>
-            <div className="flex items-center justify-between border-t border-border px-4 py-3 font-mono text-[11px]">
-              <span className="font-semibold text-foreground">{frame.title}</span>
-              <span className="text-muted-foreground">{frame.location}</span>
+            <div className="flex items-center justify-between border-t border-border px-4 py-3 text-xs">
+              <span className="font-medium text-foreground">
+                {String(index + 1).padStart(2, "0")} · {frame.title}
+              </span>
+              <span className="font-mono text-[11px] text-muted-foreground">
+                {frame.location}
+              </span>
             </div>
           </button>
         ))}
       </div>
 
-      {/* Fullscreen Lightbox */}
+      {/* Portrait-Friendly Fullscreen Lightbox */}
       {lightboxIdx !== null && (
         <div
           role="dialog"
@@ -233,14 +230,14 @@ export function HorizontalGallery() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative flex w-full max-w-5xl flex-col overflow-hidden rounded-xl border border-border bg-card shadow-2xl"
+            className="relative flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-2xl"
           >
             <div className="flex items-center justify-between border-b border-border px-4 py-3">
-              <div className="font-mono text-xs">
-                <span className="font-semibold text-foreground">
+              <div className="text-xs">
+                <span className="font-medium text-foreground">
                   {FRAMES[lightboxIdx].title}
                 </span>
-                <span className="ml-3 text-muted-foreground">
+                <span className="ml-2.5 font-mono text-[11px] text-muted-foreground">
                   {FRAMES[lightboxIdx].location}
                 </span>
               </div>
@@ -256,15 +253,16 @@ export function HorizontalGallery() {
 
             <div
               onContextMenu={(e) => e.preventDefault()}
-              className="relative aspect-[16/10] w-full select-none bg-muted"
+              className="relative flex h-[74vh] w-full select-none items-center justify-center bg-muted/60 p-3"
             >
               <Image
                 src={FRAMES[lightboxIdx].src}
                 alt={FRAMES[lightboxIdx].title}
-                fill
+                width={FRAMES[lightboxIdx].width}
+                height={FRAMES[lightboxIdx].height}
                 sizes="90vw"
                 draggable={false}
-                className="object-contain p-2"
+                className="max-h-full w-auto object-contain"
               />
             </div>
 

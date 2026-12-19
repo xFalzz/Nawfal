@@ -486,28 +486,18 @@ export default function CertificatePage() {
       id="certificate"
       className="flex h-full w-full flex-col bg-background text-foreground"
     >
-      <header className="relative overflow-hidden border-b border-border">
-        <div
-          aria-hidden="true"
-          className="kinetic-grid-bg pointer-events-none absolute inset-0 opacity-50 [mask-image:radial-gradient(ellipse_at_top,black_25%,transparent_80%)]"
-        />
-        <div className="pad-x relative z-10 flex flex-col gap-5 py-12 md:py-16 lg:py-20">
-          <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
-            <span>Verified Credentials &amp; Competition Awards</span>
-            <span className="tabular-nums">{certificates.length} Official Records</span>
-          </div>
-          <h1 className="font-display text-[clamp(2.5rem,6.4vw,5.4rem)] font-bold uppercase leading-[0.94] tracking-[-0.04em] text-foreground">
+      <header className="border-b border-border/80">
+        <div className="pad-x flex flex-col gap-4 py-14 md:py-20">
+          <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
+            Credentials · {certificates.length} Verified Records
+          </p>
+          <h1 className="font-display text-[clamp(2.4rem,5.8vw,4.8rem)] font-semibold leading-[0.98] tracking-[-0.035em] text-foreground">
             <KineticLineReveal immediate>
-              <span className="block">Licenses &amp;</span>
-            </KineticLineReveal>
-            <KineticLineReveal immediate delay={0.08}>
-              <span className="block text-muted-foreground">
-                Certifications.
-              </span>
+              <span className="block">Licenses &amp; Certifications</span>
             </KineticLineReveal>
           </h1>
           <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-            {certificates.length} verified certificates and competition awards across Microsoft Elevate AI, Google Cloud, IBM SkillsBuild, AWS, RevoU, Dicoding, Komdigi, Udemy, and Juara 3 Lomba UI/UX Design Kategori Mahasiswa (HIMASI).
+            {certificates.length} verified certificates and competition awards across Microsoft Elevate AI, Google Cloud, IBM SkillsBuild, AWS, RevoU, Dicoding, and HIMASI.
           </p>
         </div>
       </header>

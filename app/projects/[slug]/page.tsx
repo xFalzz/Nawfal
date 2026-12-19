@@ -65,23 +65,19 @@ export default function CaseStudyPage({
         </Link>
       </div>
 
-      {/* Monumental Kinetic Header */}
-      <header className="relative overflow-hidden border-b border-border">
-        <div
-          aria-hidden="true"
-          className="kinetic-grid-bg pointer-events-none absolute inset-0 opacity-50 [mask-image:radial-gradient(ellipse_at_top,black_25%,transparent_80%)]"
-        />
-        <div className="pad-x relative z-10 grid grid-cols-1 gap-8 py-12 md:py-16 lg:grid-cols-12 lg:items-end lg:py-20">
+      {/* Clean Header */}
+      <header className="border-b border-border/80">
+        <div className="pad-x grid grid-cols-1 gap-8 py-14 md:py-20 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
-            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
-              {study.index} {"//"} {study.context} ({study.year})
+            <p className="font-mono text-xs text-muted-foreground">
+              {study.context} · {study.year}
             </p>
-            <h1 className="mt-3 font-display text-[clamp(2.6rem,6.8vw,5.6rem)] font-bold uppercase leading-[0.94] tracking-[-0.04em] text-foreground">
+            <h1 className="mt-3 font-display text-[clamp(2.5rem,6vw,5rem)] font-semibold leading-[0.98] tracking-[-0.035em] text-foreground">
               <KineticLineReveal immediate>
                 <span className="inline-block">
                   {study.title}
                   {study.nativeScript && (
-                    <span className="ml-4 font-sans text-2xl font-normal normal-case text-muted-foreground sm:text-3xl">
+                    <span className="ml-4 font-sans text-2xl font-normal text-muted-foreground sm:text-3xl">
                       {study.nativeScript}
                     </span>
                   )}
@@ -213,16 +209,16 @@ npx nawfal-ui add spotlight-bento-grid --html`}</code>
       <section className="pad-x border-t border-border py-12 md:py-16">
         <ScrollRevealGroup className="grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-16">
           <div data-reveal-item className="rounded-xl border border-border bg-card p-6">
-            <h2 className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
-              01 // The Problem
+            <h2 className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
+              The Problem
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-foreground sm:text-base">
               {study.problem}
             </p>
           </div>
           <div data-reveal-item className="rounded-xl border border-border bg-card p-6">
-            <h2 className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
-              02 // Engineering Solution
+            <h2 className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
+              Engineering Solution
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-foreground sm:text-base">
               {study.solution}
@@ -235,11 +231,11 @@ npx nawfal-ui add spotlight-bento-grid --html`}</code>
       <section className="pad-x border-t border-border py-12 md:py-16">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="lg:sticky lg:top-24 lg:col-span-4 lg:self-start">
-            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
-              03 // Architecture
+            <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
+              Architecture
             </p>
             <KineticLineReveal>
-              <h2 className="mt-2 font-display text-3xl font-bold uppercase tracking-[-0.03em] text-foreground sm:text-4xl">
+              <h2 className="mt-2 font-display text-3xl font-semibold tracking-[-0.03em] text-foreground sm:text-4xl">
                 System Architecture
               </h2>
             </KineticLineReveal>
@@ -284,11 +280,11 @@ npx nawfal-ui add spotlight-bento-grid --html`}</code>
       <section className="pad-x border-t border-border py-12 md:py-16">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
-              04 // Decisions
+            <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
+              Decisions
             </p>
             <KineticLineReveal>
-              <h2 className="mt-2 font-display text-3xl font-bold uppercase tracking-[-0.03em] text-foreground sm:text-4xl">
+              <h2 className="mt-2 font-display text-3xl font-semibold tracking-[-0.03em] text-foreground sm:text-4xl">
                 Technical Trade-offs
               </h2>
             </KineticLineReveal>

@@ -19,7 +19,7 @@ const ProfileHeader = () => {
           Nawfal Irfan Ramadhan
         </h2>
         <p className="font-mono text-xs text-muted-foreground">
-          @xFalzz // nawfalirfan005@gmail.com
+          nawfalirfan005@gmail.com
         </p>
       </div>
     </div>

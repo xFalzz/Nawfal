@@ -19,49 +19,11 @@
 - **Technical Mono (`--font-mono`)**: `JetBrains Mono` (weights `400`, `500`, `600`)
   - Indices, telemetry, coordinates, stack tags, dates, counters: `0.6875rem - 0.75rem` (`11px - 12px`), `font-variant-numeric: tabular-nums`, `letter-spacing: 0.08em - 0.14em` for uppercase eyebrows.
 
-## 3. Color & Surface Tokens (`:root` / `.dark`)
-```css
-:root {
-  --background: 0 0% 98%;          /* #FAFAFA Canvas */
-  --foreground: 0 0% 3.5%;         /* #090909 Primary Ink */
-  --card: 0 0% 100%;               /* #FFFFFF Elevated Surface */
-  --card-foreground: 0 0% 3.5%;
-  --popover: 0 0% 100%;
-  --popover-foreground: 0 0% 3.5%;
-  --primary: 0 0% 4%;              /* #0A0A0A High-Contrast Action */
-  --primary-foreground: 0 0% 98%;
-  --secondary: 0 0% 94%;           /* #F0F0F0 Subtle Fill */
-  --secondary-foreground: 0 0% 9%;
-  --muted: 0 0% 94%;
-  --muted-foreground: 0 0% 34%;    /* #575757 (>= 7:1 AA/AAA on #FAFAFA) */
-  --accent: 0 0% 92%;
-  --accent-foreground: 0 0% 5%;
-  --border: 0 0% 87%;              /* #DEDEDE Hairline */
-  --input: 0 0% 82%;
-  --ring: 0 0% 8%;
-  --radius: 0.5rem;
-}
-
-.dark {
-  --background: 0 0% 2%;           /* #050505 Deep Obsidian */
-  --foreground: 0 0% 96%;          /* #F5F5F5 Primary Ink */
-  --card: 0 0% 5.5%;               /* #0E0E0E Surface */
-  --card-foreground: 0 0% 96%;
-  --popover: 0 0% 5.5%;
-  --popover-foreground: 0 0% 96%;
-  --primary: 0 0% 96%;
-  --primary-foreground: 0 0% 3%;
-  --secondary: 0 0% 10.5%;         /* #1B1B1B Elevated Control */
-  --secondary-foreground: 0 0% 96%;
-  --muted: 0 0% 10.5%;
-  --muted-foreground: 0 0% 64%;    /* #A3A3A3 (>= 7.5:1 AA/AAA on #050505) */
-  --accent: 0 0% 13%;
-  --accent-foreground: 0 0% 98%;
-  --border: 0 0% 14.5%;            /* #252525 Hairline */
-  --input: 0 0% 18%;
-  --ring: 0 0% 88%;
-}
-```
+## 3. Soft Monochrome Palette (`:root` / `.dark`)
+- **Light Mode:** Soft Warm Paper `#F6F5F1` canvas, `#FCFCFA` card, `#DDDBD4` hairline border, `#1E2025` soft charcoal ink, `#646A73` muted ink.
+- **Dark Mode:** Soft Obsidian Charcoal `#111215` canvas, `#181A1F` card, `#2C3039` soft border, `#E5E8EC` soft alabaster ink, `#949CA8` muted ink.
+- **3D & Spatial Primitives:** Interactive 3D Retina Canvas sculpture (`SpatialMonolith3D`), scroll-driven 3D pitch entry (`ScrollParallaxPlate`), pointer-reactive `Tilt3DSurface`, and uncropped true-ratio `2:3` portrait horizontal exhibition rail on `/photography`.
+- **Academic & Booking:** GPA `3.89 / 4.00`, programmatic Cal.com modal helper (`lib/cal.ts`) with automatic new-tab fallback.
 
 ## 4. Kinetic Scroll & Motion Grammar
 - **Motion Curves**:

@@ -182,28 +182,18 @@ const Page = () => {
       id="projects"
       className="flex h-full w-full grow flex-col bg-background text-foreground"
     >
-      <header className="relative overflow-hidden border-b border-border">
-        <div
-          aria-hidden="true"
-          className="kinetic-grid-bg pointer-events-none absolute inset-0 opacity-50 [mask-image:radial-gradient(ellipse_at_top,black_25%,transparent_80%)]"
-        />
-        <div className="pad-x relative z-10 flex flex-col gap-5 py-12 md:py-16 lg:py-20">
-          <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
-            <span>Selected Engineering Archive (2024 - 2026)</span>
-            <span className="tabular-nums">{Projects.length} Shipped Builds</span>
-          </div>
-          <h1 className="font-display text-[clamp(2.5rem,6.4vw,5.4rem)] font-bold uppercase leading-[0.94] tracking-[-0.04em] text-foreground">
+      <header className="border-b border-border/80">
+        <div className="pad-x flex flex-col gap-4 py-14 md:py-20">
+          <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
+            Projects · 2024 to 2026
+          </p>
+          <h1 className="font-display text-[clamp(2.4rem,5.8vw,4.8rem)] font-semibold leading-[0.98] tracking-[-0.035em] text-foreground">
             <KineticLineReveal immediate>
-              <span className="block">Featured &amp;</span>
-            </KineticLineReveal>
-            <KineticLineReveal immediate delay={0.08}>
-              <span className="block text-muted-foreground">
-                Open Source Works.
-              </span>
+              <span className="block">Featured &amp; Open Source Works</span>
             </KineticLineReveal>
           </h1>
           <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-            Production fullstack platforms, procedural 3D WebGL exhibitions, computer-vision prototypes, and source-owned developer tools engineered with Next.js, Svelte 5, TypeScript, Python, and Google Cloud.
+            Fullstack platforms, procedural 3D WebGL exhibitions, computer-vision prototypes, and developer tools built with Next.js, Svelte 5, TypeScript, Python, and Google Cloud.
           </p>
         </div>
       </header>

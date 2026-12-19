@@ -4,51 +4,51 @@
 
 @layer base {
   :root {
-    --background: 0 0% 98%;
-    --foreground: 0 0% 3.5%;
-    --card: 0 0% 100%;
-    --card-foreground: 0 0% 3.5%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 3.5%;
-    --primary: 0 0% 4%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 0 0% 94%;
-    --secondary-foreground: 0 0% 9%;
-    --muted: 0 0% 94%;
-    --muted-foreground: 0 0% 34%;
-    --accent: 0 0% 92%;
-    --accent-foreground: 0 0% 5%;
-    --destructive: 0 72.2% 45%;
+    --background: 45 14% 96%;
+    --foreground: 220 11% 13%;
+    --card: 45 20% 98.5%;
+    --card-foreground: 220 11% 13%;
+    --popover: 45 20% 98.5%;
+    --popover-foreground: 220 11% 13%;
+    --primary: 220 11% 15%;
+    --primary-foreground: 45 14% 97%;
+    --secondary: 45 10% 91.5%;
+    --secondary-foreground: 220 11% 15%;
+    --muted: 45 10% 91.5%;
+    --muted-foreground: 218 7% 42%;
+    --accent: 45 9% 89%;
+    --accent-foreground: 220 11% 13%;
+    --destructive: 0 65% 48%;
     --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 87%;
-    --input: 0 0% 82%;
-    --ring: 0 0% 8%;
-    --radius: 0.5rem;
+    --border: 40 8% 85.5%;
+    --input: 40 8% 82%;
+    --ring: 220 10% 25%;
+    --radius: 0.625rem;
     --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
     --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   }
 
   .dark {
-    --background: 0 0% 2%;
-    --foreground: 0 0% 96%;
-    --card: 0 0% 5.5%;
-    --card-foreground: 0 0% 96%;
-    --popover: 0 0% 5.5%;
-    --popover-foreground: 0 0% 96%;
-    --primary: 0 0% 96%;
-    --primary-foreground: 0 0% 3%;
-    --secondary: 0 0% 10.5%;
-    --secondary-foreground: 0 0% 96%;
-    --muted: 0 0% 10.5%;
-    --muted-foreground: 0 0% 64%;
-    --accent: 0 0% 13%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 42%;
+    --background: 220 10% 7.5%;
+    --foreground: 210 12% 90%;
+    --card: 220 10% 10.5%;
+    --card-foreground: 210 12% 90%;
+    --popover: 220 10% 10.5%;
+    --popover-foreground: 210 12% 90%;
+    --primary: 210 12% 89%;
+    --primary-foreground: 220 10% 9%;
+    --secondary: 220 9% 14.5%;
+    --secondary-foreground: 210 12% 90%;
+    --muted: 220 9% 14.5%;
+    --muted-foreground: 215 9% 62%;
+    --accent: 220 9% 17%;
+    --accent-foreground: 210 12% 92%;
+    --destructive: 0 58% 46%;
     --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 14.5%;
-    --input: 0 0% 18%;
-    --ring: 0 0% 88%;
+    --border: 220 9% 19%;
+    --input: 220 9% 22%;
+    --ring: 210 12% 78%;
   }
 }
 
@@ -86,8 +86,8 @@
   }
 
   ::selection {
-    background: hsl(var(--foreground));
-    color: hsl(var(--background));
+    background: hsl(var(--foreground) / 0.16);
+    color: hsl(var(--foreground));
   }
 
   a[href],
@@ -144,8 +144,8 @@
 /* Native CSS Scroll-Driven Subtle Reveal for progressive cards */
 @keyframes kinetic-view-rise {
   entry 0% {
-    opacity: 0.35;
-    transform: translateY(20px);
+    opacity: 0.4;
+    transform: translateY(18px);
   }
   entry 100% {
     opacity: 1;
@@ -180,12 +180,12 @@
 @media (hover: hover) and (pointer: fine) {
   .kinetic-card-lift {
     transition:
-      transform 220ms var(--ease-out),
+      transform 240ms var(--ease-out),
       border-color 220ms ease,
       background-color 220ms ease;
   }
   .kinetic-card-lift:hover {
-    transform: translateY(-2px);
+    transform: translateY(-3px);
   }
 }
 
@@ -201,13 +201,13 @@
 
 @layer components {
   .pad-x {
-    @apply px-4 md:px-[6%] lg:px-[7.5%];
+    @apply px-5 md:px-[6%] lg:px-[8%];
   }
   .pad-l {
-    @apply pl-4 md:pl-[6%] lg:pl-[7.5%];
+    @apply pl-5 md:pl-[6%] lg:pl-[8%];
   }
   .pad-r {
-    @apply pr-4 md:pr-[6%] lg:pr-[7.5%];
+    @apply pr-5 md:pr-[6%] lg:pr-[8%];
   }
 
   .anim {
@@ -257,9 +257,13 @@
 
   .kinetic-grid-bg {
     background-image:
-      linear-gradient(to right, hsl(var(--border) / 0.45) 1px, transparent 1px),
-      linear-gradient(to bottom, hsl(var(--border) / 0.45) 1px, transparent 1px);
-    background-size: 48px 48px;
+      linear-gradient(to right, hsl(var(--border) / 0.35) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--border) / 0.35) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  .perspective-stage {
+    perspective: 1200px;
   }
 }
 
