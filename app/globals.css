@@ -253,4 +253,25 @@
     -ms-user-select: none !important;
     user-select: none !important;
   }
+
+  /* Native Modal Dialog Scroll Containment & Deferred Sections */
+  dialog.certificate-dialog[open] {
+    display: flex;
+  }
+
+  dialog.certificate-dialog:modal {
+    overscroll-behavior: contain;
+  }
+
+  dialog.certificate-dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background-color: hsl(var(--background) / 0.82);
+    backdrop-filter: blur(4px);
+  }
+
+  .certificate-section-deferred {
+    content-visibility: auto;
+    contain-intrinsic-size: auto none auto 560px;
+  }
 }

@@ -1,73 +1,41 @@
 "use client";
 
-import { useRef, useState, useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { Award, CheckCircle2, ShieldCheck } from "lucide-react";
+import type { CertificateFormat } from "@/lib/certificates";
+import {
+  getPdfJs,
+  PDFJS_CMAP_URL,
+  type PdfJsDocument,
+} from "@/lib/pdfjs-loader";
 
 interface CertificateThumbnailProps {
   file: string;
   name: string;
-  category?: string;
-  issuer?: string;
-  color?: string;
-}
-
-function isImage(file: string) {
-  return /\.(png|jpg|jpeg|webp|svg)$/i.test(file);
-}
-
-// Client-side dynamic PDF.js script loader without webpack canvas bundle dependencies
-function getPdfJs(): Promise<any> {
-  if (typeof window === "undefined") return Promise.reject("SSR");
-  if ((window as any).pdfjsLib) {
-    return Promise.resolve((window as any).pdfjsLib);
-  }
-
-  return new Promise((resolve, reject) => {
-    const existing = document.getElementById("pdfjs-cdn-script");
-    if (existing) {
-      existing.addEventListener("load", () => resolve((window as any).pdfjsLib));
-      existing.addEventListener("error", reject);
-      return;
-    }
-
-    const script = document.createElement("script");
-    script.id = "pdfjs-cdn-script";
-    script.src = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
-    script.onload = () => {
-      const pdfjs = (window as any).pdfjsLib;
-      if (pdfjs) {
-        pdfjs.GlobalWorkerOptions.workerSrc =
-          "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-        resolve(pdfjs);
-      } else {
-        reject(new Error("pdfjsLib not available"));
-      }
-    };
-    script.onerror = reject;
-    document.head.appendChild(script);
-  });
+  category: string;
+  issuer: string;
+  format: CertificateFormat;
+  featured?: boolean;
 }
 
 export default function CertificateThumbnail({
   file,
   name,
-  category = "Certificate",
-  issuer = "",
+  category,
+  issuer,
+  format,
+  featured = false,
 }: CertificateThumbnailProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [inView, setInView] = useState(false);
+  const isImage = format === "PNG";
+
+  const [inView, setInView] = useState(featured || isImage);
   const [rendered, setRendered] = useState(false);
   const [hasError, setHasError] = useState(false);
-  const image = isImage(file);
 
-  // Lazy load when within 300px of viewport
   useEffect(() => {
-    if (image) {
-      setInView(true);
-      return;
-    }
+    if (isImage || featured || inView) return;
 
     const el = containerRef.current;
     if (!el) return;
@@ -79,130 +47,134 @@ export default function CertificateThumbnail({
           observer.disconnect();
         }
       },
-      { rootMargin: "300px 0px" }
+      { rootMargin: "240px 0px" }
     );
 
     observer.observe(el);
     return () => observer.disconnect();
-  }, [image]);
+  }, [featured, inView, isImage]);
 
-  // Render PDF using PDF.js onto HTML5 canvas
   useEffect(() => {
-    if (image || !inView || rendered || hasError) return;
+    if (isImage || !inView || rendered || hasError) return;
 
-    let isMounted = true;
+    let cancelled = false;
+    let pdfDoc: PdfJsDocument | null = null;
 
-    async function renderPdf() {
+    async function renderPdfPreview() {
       try {
         const pdfjsLib = await getPdfJs();
-        if (!isMounted) return;
+        if (cancelled) return;
 
         const loadingTask = pdfjsLib.getDocument({
           url: file,
-          cMapUrl: "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/cmaps/",
+          cMapUrl: PDFJS_CMAP_URL,
           cMapPacked: true,
         });
 
-        const pdf = await loadingTask.promise;
-        if (!isMounted) return;
+        pdfDoc = await loadingTask.promise;
+        if (cancelled) {
+          pdfDoc.destroy?.();
+          return;
+        }
 
-        const page = await pdf.getPage(1);
-        if (!isMounted) return;
+        const page = await pdfDoc.getPage(1);
+        if (cancelled) {
+          pdfDoc.destroy?.();
+          return;
+        }
 
         const canvas = canvasRef.current;
         if (!canvas) return;
 
         const baseViewport = page.getViewport({ scale: 1 });
-        const scale = 400 / baseViewport.width;
+        const targetWidth = featured ? 720 : 480;
+        const scale = Math.min(2.2, targetWidth / baseViewport.width);
         const viewport = page.getViewport({ scale });
 
-        canvas.width = viewport.width;
-        canvas.height = viewport.height;
+        canvas.width = Math.round(viewport.width);
+        canvas.height = Math.round(viewport.height);
 
         const ctx = canvas.getContext("2d");
         if (!ctx) return;
 
-        const renderContext = {
-          canvasContext: ctx,
-          viewport: viewport,
-        };
-
-        await page.render(renderContext).promise;
-        if (isMounted) {
+        await page.render({ canvasContext: ctx, viewport }).promise;
+        if (!cancelled) {
           setRendered(true);
         }
-      } catch (err) {
-        if (isMounted) {
+      } catch {
+        if (!cancelled) {
           setHasError(true);
         }
+      } finally {
+        pdfDoc?.destroy?.();
       }
     }
 
-    renderPdf();
+    renderPdfPreview();
 
     return () => {
-      isMounted = false;
+      cancelled = true;
     };
-  }, [file, inView, image, rendered, hasError]);
+  }, [featured, file, hasError, inView, isImage, rendered]);
 
   return (
     <div
       ref={containerRef}
-      className="relative w-full overflow-hidden rounded-t-md bg-muted/60"
+      className="relative w-full overflow-hidden border-b border-border bg-muted/60"
       style={{ aspectRatio: "1.414 / 1" }}
     >
-      {/* 1. Static Image Case (PNG/JPG badges) */}
-      {image ? (
-        <Image
-          src={file}
-          alt={name}
-          fill
-          className="object-contain p-2"
-          loading="lazy"
-          unoptimized
-        />
+      {isImage ? (
+        <div className="relative flex h-full w-full items-center justify-center bg-neutral-100/90 p-5 dark:bg-neutral-900/90">
+          <Image
+            src={file}
+            alt={name}
+            width={420}
+            height={297}
+            priority={featured}
+            loading={featured ? "eager" : "lazy"}
+            unoptimized
+            className="h-full w-full object-contain transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+          />
+        </div>
       ) : (
         <>
-          {/* 2. PDF Rendered Canvas */}
           <canvas
             ref={canvasRef}
-            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${
-              rendered ? "opacity-100" : "opacity-0 pointer-events-none"
+            aria-hidden="true"
+            className={`absolute inset-0 h-full w-full object-cover transition-all duration-300 ease-out group-hover:scale-[1.02] ${
+              rendered ? "opacity-100" : "pointer-events-none opacity-0"
             }`}
           />
 
-          {/* 3. Branded Certificate Card Placeholder (shown while loading or on fallback) */}
           {!rendered && (
-            <div className="absolute inset-0 flex flex-col justify-between p-3 bg-gradient-to-br from-card via-card/90 to-muted/80 border-b border-border/40 select-none">
-              {/* Card Header: Category & Seal */}
-              <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2 py-0.5 text-[9px] font-semibold text-primary">
-                  <ShieldCheck className="h-2.5 w-2.5" />
-                  {category}
-                </span>
-                <div className="flex h-5 w-5 items-center justify-center rounded-full bg-muted text-muted-foreground/80">
-                  <Award className="h-3 w-3" />
-                </div>
+            <div className="absolute inset-0 flex select-none flex-col justify-between bg-card p-3.5 sm:p-4">
+              <div className="flex items-center justify-between gap-2 border-b border-border/80 pb-2 font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
+                <span className="truncate">{category}</span>
+                <span className="shrink-0">PDF</span>
               </div>
 
-              {/* Card Center: Title & Issuer */}
-              <div className="my-auto py-1">
-                <p className="line-clamp-2 text-[11px] font-semibold leading-tight text-foreground">
+              <div className="my-auto py-2">
+                <p
+                  className={`line-clamp-2 font-sans font-semibold leading-snug text-foreground ${
+                    featured ? "text-sm sm:text-base" : "text-xs"
+                  }`}
+                >
                   {name}
                 </p>
-                {issuer && (
-                  <p className="mt-0.5 line-clamp-1 text-[9px] text-muted-foreground">
-                    {issuer}
-                  </p>
-                )}
+                <p className="mt-1 line-clamp-1 font-sans text-[11px] text-muted-foreground">
+                  {issuer}
+                </p>
               </div>
 
-              {/* Card Footer: Verified Badge */}
-              <div className="flex items-center justify-between border-t border-border/40 pt-1 text-[8px] text-muted-foreground">
-                <span className="inline-flex items-center gap-1 font-mono text-emerald-500">
-                  <CheckCircle2 className="h-2.5 w-2.5" /> Verified Credential
+              <div className="flex items-center justify-between border-t border-border/80 pt-2 font-mono text-[10px] text-muted-foreground">
+                <span>
+                  {hasError
+                    ? "Open document to inspect"
+                    : inView
+                      ? "Rendering preview..."
+                      : "Verified document"}
                 </span>
-                <span className="font-mono opacity-60">PDF</span>
+                <span className="tabular-nums">A4</span>
               </div>
             </div>
           )}

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import ProfileHeader from "@/components/macro/profile-header";
-import SubLinks from "@/components/macro/sub-links";
-import { TbExternalLink } from "react-icons/tb";
+import { ArrowUpRight } from "lucide-react";
+import { CERTIFICATES, CERTIFICATE_CATEGORIES } from "@/lib/certificates";
 import CertificateGrid from "@/components/doc/certificate/certificate-grid";
+import { KineticLineReveal } from "@/components/motion/kinetic-scroll";
 
 export const metadata: Metadata = {
   title: "Licenses & 58 Verified Certifications",
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     "Juara 3 UI UX Design HIMASI Nawfal",
     "Dicoding Certificates Nawfal",
     "Nawfal Irfan Credentials",
-    "Fullstack Certifications"
+    "Fullstack Certifications",
   ],
   alternates: {
     canonical: "/certificate",
@@ -31,512 +31,120 @@ export const metadata: Metadata = {
   },
 };
 
-type Certificate = {
-  name: string;
-  issuer: string;
-  file: string;
-  category: string;
-  color: string;
-};
-
-const certificates: Certificate[] = [
-  // Microsoft
-  {
-    name: "Developing Generative AI Applications on Azure",
-    issuer: "Microsoft Elevate Training Center",
-    file: "/Sertifikasi/Sertifikat-Microsoft/ONL61E1TL8.pdf",
-    category: "Microsoft",
-    color: "from-blue-500 to-blue-700",
-  },
-  {
-    name: "Building Intelligent AI Solutions with Microsoft Fabric",
-    issuer: "Microsoft Elevate Training Center",
-    file: "/Sertifikasi/Sertifikat-Microsoft/ONLBBI3E4E.pdf",
-    category: "Microsoft",
-    color: "from-blue-500 to-blue-700",
-  },
-  {
-    name: "Microsoft Learn Achievement (AI-900)",
-    issuer: "Microsoft Learn",
-    file: "/Sertifikasi/Sertifikat-Microsoft/Achievements - nawfalirfanramadhan-9708 _ Microsoft Learn.pdf",
-    category: "Microsoft",
-    color: "from-blue-500 to-blue-700",
-  },
-  {
-    name: "Microsoft Learn Achievement (AZ-900)",
-    issuer: "Microsoft Learn",
-    file: "/Sertifikasi/Sertifikat-Microsoft/Achievements - nawfalirfanramadhan-9709 _ Microsoft Learn.pdf",
-    category: "Microsoft",
-    color: "from-blue-500 to-blue-700",
-  },
-  {
-    name: "Microsoft Learn Achievement (DP-900)",
-    issuer: "Microsoft Learn",
-    file: "/Sertifikasi/Sertifikat-Microsoft/Achievements - nawfalirfanramadhan-9710 _ Microsoft Learn.pdf",
-    category: "Microsoft",
-    color: "from-blue-500 to-blue-700",
-  },
-  {
-    name: "Microsoft Learn Achievement (SC-900)",
-    issuer: "Microsoft Learn",
-    file: "/Sertifikasi/Sertifikat-Microsoft/Achievements - nawfalirfanramadhan-9711 _ Microsoft Learn.pdf",
-    category: "Microsoft",
-    color: "from-blue-500 to-blue-700",
-  },
-  {
-    name: "Microsoft Learn Achievement (MS-900)",
-    issuer: "Microsoft Learn",
-    file: "/Sertifikasi/Sertifikat-Microsoft/Achievements - nawfalirfanramadhan-9712 _ Microsoft Learn.pdf",
-    category: "Microsoft",
-    color: "from-blue-500 to-blue-700",
-  },
-  {
-    name: "Microsoft Learn Achievement (PL-900)",
-    issuer: "Microsoft Learn",
-    file: "/Sertifikasi/Sertifikat-Microsoft/Achievements - nawfalirfanramadhan-9713 _ Microsoft Learn.pdf",
-    category: "Microsoft",
-    color: "from-blue-500 to-blue-700",
-  },
-  {
-    name: "Microsoft Learn Achievement (MB-910)",
-    issuer: "Microsoft Learn",
-    file: "/Sertifikasi/Sertifikat-Microsoft/Achievements - nawfalirfanramadhan-9714 _ Microsoft Learn.pdf",
-    category: "Microsoft",
-    color: "from-blue-500 to-blue-700",
-  },
-  {
-    name: "Microsoft Learn Achievement",
-    issuer: "Microsoft Learn",
-    file: "/Sertifikasi/Sertifikat-Microsoft/Achievements - NawfalIrfanRamadhan-9715 _ Microsoft Learn.pdf",
-    category: "Microsoft",
-    color: "from-blue-500 to-blue-700",
-  },
-  {
-    name: "Microsoft Learn Achievement",
-    issuer: "Microsoft Learn",
-    file: "/Sertifikasi/Sertifikat-Microsoft/Achievements - NawfalIrfanRamadhan-9716 _ Microsoft Learn.pdf",
-    category: "Microsoft",
-    color: "from-blue-500 to-blue-700",
-  },
-  {
-    name: "Microsoft Learn Achievement",
-    issuer: "Microsoft Learn",
-    file: "/Sertifikasi/Sertifikat-Microsoft/Achievements - NawfalIrfanRamadhan-9717 _ Microsoft Learn.pdf",
-    category: "Microsoft",
-    color: "from-blue-500 to-blue-700",
-  },
-  {
-    name: "AI Engineer & Intelligent Systems Specialist",
-    issuer: "Microsoft Elevate Training Center",
-    file: "/Sertifikasi/Sertifikat-Microsoft/PREEI2VWAF (1).pdf",
-    category: "Microsoft",
-    color: "from-blue-500 to-blue-700",
-  },
-
-  {
-    name: "Juara Vibe Coding - Google Cloud",
-    issuer: "Google Cloud",
-    file: "/Sertifikasi/Sertifikat-Google/Nawfal Irfan Ramadhan_Certificate.pdf",
-    category: "Google",
-    color: "from-red-500 to-yellow-500",
-  },
-  {
-    name: "Google Cloud Course Certificate",
-    issuer: "Google / Dicoding",
-    file: "/Sertifikasi/Sertifikat-Google/5kmqcv1j_1779630791271.pdf",
-    category: "Google",
-    color: "from-red-500 to-yellow-500",
-  },
-  {
-    name: "App Building with AppSheet",
-    issuer: "Google Cloud Skills Boost",
-    file: "/Sertifikasi/Sertifikat-Google/app-building-with-appsheet-skill-badge.png",
-    category: "Google",
-    color: "from-red-500 to-yellow-500",
-  },
-  {
-    name: "Build Serverless Applications with Cloud Run",
-    issuer: "Google Cloud Skills Boost",
-    file: "/Sertifikasi/Sertifikat-Google/build-serverless-applications-with-cloud-run-functi.png",
-    category: "Google",
-    color: "from-red-500 to-yellow-500",
-  },
-  {
-    name: "Discover and Protect Sensitive Data Across Your Ecosystem",
-    issuer: "Google Cloud Skills Boost",
-    file: "/Sertifikasi/Sertifikat-Google/discover-and-protect-sensitive-data-across-your-eco.png",
-    category: "Google",
-    color: "from-red-500 to-yellow-500",
-  },
-  {
-    name: "Optimize Costs for Google Kubernetes Engine",
-    issuer: "Google Cloud Skills Boost",
-    file: "/Sertifikasi/Sertifikat-Google/optimize-costs-for-google-kubernetes-engine-skill-b.png",
-    category: "Google",
-    color: "from-red-500 to-yellow-500",
-  },
-  {
-    name: "Use APIs to Work with Cloud Storage",
-    issuer: "Google Cloud Skills Boost",
-    file: "/Sertifikasi/Sertifikat-Google/use-apis-to-work-with-cloud-storage-skill-badge.png",
-    category: "Google",
-    color: "from-red-500 to-yellow-500",
-  },
-  {
-    name: "Use Machine Learning APIs on Google Cloud",
-    issuer: "Google Cloud Skills Boost",
-    file: "/Sertifikasi/Sertifikat-Google/use-machine-learning-apis-on-google-cloud-skill-bad.png",
-    category: "Google",
-    color: "from-red-500 to-yellow-500",
-  },
-  {
-    name: "The Basics of Google Cloud Compute",
-    issuer: "Google Cloud Skills Boost",
-    file: "/Sertifikasi/Sertifikat-Google/the-basics-of-google-cloud-compute-skill-badge.png",
-    category: "Google",
-    color: "from-red-500 to-yellow-500",
-  },
-
-  // IBM
-  {
-    name: "Build an AI Agent (Digital Credential Badge)",
-    issuer: "IBM SkillsBuild",
-    file: "/Sertifikasi/Sertifikat-IBM/BuildanAIAgent_Badge20261212-20-ii6x7y.pdf",
-    category: "IBM",
-    color: "from-blue-700 to-cyan-600",
-  },
-  {
-    name: "Intelligent by Design: Build an AI Agent (Learning Plan)",
-    issuer: "IBM SkillsBuild",
-    file: "/Sertifikasi/Sertifikat-IBM/Completion Certificate Intelligent by Design Build an AI Agent (Earn a digital credential!)_ SkillsBuild.pdf",
-    category: "IBM",
-    color: "from-blue-700 to-cyan-600",
-  },
-  {
-    name: "Intelligent by Design: Build an AI Agent",
-    issuer: "IBM SkillsBuild",
-    file: "/Sertifikasi/Sertifikat-IBM/Completion Certificate Intelligent by Design Build an AI Agent_ SkillsBuild.pdf",
-    category: "IBM",
-    color: "from-blue-700 to-cyan-600",
-  },
-  {
-    name: "Introduction to Large Language Models",
-    issuer: "IBM SkillsBuild",
-    file: "/Sertifikasi/Sertifikat-IBM/Completion Certificate Introduction to LLM_ SkillsBuild.pdf",
-    category: "IBM",
-    color: "from-blue-700 to-cyan-600",
-  },
-  {
-    name: "Lab: Troubleshoot Your Code Using IBM Bob",
-    issuer: "IBM SkillsBuild",
-    file: "/Sertifikasi/Sertifikat-IBM/Completion Certificate Lab Troubleshoot Your Code Using IBM Bob _ SkillsBuild.pdf",
-    category: "IBM",
-    color: "from-blue-700 to-cyan-600",
-  },
-  {
-    name: "IBM AI Literacy Badge",
-    issuer: "IBM",
-    file: "/Sertifikasi/Sertifikat-IBM/AILiteracy_Badge20260802-8-8m26k3.pdf",
-    category: "IBM",
-    color: "from-blue-700 to-cyan-600",
-  },
-  {
-    name: "IBM Design Thinking Practitioner",
-    issuer: "IBM",
-    file: "/Sertifikasi/Sertifikat-IBM/IBMDesign20260802-8-smkwkd.pdf",
-    category: "IBM",
-    color: "from-blue-700 to-cyan-600",
-  },
-
-  // RevoU
-  {
-    name: "Intro to Data Analytics (Mini Course)",
-    issuer: "RevoU",
-    file: "/Sertifikasi/Sertifikat-Revou/DAMC_nawfalirfan052@gmail.com_DAMC-270426-01-1-00074 (1).pdf",
-    category: "RevoU",
-    color: "from-amber-500 to-yellow-600",
-  },
-
-  // Amazon / AWS
-  {
-    name: "AWS Cloud Fundamentals",
-    issuer: "AWS / Dicoding",
-    file: "/Sertifikasi/Sertifikat-Amazon/sertifikat_course_251_4104978_230426205758.pdf",
-    category: "Amazon",
-    color: "from-orange-400 to-orange-600",
-  },
-  {
-    name: "AWS Generative AI Fundamentals",
-    issuer: "AWS / Dicoding",
-    file: "/Sertifikasi/Sertifikat-Amazon/sertifikat_course_929_4104978_120426212309.pdf",
-    category: "Amazon",
-    color: "from-orange-400 to-orange-600",
-  },
-
-  // Dicoding
-  {
-    name: "Belajar Dasar AI",
-    issuer: "Dicoding Indonesia",
-    file: "/Sertifikasi/Sertifikat-Dicoding/sertifikat_course_570_4104978_290925123509.pdf",
-    category: "Dicoding",
-    color: "from-violet-500 to-purple-700",
-  },
-  {
-    name: "Belajar Dasar Pemrograman Web",
-    issuer: "Dicoding Indonesia",
-    file: "/Sertifikasi/Sertifikat-Dicoding/sertifikat_course_86_4104978_280925171857.pdf",
-    category: "Dicoding",
-    color: "from-violet-500 to-purple-700",
-  },
-  {
-    name: "Belajar Dasar Pemrograman JavaScript",
-    issuer: "Dicoding Indonesia",
-    file: "/Sertifikasi/Sertifikat-Dicoding/sertifikat_course_600_4104978_270925184345.pdf",
-    category: "Dicoding",
-    color: "from-violet-500 to-purple-700",
-  },
-  {
-    name: "Belajar Membuat Front-End Web untuk Pemula",
-    issuer: "Dicoding Indonesia",
-    file: "/Sertifikasi/Sertifikat-Dicoding/sertifikat_course_615_4104978_270925180956.pdf",
-    category: "Dicoding",
-    color: "from-violet-500 to-purple-700",
-  },
-  {
-    name: "Belajar Dasar Data Science",
-    issuer: "Dicoding Indonesia",
-    file: "/Sertifikasi/Sertifikat-Dicoding/sertifikat_course_653_4104978_270925160447.pdf",
-    category: "Dicoding",
-    color: "from-violet-500 to-purple-700",
-  },
-  {
-    name: "Belajar Penerapan Machine Learning",
-    issuer: "Dicoding Indonesia",
-    file: "/Sertifikasi/Sertifikat-Dicoding/sertifikat_course_753_4104978_270925154828.pdf",
-    category: "Dicoding",
-    color: "from-violet-500 to-purple-700",
-  },
-  {
-    name: "Belajar Penerapan Data Science dengan Microsoft Fabric",
-    issuer: "Dicoding Indonesia",
-    file: "/Sertifikasi/Sertifikat-Dicoding/sertifikat_course_867_4104978_270925164905.pdf",
-    category: "Dicoding",
-    color: "from-violet-500 to-purple-700",
-  },
-  {
-    name: "Membangun Aplikasi Gen AI dengan Microsoft Azure",
-    issuer: "Dicoding Indonesia",
-    file: "/Sertifikasi/Sertifikat-Dicoding/sertifikat_course_902_4104978_231025124840.pdf",
-    category: "Dicoding",
-    color: "from-violet-500 to-purple-700",
-  },
-  {
-    name: "Membangun Solusi AI Cerdas dengan Microsoft Fabric",
-    issuer: "Dicoding Indonesia",
-    file: "/Sertifikasi/Sertifikat-Dicoding/sertifikat_course_905_4104978_230426201336.pdf",
-    category: "Dicoding",
-    color: "from-violet-500 to-purple-700",
-  },
-  {
-    name: "Belajar Dasar Structured Query Language (SQL)",
-    issuer: "Dicoding Indonesia",
-    file: "/Sertifikasi/Sertifikat-Dicoding/sertifikat_course_177_4104978_290925121920.pdf",
-    category: "Dicoding",
-    color: "from-violet-500 to-purple-700",
-  },
-  {
-    name: "Belajar Machine Learning untuk Pemula",
-    issuer: "Dicoding Indonesia",
-    file: "/Sertifikasi/Sertifikat-Dicoding/sertifikat_course_169_4104978_141025105019.pdf",
-    category: "Dicoding",
-    color: "from-violet-500 to-purple-700",
-  },
-  {
-    name: "Belajar Membangun Aplikasi Generatif dengan AI",
-    issuer: "Dicoding Indonesia",
-    file: "/Sertifikasi/Sertifikat-Dicoding/sertifikat_course_620_4104978_231025120127.pdf",
-    category: "Dicoding",
-    color: "from-violet-500 to-purple-700",
-  },
-  {
-    name: "DevCoach Workshop - Saya Juga Benci AI Kalau...",
-    issuer: "Dicoding Indonesia",
-    file: "/Sertifikasi/Sertifikat-Dicoding/devcoach-213-series-workshop-saya-juga-benci-ai-kalau-certificate.pdf",
-    category: "Dicoding",
-    color: "from-violet-500 to-purple-700",
-  },
-  {
-    name: "IDCamp Live - User Integrator or Creator in AI Ecosystem",
-    issuer: "Dicoding Indonesia",
-    file: "/Sertifikasi/Sertifikat-Dicoding/idcamp-x-dicoding-live-1-user-integrator-or-creator-your-place-in-the-ai-ecosystem-certificate.pdf",
-    category: "Dicoding",
-    color: "from-violet-500 to-purple-700",
-  },
-  {
-    name: "Virtual Roadshow METC x IMPHNEN - Hackathon & Datathon Tips",
-    issuer: "Dicoding Indonesia",
-    file: "/Sertifikasi/Sertifikat-Dicoding/virtual-roadshow-metc-x-imphnen-h2w-tips-dan-trik-menjadi-pemenang-hackathon-dan-datathon-dengan-bantuan-generative-ai-certificate.pdf",
-    category: "Dicoding",
-    color: "from-violet-500 to-purple-700",
-  },
-
-  // Komdigi
-  {
-    name: "Ethical Hacker For Dummies",
-    issuer: "Kementerian Komunikasi dan Digital (Komdigi)",
-    file: "/Sertifikasi/Sertifikat-Komdigi/Sertifikat_NAWFAL IRFAN RAMADHAN_Ethical Hacker For Dummies.pdf",
-    category: "Komdigi",
-    color: "from-green-600 to-emerald-700",
-  },
-  {
-    name: "Introduction to Cyber Security and Career Awareness",
-    issuer: "Kementerian Komunikasi dan Digital (Komdigi)",
-    file: "/Sertifikasi/Sertifikat-Komdigi/Sertifikat_NAWFAL IRFAN RAMADHAN_Introduction to Cyber Security and Career Awareness (1).pdf",
-    category: "Komdigi",
-    color: "from-green-600 to-emerald-700",
-  },
-
-  // Udemy
-  {
-    name: "Microsoft Excel Comprehensive Guide",
-    issuer: "Udemy",
-    file: "/Sertifikasi/Sertifikat-Udemy/UC-97ac8435-e054-4963-aba3-72c6c92289c7.pdf",
-    category: "Udemy",
-    color: "from-rose-500 to-red-700",
-  },
-  {
-    name: "Complete Web Development & Software Engineering",
-    issuer: "Udemy",
-    file: "/Sertifikasi/Sertifikat-Udemy/UC-aeb23da9-7b1a-4e4c-bdc0-943d893c07ff.pdf",
-    category: "Udemy",
-    color: "from-rose-500 to-red-700",
-  },
-
-  // Kompetensi
-  {
-    name: "Sertifikat Kompetensi - BTKP",
-    issuer: "Balai Teknologi Komunikasi Pendidikan DIY",
-    file: "/Sertifikasi/Sertifikat-Kompetensi/Sertifikat_Competency_BTKP.pdf",
-    category: "Kompetensi",
-    color: "from-teal-500 to-cyan-700",
-  },
-  {
-    name: "Sertifikat PKL - SMK Negeri 2 Sewon",
-    issuer: "SMK Negeri 2 Sewon",
-    file: "/Sertifikasi/Sertifikat-Kompetensi/Sertifikat_PKL_SMKN2Sewon.pdf",
-    category: "Kompetensi",
-    color: "from-teal-500 to-cyan-700",
-  },
-
-  // Umum
-  {
-    name: "Juara 3 Lomba UI/UX Design Kategori Mahasiswa",
-    issuer: "HIMASI",
-    file: "/Sertifikasi/Sertifikat-Umum/Nawfal Irfan Ramadhan.pdf",
-    category: "Umum",
-    color: "from-slate-500 to-gray-700",
-  },
-  {
-    name: "BEC Software Engineering 2025",
-    issuer: "Bina Edukasi Cendekia",
-    file: "/Sertifikasi/Sertifikat-Umum/BEC-XII-19251710-SWE2025.pdf",
-    category: "Umum",
-    color: "from-slate-500 to-gray-700",
-  },
-  {
-    name: "Sertifikat ORMIK UBSI",
-    issuer: "Universitas Bina Sarana Informatika",
-    file: "/Sertifikasi/Sertifikat-Umum/Sertif-ORMIK-UBSI.pdf",
-    category: "Umum",
-    color: "from-slate-500 to-gray-700",
-  },
-  {
-    name: "Sertifikat SEMOT UBSI",
-    issuer: "Universitas Bina Sarana Informatika",
-    file: "/Sertifikasi/Sertifikat-Umum/Sertif-SEMOT-UBSI.pdf",
-    category: "Umum",
-    color: "from-slate-500 to-gray-700",
-  },
-  {
-    name: "Sertifikat Seminar Nasional & Workshop",
-    issuer: "Panitia Seminar & Conference",
-    file: "/Sertifikasi/Sertifikat-Umum/NAWFAL IRFAN RAMADHAN_SERTIFIKAT_SEMINAR.pdf",
-    category: "Umum",
-    color: "from-slate-500 to-gray-700",
-  },
-];
-
-const categories = ["All", "Microsoft", "Google", "IBM", "Amazon", "RevoU", "Dicoding", "Komdigi", "Udemy", "Kompetensi", "Umum"];
-
-const categoryColors: Record<string, string> = {
-  Microsoft: "from-blue-500 to-blue-700",
-  Google: "from-red-500 to-yellow-500",
-  IBM: "from-blue-700 to-cyan-600",
-  Amazon: "from-orange-400 to-orange-600",
-  RevoU: "from-amber-500 to-yellow-600",
-  Dicoding: "from-violet-500 to-purple-700",
-  Komdigi: "from-green-600 to-emerald-700",
-  Udemy: "from-rose-500 to-red-700",
-  Kompetensi: "from-teal-500 to-cyan-700",
-  Umum: "from-slate-500 to-gray-700",
-};
-
 export default function CertificatePage() {
+  const issuerCount = CERTIFICATE_CATEGORIES.length - 1;
+  const awardCount = CERTIFICATES.filter(
+    (c) =>
+      c.distinction === "Competition Award" ||
+      c.distinction === "Competition Honor"
+  ).length;
+  const aiCloudCount = CERTIFICATES.filter(
+    (c) =>
+      c.domain === "AI & Machine Learning" || c.domain === "Cloud & DevOps"
+  ).length;
+
   return (
-    <section id="certificate" className="flex h-full w-full flex-col pt-4 md:grow md:pt-8 lg:pt-12">
-      <ProfileHeader />
+    <section
+      id="certificate"
+      className="flex h-full w-full grow flex-col bg-background text-foreground"
+    >
+      {/* Editorial Header Matching /projects Architecture */}
+      <header className="border-b border-border/80">
+        <div className="pad-x grid grid-cols-1 gap-8 py-14 md:py-20 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,0.9fr)] lg:items-end lg:gap-12">
+          <div className="flex flex-col gap-4">
+            <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
+              Verified Credentials · 2024 to 2026
+            </p>
+            <h1 className="font-sans text-[clamp(2.4rem,5.8vw,4.8rem)] font-semibold leading-[0.98] tracking-[-0.035em] text-foreground">
+              <KineticLineReveal immediate>
+                <span className="block">Licenses &amp; Certifications</span>
+              </KineticLineReveal>
+            </h1>
+            <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+              {CERTIFICATES.length} verified certificates, skill badges, and
+              competition awards earned across AI engineering, cloud
+              infrastructure, data analytics, UI/UX design, and cybersecurity
+              from Microsoft, Google Cloud, IBM SkillsBuild, AWS, RevoU,
+              Dicoding, and HIMASI.
+            </p>
+          </div>
 
-      <div className="pad-x mb-6">
-        <h1 className="text-balance text-left text-3xl font-semibold leading-[1.1] tracking-tight xs:text-4xl md:w-[60%] lg:text-5xl">
-          Licenses &amp; Certifications
-        </h1>
-        <p className="mt-3 text-muted-foreground text-base max-w-lg">
-          {certificates.length} verified certificates and competition awards earned across AI, Cloud, Data Analytics, UI/UX Design, Web Development, and Cybersecurity from Microsoft, Google, IBM SkillsBuild, AWS, RevoU, Dicoding, and HIMASI.
-        </p>
-      </div>
-
-      <SubLinks />
-
-      <div className="pad-x py-6 md:py-10">
-        {/* Stats */}
-        <div className="mb-6 flex flex-wrap gap-2 sm:gap-3 md:mb-8 md:gap-4">
-          {categories.slice(1).map((cat) => {
-            const count = certificates.filter((c) => c.category === cat).length;
-            if (count === 0) return null;
-            return (
-              <div
-                key={cat}
-                className="flex items-center gap-x-2 rounded-full border bg-popover px-3 py-1"
-              >
-                <div className={`h-2 w-2 rounded-full bg-gradient-to-r ${categoryColors[cat]}`} />
-                <span className="text-xs font-medium text-popover-foreground">{cat}</span>
-                <span className="text-xs text-muted-foreground">({count})</span>
+          {/* Verified Quantitative Ledger (100% computed from CERTIFICATES) */}
+          <div className="flex flex-col gap-4 border-t border-border pt-6 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+            <dl className="grid grid-cols-3 gap-4">
+              <div>
+                <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
+                  Verified
+                </dt>
+                <dd className="mt-1 font-sans text-2xl font-semibold tabular-nums tracking-tight text-foreground sm:text-3xl">
+                  {String(CERTIFICATES.length).padStart(2, "0")}
+                </dd>
               </div>
-            );
-          })}
-          <div className="flex items-center gap-x-2 rounded-full border bg-popover px-3 py-1">
-            <span className="text-xs font-medium text-popover-foreground">Total</span>
-            <span className="text-xs text-muted-foreground">({certificates.length})</span>
+              <div>
+                <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
+                  Issuers
+                </dt>
+                <dd className="mt-1 font-sans text-2xl font-semibold tabular-nums tracking-tight text-foreground sm:text-3xl">
+                  {String(issuerCount).padStart(2, "0")}
+                </dd>
+              </div>
+              <div>
+                <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
+                  AI &amp; Cloud
+                </dt>
+                <dd className="mt-1 font-sans text-2xl font-semibold tabular-nums tracking-tight text-foreground sm:text-3xl">
+                  {String(aiCloudCount).padStart(2, "0")}
+                </dd>
+              </div>
+            </dl>
+
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
+              <span className="font-mono text-[11px] tabular-nums text-muted-foreground">
+                Includes {String(awardCount).padStart(2, "0")} competition honors
+              </span>
+              <a
+                href="https://www.linkedin.com/in/nawfal-irfan/details/certifications/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="kinetic-press inline-flex min-h-[40px] items-center gap-1.5 rounded-md border border-border bg-card px-3.5 py-1.5 font-mono text-xs text-foreground hover:bg-muted"
+              >
+                <span>Verify on LinkedIn</span>
+                <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
+              </a>
+            </div>
           </div>
         </div>
+      </header>
 
-        {/* Certificate Grid with Modal Viewer */}
-        <CertificateGrid
-          certificates={certificates}
-          categories={categories}
-          categoryColors={categoryColors}
-        />
+      {/* Interactive Credential Showcase */}
+      <div className="py-10 md:py-14">
+        <CertificateGrid certificates={CERTIFICATES} />
+      </div>
 
+      {/* Bottom Cross-Navigation & Verification Bar */}
+      <div className="mt-auto border-t border-border/80">
+        <div className="pad-x flex flex-col gap-4 py-8 sm:flex-row sm:items-center sm:justify-between">
+          <div className="text-sm text-muted-foreground">
+            Every PDF and badge on this page is served directly from archived
+            original documents and cross-listed on{" "}
+            <a
+              href="https://www.linkedin.com/in/nawfal-irfan/details/certifications/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 font-medium text-foreground underline-offset-4 hover:underline"
+            >
+              <span>LinkedIn Certifications</span>
+              <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
+            </a>
+            .
+          </div>
 
-        {/* LinkedIn link */}
-        <div className="mt-8 flex items-center gap-x-2 text-sm text-muted-foreground">
-          <span>View all {certificates.length} certifications on</span>
           <Link
-            href="https://www.linkedin.com/in/nawfal-irfan/details/certifications/"
-            target="_blank"
-            className="inline-flex items-center gap-x-1 font-medium text-foreground hover:underline"
+            href="/projects"
+            className="kinetic-press inline-flex min-h-[42px] shrink-0 items-center gap-1.5 rounded-md bg-primary px-4 py-2 font-sans text-xs font-semibold uppercase tracking-wide text-primary-foreground hover:opacity-90"
           >
-            LinkedIn <TbExternalLink size={13} />
+            <span>View Engineering Projects</span>
+            <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
           </Link>
         </div>
       </div>
