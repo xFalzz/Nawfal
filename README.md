@@ -1,13 +1,13 @@
 <div align="center">
   <h1>Nawfal UI Kit</h1>
   <p><b>Monochrome UI Component Library &amp; Multi-Framework CLI</b></p>
-  <p><i>56 source-owned components for Next.js, React, Vue 3, and HTML5.</i></p>
+  <p><i>72 source-owned components, 25 production templates, and 8 developer utilities for Next.js, React, Vue 3, and HTML5.</i></p>
 
   <p>
     <a href="https://www.npmjs.com/package/nawfal-ui"><img src="https://img.shields.io/npm/v/nawfal-ui?style=for-the-badge&color=000000&label=NPM%20Version" alt="npm version" /></a>
     <a href="https://nawfal.site/components"><img src="https://img.shields.io/badge/Live_Playground-nawfal.site-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Playground" /></a>
     <a href="https://github.com/xFalzz/nawfal-ui/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-000000?style=for-the-badge" alt="license" /></a>
-    <a href="https://github.com/xFalzz/nawfal-ui"><img src="https://img.shields.io/badge/Components-56%20Verified-000000?style=for-the-badge" alt="components" /></a>
+    <a href="https://github.com/xFalzz/nawfal-ui"><img src="https://img.shields.io/badge/Components-72%20Verified-000000?style=for-the-badge" alt="components" /></a>
   </p>
 </div>
 
@@ -52,24 +52,24 @@ npx nawfal-ui add voice-orb-visualizer --vue
 npx nawfal-ui add spotlight-bento-grid --html
 ```
 
-#### 3. Melihat Seluruh 56 Komponen yang Tersedia
+#### 3. Melihat Seluruh 72 Komponen yang Tersedia
 ```bash
 npx nawfal-ui@latest list
 ```
 
 ---
 
-### 🗂️ Component Categories (56 Primitives)
+### 🗂️ Component Categories (72 Primitives)
 
 | Category | Highlights | Supported Formats |
 | :--- | :--- | :--- |
-| **AI & Neural Suite** | `ai-reasoning-accordion`, `voice-orb-visualizer`, `ai-neural-voice-spectrum`, `ai-generative-semantic-search`, `ai-vision-prompt-inspector` | TSX, JSX, Vue, HTML |
-| **DevOps & Telemetry** | `server-latency-matrix`, `git-commit-flow-graph`, `system-telemetry-monitor`, `interactive-code-diff-viewer`, `matrix-digital-stream` | TSX, JSX, Vue, HTML |
-| **Kinetic Bento & Cards**| `spotlight-bento-grid`, `border-beam-card`, `cyber-parallax-hud-card`, `quantum-particle-matrix`, `holographic-scanline-card` | TSX, JSX, Vue, HTML |
+| **Enterprise Data & SaaS** | `interactive-data-table`, `kanban-task-card`, `billing-usage-meter`, `sparkline-kpi-deck` | TSX, JSX, Vue, HTML |
+| **AI & Neural Suite** | `model-routing-matrix`, `rag-citation-viewer`, `agent-tool-call-trace`, `ai-reasoning-accordion`, `voice-orb-visualizer` | TSX, JSX, Vue, HTML |
+| **Security, Auth & DevOps** | `api-key-vault-manager`, `webhook-event-inspector`, `feature-flag-matrix`, `server-latency-matrix`, `git-commit-flow-graph` | TSX, JSX, Vue, HTML |
+| **Interactive Inputs & Controls** | `date-range-preset-picker`, `multi-tag-combobox`, `file-upload-dropzone`, `contextual-action-drawer`, `pin-code-otp-input` | TSX, JSX, Vue, HTML |
+| **Kinetic Motion & Surfaces** | `before-after-compare-slider`, `spotlight-metric-bento`, `spotlight-bento-grid`, `border-beam-card`, `cyber-parallax-hud-card` | TSX, JSX, Vue, HTML |
 | **Audio & Media** | `vinyl-disc-player`, `spotify-mini-player`, `audio-waveform-visualizer`, `synthesizer-sound-pad` | TSX, JSX, Vue, HTML |
 | **Navigation & Docks** | `macos-floating-dock`, `floating-command-palette`, `multi-step-pipeline-wizard`, `interactive-dock` | TSX, JSX, Vue, HTML |
-| **Auth & Security** | `pin-code-otp-input`, `glass-input`, `cyber-border-card`, `monochrome-glow-card` | TSX, JSX, Vue, HTML |
-| **Micro-Controls** | `magnetic-button`, `shimmer-beam-button`, `particle-ripple-button`, `radar-sweep-badge`, `minimal-pulse-badge` | TSX, JSX, Vue, HTML |
 
 ---
 
@@ -87,7 +87,7 @@ Explore live previews, test geometry controls, switch theme canvases (*Obsidian,
 | :--- | :--- | :--- | :--- |
 | **Kelir (`ꦏꦼꦭꦶꦂ`)** | Procedural 3D WebGL exhibition & Digital Twin CAD platform for Indonesian cultural heritage with MediaPipe hand gestures & Pamomong Nusantara AI agent. | `Svelte 5` `Three.js` `MediaPipe` `Gemini AI` | [Live Site](https://kelir-phi.vercel.app/) • [GitHub](https://github.com/xFalzz/kelir) |
 | **Verdara** | 3D Spatial Living Eco-Town built for the Meta Global AI Hackathon by Cerebral Valley. Features Meta SAM 3.1 & Meta AI specialists. | `Meta SAM 3.1` `Meta AI` `Three.js` `Next 15` | [Live Site](https://verdaraa.vercel.app/) • [GitHub](https://github.com/xFalzz/verdara) |
-| **Nawfal UI Kit** | Enterprise monochromatic UI library & multi-framework CLI engine with 56+ verified primitives. | `Next.js 15` `React 19` `Framer Motion` `Tailwind` | [Live Hub](https://nawfal.site/components) • [NPM](https://www.npmjs.com/package/nawfal-ui) |
+| **Nawfal UI Kit** | Enterprise monochromatic UI library & multi-framework CLI engine with 72 verified primitives, 25 templates, and 8 dev utilities. | `Next.js 15` `React 19` `Framer Motion` `Tailwind` | [Live Hub](https://nawfal.site/components) • [NPM](https://www.npmjs.com/package/nawfal-ui) |
 | **Hijara** | AI-powered sustainability intelligence platform built for Google #JuaraVibeCoding. | `Gemini Vision` `Cloud Run` `Next.js` | [Live Site](https://hijara.vercel.app/) |
 | **KURA** | Game discovery and encyclopedia platform with 897,000+ games. | `Next.js` `TypeScript` `RAWG API` `Firebase` | [Live Site](https://kuraa.vercel.app) |
 

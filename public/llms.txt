@@ -14,7 +14,7 @@
 ## Flagship Projects
 - [Kelir (Spatial Cultural Heritage 3D)](https://kelir-phi.vercel.app/): Procedural 3D WebGL exhibition & Digital Twin CAD platform mapping five Indonesian heritage artifacts (keris, gamelan saron, batik, joglo, wayang kulit) with Svelte 5, Three.js, 21-point MediaPipe Hands, Web Audio karawitan synthesis, 86 Hanacaraka characters, and the Pamomong Nusantara AI agent (Gemini + Okapi BM25). GitHub: https://github.com/xFalzz/kelir
 - [Verdara (Spatial Eco-Twin)](https://verdaraa.vercel.app/): Interactive 3D Living Eco-Town built for the Meta Global AI Hackathon by Cerebral Valley using Meta SAM 3.1 spatial segmentation, three Meta AI specialists, Three.js, and Next.js 15 across 105+ countries. GitHub: https://github.com/xFalzz/verdara
-- [Nawfal UI Kit (v5.3.2)](https://nawfal.site/components): Open-source monochrome UI component library and multi-framework CLI (`npx nawfal-ui@latest init`) shipping 56 source-owned components for React TSX/JSX, Vue 3, and HTML5. GitHub: https://github.com/xFalzz/nawfal-ui
+- [Nawfal UI Kit (v5.4.0)](https://nawfal.site/components): Open-source monochrome UI component library and multi-framework CLI (`npx nawfal-ui@latest init`) shipping 72 source-owned components, 25 production templates, and 8 developer utilities for React TSX/JSX, Vue 3, and HTML5. GitHub: https://github.com/xFalzz/nawfal-ui
 - [Hijara](https://hijara.vercel.app/): Serverless sustainability intelligence platform built for Google #JuaraVibeCoding using Gemini Vision, Next.js, Supabase, and Google Cloud Run.
 - [KURA](https://kuraa.vercel.app): Game catalog indexing 897,000+ titles with Next.js, TypeScript, Firebase, and RAWG API.
 

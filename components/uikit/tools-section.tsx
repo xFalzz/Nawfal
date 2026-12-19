@@ -43,6 +43,33 @@ export function ToolsSection() {
   const [gradDirection, setGradDirection] = useState("to bottom");
   const [copiedGrad, setCopiedGrad] = useState(false);
 
+  // Tool 7: Fluid Typography clamp() Calculator
+  const [minFontPx, setMinFontPx] = useState(28);
+  const [maxFontPx, setMaxFontPx] = useState(64);
+  const [copiedClamp, setCopiedClamp] = useState(false);
+
+  // Tool 8: Cubic-Bezier Easing Studio
+  const EASING_PRESETS = [
+    { name: "Ease Out (UI)", value: "cubic-bezier(0.23, 1, 0.32, 1)", path: "M 0 100 C 23 0, 32 0, 100 0" },
+    { name: "Expo Out (Reveal)", value: "cubic-bezier(0.22, 1, 0.36, 1)", path: "M 0 100 C 22 0, 36 0, 100 0" },
+    { name: "Drawer (Sheet)", value: "cubic-bezier(0.32, 0.72, 0, 1)", path: "M 0 100 C 32 28, 0 0, 100 0" },
+    { name: "In-Out (Morph)", value: "cubic-bezier(0.77, 0, 0.175, 1)", path: "M 0 100 C 77 100, 17.5 0, 100 0" },
+  ];
+  const [easingIdx, setEasingIdx] = useState(0);
+  const [easingActive, setEasingActive] = useState(false);
+  const [copiedEasing, setCopiedEasing] = useState(false);
+
+  const clampCSS = (() => {
+    const minRem = (minFontPx / 16).toFixed(3);
+    const maxRem = (maxFontPx / 16).toFixed(3);
+    const slope = ((maxFontPx - minFontPx) / (1440 - 375)) * 100;
+    const intercept = (minFontPx - (slope / 100) * 375) / 16;
+    return `font-size: clamp(${minRem}rem, ${intercept.toFixed(3)}rem + ${slope.toFixed(2)}vw, ${maxRem}rem);`;
+  })();
+
+  const activeEasing = EASING_PRESETS[easingIdx];
+  const easingCSS = `transition-timing-function: ${activeEasing.value};`;
+
   const glassTailwind = `bg-black/${opacity} backdrop-blur-[${blur}px] border border-white/${borderOpacity}`;
   const shadowCSS = `box-shadow: ${shadowX}px ${shadowY}px ${shadowBlur2}px ${shadowSpread}px rgba(0,0,0,${shadowOpacity2 / 100});`;
   const radiusCSS = `border-radius: ${topLeft}px ${topRight}px ${bottomRight}px ${bottomLeft}px;`;
@@ -88,6 +115,20 @@ export function ToolsSection() {
     setTimeout(() => setCopiedGrad(false), 2000);
   };
 
+  const handleCopyClamp = () => {
+    navigator.clipboard.writeText(clampCSS);
+    setCopiedClamp(true);
+    toast({ title: "Fluid clamp() CSS Copied!" });
+    setTimeout(() => setCopiedClamp(false), 2000);
+  };
+
+  const handleCopyEasing = () => {
+    navigator.clipboard.writeText(easingCSS);
+    setCopiedEasing(true);
+    toast({ title: "Cubic-Bezier Easing Copied!" });
+    setTimeout(() => setCopiedEasing(false), 2000);
+  };
+
   const contrastRatio = (() => {
     const luminance = (hex: string) => {
       const rgb = hex.replace("#", "").match(/.{2}/g)?.map(v => {
@@ -113,7 +154,7 @@ export function ToolsSection() {
       <section className="rounded-xl border border-neutral-200 bg-white/60 p-5 backdrop-blur-md dark:border-neutral-800 dark:bg-neutral-950/60">
         <div className="flex items-center gap-2 text-xs font-mono font-medium uppercase tracking-wider text-neutral-500">
           <Sliders className="h-4 w-4" />
-          <span>Interactive Developer Tools (6 Utilities)</span>
+          <span>Interactive Developer Tools (8 Utilities)</span>
         </div>
         <h2 className="mt-1 text-xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100">
           Nawfal UI Developer Toolbox
@@ -351,6 +392,90 @@ export function ToolsSection() {
           <button onClick={handleCopyGrad} className="mt-auto flex items-center justify-center gap-1.5 rounded-lg bg-neutral-900 px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-neutral-800 dark:bg-white dark:text-black dark:hover:bg-neutral-200">
             {copiedGrad ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}
             <span>{copiedGrad ? "Copied" : "Copy CSS"}</span>
+          </button>
+        </div>
+
+        {/* Tool 7: Fluid Typography clamp() Calculator */}
+        <div className="flex flex-col gap-4 rounded-xl border border-neutral-200 bg-white/80 p-5 backdrop-blur-md dark:border-neutral-800 dark:bg-neutral-950/80">
+          <div className="flex items-center justify-between border-b border-neutral-200 pb-3 dark:border-neutral-800">
+            <h3 className="text-sm font-bold text-neutral-900 dark:text-neutral-100">7. Fluid clamp() Scale</h3>
+            <span className="font-mono text-[9px] text-neutral-400">TYPOGRAPHY</span>
+          </div>
+
+          <div className="flex flex-col gap-2 text-xs">
+            <div>
+              <div className="flex justify-between font-mono text-[10px] text-neutral-500"><span>Min (375px)</span><span>{minFontPx}px</span></div>
+              <input type="range" min={14} max={48} value={minFontPx} onChange={(e) => setMinFontPx(Number(e.target.value))} className="w-full accent-neutral-900 dark:accent-white" />
+            </div>
+            <div>
+              <div className="flex justify-between font-mono text-[10px] text-neutral-500"><span>Max (1440px)</span><span>{maxFontPx}px</span></div>
+              <input type="range" min={24} max={96} value={maxFontPx} onChange={(e) => setMaxFontPx(Number(e.target.value))} className="w-full accent-neutral-900 dark:accent-white" />
+            </div>
+            <pre className="overflow-x-auto rounded-lg border border-neutral-200 bg-neutral-100 p-2 font-mono text-[10px] text-neutral-800 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-200">
+              <code>{clampCSS}</code>
+            </pre>
+          </div>
+
+          <button onClick={handleCopyClamp} className="mt-auto flex items-center justify-center gap-1.5 rounded-lg bg-neutral-900 px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-neutral-800 dark:bg-white dark:text-black dark:hover:bg-neutral-200">
+            {copiedClamp ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}
+            <span>{copiedClamp ? "Copied" : "Copy clamp()"}</span>
+          </button>
+        </div>
+
+        {/* Tool 8: Cubic-Bezier Easing Studio */}
+        <div className="flex flex-col gap-4 rounded-xl border border-neutral-200 bg-white/80 p-5 backdrop-blur-md dark:border-neutral-800 dark:bg-neutral-950/80">
+          <div className="flex items-center justify-between border-b border-neutral-200 pb-3 dark:border-neutral-800">
+            <h3 className="text-sm font-bold text-neutral-900 dark:text-neutral-100">8. Easing Curve Studio</h3>
+            <span className="font-mono text-[9px] text-neutral-400">MOTION</span>
+          </div>
+
+          <div className="flex flex-wrap gap-1">
+            {EASING_PRESETS.map((preset, idx) => (
+              <button
+                key={preset.name}
+                type="button"
+                onClick={() => {
+                  setEasingIdx(idx);
+                  setEasingActive((prev) => !prev);
+                }}
+                className={`rounded border px-2 py-1 font-mono text-[9px] transition-colors ${
+                  easingIdx === idx
+                    ? "border-neutral-900 bg-neutral-900 text-white dark:border-white dark:bg-white dark:text-black"
+                    : "border-neutral-200 bg-neutral-100 text-neutral-600 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-400"
+                }`}
+              >
+                {preset.name}
+              </button>
+            ))}
+          </div>
+
+          <div className="flex items-center gap-3 rounded-lg border border-neutral-200 bg-neutral-50 p-3 dark:border-neutral-800 dark:bg-black">
+            <svg viewBox="0 0 100 100" className="h-12 w-12 shrink-0 overflow-visible stroke-neutral-900 dark:stroke-white">
+              <path d={activeEasing.path} fill="none" strokeWidth="3" />
+            </svg>
+            <div className="flex-1">
+              <div className="relative h-2 w-full rounded-full bg-neutral-200 dark:bg-neutral-800">
+                <div
+                  style={{
+                    transform: easingActive ? "translateX(100%)" : "translateX(0%)",
+                    transition: `transform 520ms ${activeEasing.value}`,
+                  }}
+                  className="h-2 w-1/2 rounded-full bg-neutral-900 dark:bg-white"
+                />
+              </div>
+              <button
+                type="button"
+                onClick={() => setEasingActive((prev) => !prev)}
+                className="mt-2 font-mono text-[10px] text-neutral-500 underline hover:text-neutral-900 dark:hover:text-white"
+              >
+                Test curve
+              </button>
+            </div>
+          </div>
+
+          <button onClick={handleCopyEasing} className="mt-auto flex items-center justify-center gap-1.5 rounded-lg bg-neutral-900 px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-neutral-800 dark:bg-white dark:text-black dark:hover:bg-neutral-200">
+            {copiedEasing ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}
+            <span>{copiedEasing ? "Copied" : "Copy CSS"}</span>
           </button>
         </div>
       </div>

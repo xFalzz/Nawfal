@@ -37,8 +37,8 @@ class NeuralVectorEngine:
 
 def benchmark_telemetry():
     engine = NeuralVectorEngine(dimension=128)
-    # Seed 56 component vectors
-    for i in range(56):
+    # Seed 72 component vectors
+    for i in range(72):
         vec = [math.sin(i * 0.1 + j * 0.05) for j in range(128)]
         engine.register_component(f"uikit-primitive-{i+1}", vec)
     

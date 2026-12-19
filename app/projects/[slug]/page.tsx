@@ -168,7 +168,7 @@ export default function CaseStudyPage({
             <div className="flex flex-col justify-between gap-4">
               <div className="inline-flex w-fit items-center gap-2 rounded border border-border bg-background px-2.5 py-1 font-mono text-xs text-foreground">
                 <Layers aria-hidden="true" className="h-3.5 w-3.5" />
-                <span>56 Source-Owned Primitives</span>
+                <span>72 Source-Owned Primitives</span>
               </div>
               <div>
                 <h2 className="font-sans text-3xl font-bold uppercase tracking-[-0.03em] text-foreground sm:text-4xl">

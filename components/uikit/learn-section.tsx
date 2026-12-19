@@ -13,7 +13,7 @@ import { useToast } from "@/components/ui/use-toast";
 const FAQS = [
   {
     q: "What is Nawfal UI and how is it different from Shadcn or MUI?",
-    a: "Nawfal UI is an enterprise-grade, monochromatic React component library shipping 56 production-ready components. Unlike traditional libraries that lock you into compiled npm packages, Nawfal UI provides source-owned TSX components that you copy directly into your project. It specializes in AI RAG search bars, physics-based motion primitives, audio visualizers, and system telemetry dashboards.",
+    a: "Nawfal UI is an enterprise-grade, monochromatic React component library shipping 72 production-ready components. Unlike traditional libraries that lock you into compiled npm packages, Nawfal UI provides source-owned TSX components that you copy directly into your project. It specializes in enterprise data tables, API key vaults, webhook inspectors, AI RAG citation viewers, agent traces, audio visualizers, and telemetry dashboards.",
     cat: "General",
   },
   {
@@ -87,7 +87,7 @@ npx nawfal-ui@latest add ai-semantic-search
 npx nawfal-ui@latest add audio-waveform
 npx nawfal-ui@latest add interactive-dock
 
-# 3. List all 56 components with status
+# 3. List all 72 components with status
 npx nawfal-ui@latest list
 \`\`\`
 
@@ -123,21 +123,28 @@ All padding, margin, and gaps adhere to a 4px base scale: 4px → 8px → 12px �
   },
   {
     id: "ai-telemetry-suite",
-    title: "4. Next-Gen AI & Telemetry Primitives (v5.3)",
-    category: "AI & Systems",
-    readTime: "4 min read",
-    summary: "Integrate AI reasoning accordions, voice orb visualizers, and edge server latency matrices into your production dashboard.",
-    content: `Nawfal UI v5.3 introduces 8 cutting-edge enterprise primitives tailored for modern AI applications and DevOps dashboards.
+    title: "4. Enterprise SaaS, Security & AI Operations (v5.4)",
+    category: "Enterprise & AI",
+    readTime: "5 min read",
+    summary: "Deploy sortable data tables, API key vaults, webhook inspectors, LLM routing matrices, RAG citation viewers, and agent tool-call traces.",
+    content: `Nawfal UI v5.4.0 expands the registry to 72 verified primitives with 16 production-grade components engineered for SaaS dashboards, security consoles, and AI operations.
 
-### Key Primitives
-- **AI Reasoning Accordion (\`ai-reasoning-accordion\`)**: Collapsible thinking container with step breakdown and token time.
-- **Voice Orb Visualizer (\`voice-orb-visualizer\`)**: Kinetic liquid plasma ring reacting to microphone audio streams.
-- **Server Latency Matrix (\`server-latency-matrix\`)**: Multi-region edge health monitor with real-time ping simulation.
-- **Spotlight Bento (\`spotlight-bento-grid\`)**: Radial cursor-follow beam calculated with hardware-accelerated math.
+### Enterprise & Security Primitives
+- **Interactive Data Table (\`interactive-data-table\`)**: Sortable latency/RPM grid with live filtering and tabular numerals.
+- **API Key Vault Manager (\`api-key-vault-manager\`)**: Reveal/mask secrets, one-click clipboard copy, and live key rotation.
+- **Webhook Event Inspector (\`webhook-event-inspector\`)**: Delivery log selector with HTTP telemetry, JSON payloads, and replay trigger.
+- **Feature Flag Matrix (\`feature-flag-matrix\`)**: Multi-environment toggles (\`dev\`, \`staging\`, \`prod\`) paired with a canary rollout slider.
+
+### AI Operations & Observability
+- **Model Routing Matrix (\`model-routing-matrix\`)**: Switch Fast, Balanced, and Reasoning model tiers with real-time TTFT and token cost metrics.
+- **RAG Citation Viewer (\`rag-citation-viewer\`)**: Clickable inline numbered references linked to grounded source chunks and cosine similarity scores.
+- **Agent Tool-Call Trace (\`agent-tool-call-trace\`)**: Expandable execution trace with arguments, structured JSON outputs, and per-step latency.
 
 ### Installation Example
 \`\`\`bash
-npx nawfal-ui@latest add ai-reasoning-accordion
+npx nawfal-ui@latest add interactive-data-table
+npx nawfal-ui@latest add rag-citation-viewer
+npx nawfal-ui@latest add api-key-vault-manager
 \`\`\``,
   },
 ];
@@ -177,7 +184,7 @@ export function LearnSection() {
               <BookOpen className="h-3.5 w-3.5 text-neutral-700 dark:text-neutral-300" />
               <span>LEARN & FAQ ACADEMY</span>
               <span className="rounded border border-neutral-200 bg-neutral-100 px-2 py-0.5 text-neutral-700 dark:border-neutral-800 dark:bg-black dark:text-neutral-300 font-semibold">
-                v5.3.2 EDITION
+                v5.4.0 EDITION
               </span>
             </div>
             <h2 className="mt-1.5 text-2xl font-extrabold tracking-tight text-neutral-900 dark:text-white">
@@ -190,7 +197,7 @@ export function LearnSection() {
 
           <div className="flex items-center gap-2 font-mono text-xs">
             <span className="rounded-lg border border-neutral-200 bg-neutral-50 px-3 py-1.5 text-neutral-700 dark:border-neutral-800 dark:bg-black dark:text-neutral-300">
-              56 Verified Components
+              72 Verified Components
             </span>
           </div>
         </div>

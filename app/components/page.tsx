@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import dynamic from "next/dynamic";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
   Layers, 
@@ -19,14 +20,39 @@ import {
   FlaskConical
 } from "lucide-react";
 
-// Hub Sections
+// Hub Sections (code-split non-default tabs for fast initial route load)
 import { ComponentCard } from "@/components/uikit/component-card";
-import { DocsSection } from "@/components/uikit/docs-section";
-import { ToolsSection } from "@/components/uikit/tools-section";
-import { TemplatesSection } from "@/components/uikit/templates-section";
-import { PlaygroundSection } from "@/components/uikit/playground-section";
-import { LearnSection } from "@/components/uikit/learn-section";
-import { CommunitySection } from "@/components/uikit/community-section";
+
+const TabLoader = () => (
+  <div className="rounded-xl border border-neutral-200 bg-white p-8 text-center font-mono text-xs text-neutral-500 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-400">
+    Loading section...
+  </div>
+);
+
+const DocsSection = dynamic(
+  () => import("@/components/uikit/docs-section").then((m) => m.DocsSection),
+  { ssr: false, loading: TabLoader }
+);
+const ToolsSection = dynamic(
+  () => import("@/components/uikit/tools-section").then((m) => m.ToolsSection),
+  { ssr: false, loading: TabLoader }
+);
+const TemplatesSection = dynamic(
+  () => import("@/components/uikit/templates-section").then((m) => m.TemplatesSection),
+  { ssr: false, loading: TabLoader }
+);
+const PlaygroundSection = dynamic(
+  () => import("@/components/uikit/playground-section").then((m) => m.PlaygroundSection),
+  { ssr: false, loading: TabLoader }
+);
+const LearnSection = dynamic(
+  () => import("@/components/uikit/learn-section").then((m) => m.LearnSection),
+  { ssr: false, loading: TabLoader }
+);
+const CommunitySection = dynamic(
+  () => import("@/components/uikit/community-section").then((m) => m.CommunitySection),
+  { ssr: false, loading: TabLoader }
+);
 
 // Suite 1: Custom Monochrome Components
 import {
@@ -112,6 +138,30 @@ import {
   VinylDiscPlayer,
 } from "@/components/uikit/advanced-components";
 
+// Suite 8: Enterprise Data, Auth, Billing & Workflow Primitives
+import {
+  InteractiveDataTable,
+  KanbanTaskCard,
+  BillingUsageMeter,
+  ApiKeyVaultManager,
+  WebhookEventInspector,
+  DateRangePresetPicker,
+  MultiTagCombobox,
+  FileUploadDropzone,
+} from "@/components/uikit/enterprise-components";
+
+// Suite 9: Expert AI Operations, Analytics & Motion Primitives
+import {
+  ModelRoutingMatrix,
+  RagCitationViewer,
+  AgentToolCallTrace,
+  SparklineKpiDeck,
+  FeatureFlagMatrix,
+  BeforeAfterCompareSlider,
+  SpotlightMetricBento,
+  ContextualActionDrawer,
+} from "@/components/uikit/expert-studio-components";
+
 export default function ComponentsHubPage() {
   const [activeTab, setActiveTab] = useState<"components" | "documents" | "tools" | "templates" | "playground" | "learn" | "community">("components");
   const [selectedCategory, setSelectedCategory] = useState<string>("All System Components");
@@ -178,14 +228,16 @@ export default function ComponentsHubPage() {
   };
 
   const categories = [
-    "All System Components", 
+    "All System Components",
+    "Enterprise Data & SaaS",
     "AI RAG & Intelligence Engines",
+    "Security, Auth & DevOps",
+    "Interactive Inputs & Controls",
+    "Kinetic Motion & Physics",
+    "Structural Containers & Surfaces",
+    "Telemetry & System Signals",
     "Audio Architecture & Media",
-    "Bespoke Widgets & Utilities", 
-    "Kinetic Motion & Physics", 
-    "Structural Containers & Surfaces", 
-    "Interactive Inputs & Controls", 
-    "Telemetry & System Signals"
+    "Bespoke Widgets & Utilities",
   ];
 
   const uikitComponents = [
@@ -1631,6 +1683,363 @@ export function VinylDiscPlayer() {
   );
 }`,
     },
+    // ─── 8. Enterprise Data, Auth, Workflows & Expert AI Operations (v5.4.0) ───
+    {
+      id: "interactive-data-table",
+      name: "Interactive Data Table",
+      category: "Enterprise Data & SaaS",
+      description: "Sortable, filterable service operations table with tabular latency and RPM counters.",
+      component: <InteractiveDataTable />,
+      codeSnippet: `import { useMemo, useState } from "react";
+import { ArrowUpDown, Search } from "lucide-react";
+
+const ROWS = [
+  { id: "1", service: "edge-auth", status: "Healthy", latency: 18, rpm: 4280 },
+  { id: "2", service: "rag-index", status: "Healthy", latency: 42, rpm: 1940 },
+  { id: "3", service: "img-worker", status: "Degraded", latency: 146, rpm: 620 },
+];
+
+export function InteractiveDataTable() {
+  const [query, setQuery] = useState("");
+  const [sortBy, setSortBy] = useState<"latency" | "rpm">("latency");
+  const [asc, setAsc] = useState(true);
+  const rows = useMemo(() => ROWS.filter((r) => r.service.includes(query.toLowerCase())).sort((a, b) => (asc ? a[sortBy] - b[sortBy] : b[sortBy] - a[sortBy])), [query, sortBy, asc]);
+  return (
+    <div className="w-full max-w-sm rounded-xl border border-neutral-800 bg-neutral-950 font-mono text-xs text-white">
+      <div className="flex items-center gap-2 border-b border-neutral-800 px-3 py-2">
+        <Search className="h-3.5 w-3.5 text-neutral-500" />
+        <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Filter service..." className="w-full bg-transparent focus:outline-none" />
+      </div>
+      <table className="w-full text-left">
+        <thead><tr className="border-b border-neutral-800 text-[10px] text-neutral-400"><th className="px-3 py-2">Service</th><th className="px-3 py-2 text-right"><button onClick={() => { setSortBy("latency"); setAsc(!asc); }} className="inline-flex items-center gap-1">ms <ArrowUpDown className="h-3 w-3" /></button></th></tr></thead>
+        <tbody className="divide-y divide-neutral-900">{rows.map((r) => <tr key={r.id}><td className="px-3 py-2">{r.service}</td><td className="px-3 py-2 text-right tabular-nums">{r.latency}</td></tr>)}</tbody>
+      </table>
+    </div>
+  );
+}`,
+    },
+    {
+      id: "kanban-task-card",
+      name: "Kanban Task Card",
+      category: "Enterprise Data & SaaS",
+      description: "Engineering issue card with status cycler, interactive checklist, and live completion bar.",
+      component: <KanbanTaskCard />,
+      codeSnippet: `import { useState } from "react";
+import { CheckSquare, Square } from "lucide-react";
+
+const STATUS = ["Backlog", "In Progress", "In Review", "Done"];
+
+export function KanbanTaskCard() {
+  const [statusIdx, setStatusIdx] = useState(1);
+  const [tasks, setTasks] = useState([{ id: 1, label: "Define Zod schema", done: true }, { id: 2, label: "Add E2E tests", done: false }]);
+  const pct = Math.round((tasks.filter((t) => t.done).length / tasks.length) * 100);
+  return (
+    <div className="w-full max-w-xs space-y-3 rounded-xl border border-neutral-800 bg-neutral-950 p-4 text-white">
+      <div className="flex justify-between"><span className="font-mono text-[10px] text-neutral-500">ENG-412</span><button onClick={() => setStatusIdx((i) => (i + 1) % STATUS.length)} className="rounded border border-neutral-700 px-2 py-0.5 font-mono text-[10px]">{STATUS[statusIdx]}</button></div>
+      <p className="text-sm font-semibold">Ship multi-tenant webhook queue</p>
+      <div className="space-y-1">{tasks.map((t) => <button key={t.id} onClick={() => setTasks((p) => p.map((x) => x.id === t.id ? { ...x, done: !x.done } : x))} className="flex w-full items-center gap-2 text-xs">{t.done ? <CheckSquare className="h-3.5 w-3.5" /> : <Square className="h-3.5 w-3.5 text-neutral-600" />}{t.label}</button>)}</div>
+      <div className="h-1 w-full rounded-full bg-neutral-800"><div className="h-full bg-white transition-all" style={{ width: \`\${pct}%\` }} /></div>
+    </div>
+  );
+}`,
+    },
+    {
+      id: "billing-usage-meter",
+      name: "Billing Usage Meter",
+      category: "Enterprise Data & SaaS",
+      description: "SaaS workspace quota tracker with monthly/annual pricing switch and multi-resource bars.",
+      component: <BillingUsageMeter />,
+      codeSnippet: `import { useState } from "react";
+
+export function BillingUsageMeter() {
+  const [cycle, setCycle] = useState<"monthly" | "annual">("monthly");
+  const quotas = [{ label: "API Requests", used: "842k / 1M", pct: 84 }, { label: "Vector Storage", used: "1.2 / 2 GB", pct: 60 }];
+  return (
+    <div className="w-full max-w-xs space-y-3 rounded-xl border border-neutral-800 bg-neutral-950 p-4 font-mono text-white">
+      <div className="flex items-center justify-between"><p className="text-lg font-bold">\${cycle === "monthly" ? 49 : 39}/mo</p><button onClick={() => setCycle(cycle === "monthly" ? "annual" : "monthly")} className="rounded border border-neutral-700 px-2 py-1 text-[10px] uppercase">{cycle}</button></div>
+      {quotas.map((q) => <div key={q.label} className="space-y-1 text-[10px]"><div className="flex justify-between"><span>{q.label}</span><span className="text-neutral-400">{q.used}</span></div><div className="h-1.5 rounded-full bg-neutral-900"><div className="h-full rounded-full bg-white" style={{ width: \`\${q.pct}%\` }} /></div></div>)}
+    </div>
+  );
+}`,
+    },
+    {
+      id: "sparkline-kpi-deck",
+      name: "Sparkline KPI Deck",
+      category: "Enterprise Data & SaaS",
+      description: "Hover-interactive monochrome SVG sparkline metric card with 7D and 30D timeframe switching.",
+      component: <SparklineKpiDeck />,
+      codeSnippet: `import { useState } from "react";
+
+export function SparklineKpiDeck() {
+  const [range, setRange] = useState<"7D" | "30D">("7D");
+  const pts = range === "7D" ? [24, 38, 34, 52, 49, 68, 82] : [18, 22, 35, 31, 44, 62, 74];
+  const d = pts.map((v, i) => \`\${i === 0 ? "M" : "L"} \${(i / 6) * 220 + 10} \${54 - (v / 100) * 44}\`).join(" ");
+  return (
+    <div className="w-full max-w-xs rounded-xl border border-neutral-800 bg-neutral-950 p-4 font-mono text-white">
+      <div className="flex justify-between"><p className="text-lg font-bold">82.4k <span className="text-xs text-emerald-400">+18.2%</span></p><button onClick={() => setRange(range === "7D" ? "30D" : "7D")} className="rounded border border-neutral-800 px-2 py-0.5 text-[10px]">{range}</button></div>
+      <svg viewBox="0 0 240 60" className="mt-2 h-14 w-full"><path d={d} fill="none" stroke="currentColor" strokeWidth="1.75" /></svg>
+    </div>
+  );
+}`,
+    },
+    {
+      id: "api-key-vault-manager",
+      name: "API Key Vault Manager",
+      category: "Security, Auth & DevOps",
+      description: "Production credential vault with reveal mask toggle, one-click copy, and key rotation.",
+      component: <ApiKeyVaultManager />,
+      codeSnippet: `import { useState } from "react";
+import { Check, Copy, Eye, EyeOff, RefreshCw } from "lucide-react";
+
+export function ApiKeyVaultManager() {
+  const [revealed, setRevealed] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const [suffix, setSuffix] = useState("9f4a8c2e");
+  const key = \`nf_live_42xK9mPq\${suffix}\`;
+  return (
+    <div className="w-full max-w-xs space-y-2.5 rounded-xl border border-neutral-800 bg-neutral-950 p-4 font-mono text-xs text-white">
+      <div className="flex items-center justify-between rounded-lg border border-neutral-800 bg-black px-3 py-2">
+        <code className="truncate">{revealed ? key : \`nf_live_••••••••\${suffix.slice(-4)}\`}</code>
+        <div className="flex gap-1">
+          <button onClick={() => setRevealed(!revealed)}>{revealed ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}</button>
+          <button onClick={() => { navigator.clipboard?.writeText(key); setCopied(true); setTimeout(() => setCopied(false), 1500); }}>{copied ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}</button>
+        </div>
+      </div>
+      <button onClick={() => setSuffix(Math.random().toString(16).slice(2, 10))} className="inline-flex items-center gap-1 rounded border border-neutral-800 px-2 py-1 text-[10px]"><RefreshCw className="h-3 w-3" /> Rotate Key</button>
+    </div>
+  );
+}`,
+    },
+    {
+      id: "webhook-event-inspector",
+      name: "Webhook Event Inspector",
+      category: "Security, Auth & DevOps",
+      description: "Interactive webhook delivery log with HTTP status, latency, JSON payload viewer, and replay.",
+      component: <WebhookEventInspector />,
+      codeSnippet: `import { useState } from "react";
+import { Send } from "lucide-react";
+
+const EVENTS = [{ topic: "checkout.completed", status: 200, payload: '{"order":"ord_482"}' }, { topic: "sync.retry", status: 429, payload: '{"error":"rate_limited"}' }];
+
+export function WebhookEventInspector() {
+  const [idx, setIdx] = useState(0);
+  return (
+    <div className="w-full max-w-xs space-y-2 rounded-xl border border-neutral-800 bg-neutral-950 p-3 font-mono text-xs text-white">
+      {EVENTS.map((ev, i) => <button key={ev.topic} onClick={() => setIdx(i)} className={\`flex w-full justify-between rounded px-2 py-1 \${idx === i ? "bg-neutral-800" : "text-neutral-400"}\`}><span>{ev.topic}</span><span>{ev.status}</span></button>)}
+      <pre className="rounded border border-neutral-800 bg-black p-2 text-[10px] text-neutral-300"><code>{EVENTS[idx].payload}</code></pre>
+    </div>
+  );
+}`,
+    },
+    {
+      id: "feature-flag-matrix",
+      name: "Feature Flag Matrix",
+      category: "Security, Auth & DevOps",
+      description: "Multi-environment feature flag controller (Dev/Staging/Prod) with live canary rollout slider.",
+      component: <FeatureFlagMatrix />,
+      codeSnippet: `import { useState } from "react";
+
+export function FeatureFlagMatrix() {
+  const [flags, setFlags] = useState({ dev: true, staging: true, prod: false });
+  const [rollout, setRollout] = useState(35);
+  return (
+    <div className="w-full max-w-xs space-y-3 rounded-xl border border-neutral-800 bg-neutral-950 p-4 font-mono text-xs text-white">
+      <div className="flex justify-between"><span>edge_rag_v2</span><span className="text-neutral-400">{rollout}%</span></div>
+      <div className="grid grid-cols-3 gap-1.5">{(["dev", "staging", "prod"] as const).map((env) => <button key={env} onClick={() => setFlags((p) => ({ ...p, [env]: !p[env] }))} className="rounded border border-neutral-800 py-1.5 text-[10px] uppercase">{env}: {flags[env] ? "ON" : "OFF"}</button>)}</div>
+      <input type="range" min={0} max={100} value={rollout} onChange={(e) => setRollout(Number(e.target.value))} className="w-full accent-white" />
+    </div>
+  );
+}`,
+    },
+    {
+      id: "model-routing-matrix",
+      name: "LLM Model Routing Matrix",
+      category: "AI RAG & Intelligence Engines",
+      description: "Interactive AI model tier router comparing TTFT latency and cost per 1M input tokens.",
+      component: <ModelRoutingMatrix />,
+      codeSnippet: `import { useState } from "react";
+
+const MODES = [{ id: "fast", model: "gemini-3.1-flash-lite", ttft: "140ms", cost: "$0.10/1M" }, { id: "reasoning", model: "gemini-3.1-pro", ttft: "620ms", cost: "$2.50/1M" }];
+
+export function ModelRoutingMatrix() {
+  const [mode, setMode] = useState(MODES[0]);
+  return (
+    <div className="w-full max-w-xs space-y-3 rounded-xl border border-neutral-800 bg-neutral-950 p-4 font-mono text-xs text-white">
+      <div className="grid grid-cols-2 gap-1">{MODES.map((m) => <button key={m.id} onClick={() => setMode(m)} className={\`rounded py-1 uppercase \${mode.id === m.id ? "bg-white text-black" : "bg-neutral-900 text-neutral-400"}\`}>{m.id}</button>)}</div>
+      <div className="rounded border border-neutral-800 p-2.5"><p className="font-semibold">{mode.model}</p><p className="mt-1 text-[10px] text-neutral-400">TTFT: {mode.ttft} · Cost: {mode.cost}</p></div>
+    </div>
+  );
+}`,
+    },
+    {
+      id: "rag-citation-viewer",
+      name: "RAG Citation Viewer",
+      category: "AI RAG & Intelligence Engines",
+      description: "Grounded AI response with clickable inline numbered citations inspecting source chunks and cosine scores.",
+      component: <RagCitationViewer />,
+      codeSnippet: `import { useState } from "react";
+
+const SOURCES = [{ id: 1, doc: "architecture.md", score: "0.96", excerpt: "Hybrid BM25 retrieval fetches grounded document chunks." }, { id: 2, doc: "vision.ts", score: "0.91", excerpt: "Local WebAssembly landmark inference runs client-side." }];
+
+export function RagCitationViewer() {
+  const [active, setActive] = useState(1);
+  const src = SOURCES.find((s) => s.id === active) ?? SOURCES[0];
+  return (
+    <div className="w-full max-w-xs space-y-2.5 rounded-xl border border-neutral-800 bg-neutral-950 p-4 text-xs text-white">
+      <p>Hybrid search <button onClick={() => setActive(1)} className="rounded bg-white px-1 font-mono text-black">1</button> pairs with local vision <button onClick={() => setActive(2)} className="rounded bg-neutral-800 px-1 font-mono">2</button>.</p>
+      <div className="rounded border border-neutral-800 bg-black p-2.5 font-mono text-[10px]"><p>[{src.id}] {src.doc} ({src.score})</p><p className="mt-1 font-sans text-neutral-400">{src.excerpt}</p></div>
+    </div>
+  );
+}`,
+    },
+    {
+      id: "agent-tool-call-trace",
+      name: "Agent Tool-Call Trace",
+      category: "AI RAG & Intelligence Engines",
+      description: "Expandable multi-step agent execution inspector displaying tool arguments, results, and timings.",
+      component: <AgentToolCallTrace />,
+      codeSnippet: `import { useState } from "react";
+
+const STEPS = [{ name: "search_docs", ms: 42, out: "58 records matched" }, { name: "verify_schema", ms: 18, out: "valid JSON" }];
+
+export function AgentToolCallTrace() {
+  const [open, setOpen] = useState(0);
+  return (
+    <div className="w-full max-w-xs space-y-1.5 rounded-xl border border-neutral-800 bg-neutral-950 p-3 font-mono text-xs text-white">
+      {STEPS.map((s, i) => <div key={s.name} className="rounded border border-neutral-800 bg-black"><button onClick={() => setOpen(open === i ? -1 : i)} className="flex w-full justify-between px-2.5 py-1.5"><span>{s.name}</span><span className="text-neutral-400">{s.ms}ms</span></button>{open === i && <p className="border-t border-neutral-900 px-2.5 py-1.5 text-[10px] text-emerald-400">{s.out}</p>}</div>)}
+    </div>
+  );
+}`,
+    },
+    {
+      id: "date-range-preset-picker",
+      name: "Date Range Preset Picker",
+      category: "Interactive Inputs & Controls",
+      description: "Analytics date range selector with instant 24H, 7D, 30D, 90D, and YTD presets.",
+      component: <DateRangePresetPicker />,
+      codeSnippet: `import { useState } from "react";
+import { Calendar } from "lucide-react";
+
+const PRESETS = [{ id: "7d", label: "7D", range: "Dec 13 - Dec 20" }, { id: "30d", label: "30D", range: "Nov 20 - Dec 20" }, { id: "ytd", label: "YTD", range: "Jan 01 - Dec 20" }];
+
+export function DateRangePresetPicker() {
+  const [active, setActive] = useState(PRESETS[1]);
+  return (
+    <div className="w-full max-w-xs space-y-2 rounded-xl border border-neutral-800 bg-neutral-950 p-3 font-mono text-xs text-white">
+      <div className="flex items-center gap-2 rounded border border-neutral-800 bg-black px-2.5 py-2"><Calendar className="h-3.5 w-3.5 text-neutral-400" /><span>{active.range}</span></div>
+      <div className="grid grid-cols-3 gap-1">{PRESETS.map((p) => <button key={p.id} onClick={() => setActive(p)} className={\`rounded py-1 \${active.id === p.id ? "bg-white text-black" : "bg-neutral-900 text-neutral-400"}\`}>{p.label}</button>)}</div>
+    </div>
+  );
+}`,
+    },
+    {
+      id: "multi-tag-combobox",
+      name: "Multi-Select Tag Combobox",
+      category: "Interactive Inputs & Controls",
+      description: "Keyboard-friendly multi-tag selector with instant search filtering and Backspace removal.",
+      component: <MultiTagCombobox />,
+      codeSnippet: `import { useState } from "react";
+import { X } from "lucide-react";
+
+const TAGS = ["Next.js", "TypeScript", "Three.js", "GSAP", "Supabase"];
+
+export function MultiTagCombobox() {
+  const [selected, setSelected] = useState(["Next.js", "TypeScript"]);
+  const available = TAGS.filter((t) => !selected.includes(t));
+  return (
+    <div className="w-full max-w-xs space-y-2 rounded-xl border border-neutral-800 bg-neutral-950 p-3 font-mono text-xs text-white">
+      <div className="flex flex-wrap gap-1.5 rounded border border-neutral-800 bg-black p-2">{selected.map((t) => <span key={t} className="inline-flex items-center gap-1 rounded bg-neutral-900 px-2 py-0.5 text-[10px]">{t}<button onClick={() => setSelected((p) => p.filter((x) => x !== t))}><X className="h-2.5 w-2.5" /></button></span>)}</div>
+      <div className="flex flex-wrap gap-1">{available.map((t) => <button key={t} onClick={() => setSelected((p) => [...p, t])} className="rounded border border-neutral-800 px-2 py-0.5 text-[10px] text-neutral-300">+ {t}</button>)}</div>
+    </div>
+  );
+}`,
+    },
+    {
+      id: "file-upload-dropzone",
+      name: "File Upload Dropzone",
+      category: "Interactive Inputs & Controls",
+      description: "Drag-and-drop file selector supporting native picker, live file queue, and item removal.",
+      component: <FileUploadDropzone />,
+      codeSnippet: `import { useRef, useState } from "react";
+import { FileUp } from "lucide-react";
+
+export function FileUploadDropzone() {
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [files, setFiles] = useState<string[]>(["architecture-spec.pdf"]);
+  return (
+    <div className="w-full max-w-xs space-y-2 rounded-xl border border-neutral-800 bg-neutral-950 p-3 font-mono text-xs text-white">
+      <input ref={inputRef} type="file" multiple className="hidden" onChange={(e) => setFiles(Array.from(e.target.files ?? []).map((f) => f.name))} />
+      <button onClick={() => inputRef.current?.click()} className="flex w-full flex-col items-center gap-1 rounded-lg border border-dashed border-neutral-700 bg-black py-4 text-neutral-400 hover:border-white"><FileUp className="h-4 w-4" /><span>Drop or browse files</span></button>
+      {files.map((name) => <div key={name} className="rounded border border-neutral-800 px-2.5 py-1 text-[10px]">{name}</div>)}
+    </div>
+  );
+}`,
+    },
+    {
+      id: "contextual-action-drawer",
+      name: "Hold-to-Delete Batch Bar",
+      category: "Interactive Inputs & Controls",
+      description: "Multi-selection contextual toolbar featuring clip-path hold-to-delete confirmation physics.",
+      component: <ContextualActionDrawer />,
+      codeSnippet: `import { useRef, useState } from "react";
+import { Trash2 } from "lucide-react";
+
+export function ContextualActionDrawer() {
+  const [holding, setHolding] = useState(false);
+  const [deleted, setDeleted] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  return (
+    <button
+      onPointerDown={() => { setHolding(true); timer.current = setTimeout(() => { setHolding(false); setDeleted(true); }, 900); }}
+      onPointerUp={() => { setHolding(false); if (timer.current) clearTimeout(timer.current); }}
+      className="relative inline-flex items-center gap-1.5 overflow-hidden rounded-lg border border-neutral-700 bg-black px-4 py-2 font-mono text-xs text-white"
+    >
+      <span style={{ clipPath: holding ? "inset(0 0% 0 0)" : "inset(0 100% 0 0)", transition: holding ? "clip-path 900ms linear" : "clip-path 180ms ease-out" }} className="absolute inset-0 bg-white/20" />
+      <Trash2 className="relative z-10 h-3.5 w-3.5" /><span className="relative z-10">{deleted ? "Deleted" : "Hold to Delete"}</span>
+    </button>
+  );
+}`,
+    },
+    {
+      id: "before-after-compare-slider",
+      name: "Clip-Path Compare Slider",
+      category: "Kinetic Motion & Physics",
+      description: "Hardware-accelerated clip-path surface comparator with keyboard and pointer scrubbing.",
+      component: <BeforeAfterCompareSlider />,
+      codeSnippet: `import { useState } from "react";
+
+export function BeforeAfterCompareSlider() {
+  const [pos, setPos] = useState(50);
+  return (
+    <div className="w-full max-w-xs space-y-2">
+      <div className="relative h-28 overflow-hidden rounded-xl border border-neutral-800 font-mono text-xs">
+        <div className="absolute inset-0 bg-neutral-950 p-3 text-white">DARK SURFACE</div>
+        <div style={{ clipPath: \`inset(0 \${100 - pos}% 0 0)\` }} className="absolute inset-0 bg-neutral-100 p-3 text-black">LIGHT SURFACE</div>
+      </div>
+      <input type="range" min={5} max={95} value={pos} onChange={(e) => setPos(Number(e.target.value))} className="w-full accent-white" />
+    </div>
+  );
+}`,
+    },
+    {
+      id: "spotlight-metric-bento",
+      name: "Spotlight Metric Bento",
+      category: "Structural Containers & Surfaces",
+      description: "Cursor-tracked radial spotlight surface container with live pointer coordinates and KPI cells.",
+      component: <SpotlightMetricBento />,
+      codeSnippet: `import { useRef, useState } from "react";
+
+export function SpotlightMetricBento() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [pos, setPos] = useState({ x: 120, y: 50 });
+  return (
+    <div ref={ref} onMouseMove={(e) => { const r = ref.current?.getBoundingClientRect(); if (r) setPos({ x: e.clientX - r.left, y: e.clientY - r.top }); }} className="relative w-full max-w-xs overflow-hidden rounded-xl border border-neutral-800 bg-neutral-950 p-4 font-mono text-white">
+      <div style={{ background: \`radial-gradient(160px circle at \${pos.x}px \${pos.y}px, rgba(255,255,255,0.12), transparent 70%)\` }} className="pointer-events-none absolute inset-0" />
+      <p className="relative z-10 text-base font-bold">24ms P99 · 99.98%</p>
+    </div>
+  );
+}`,
+    },
   ];
 
   const filteredComponents = uikitComponents.filter((item) => {
@@ -1654,7 +2063,7 @@ export function VinylDiscPlayer() {
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
               <span className="rounded border border-neutral-200 bg-neutral-100 px-2 py-0.5 font-mono text-[9px] uppercase text-neutral-700 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-300 sm:text-[10px]">
-                v5.3.2 Enterprise Edition
+                v5.4.0 Enterprise Edition
               </span>
               <span className="flex items-center gap-1 font-mono text-[9px] text-emerald-700 dark:text-emerald-400 sm:text-[10px]">
                 <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-600 dark:bg-emerald-400" /> {uikitComponents.length} Components Verified
@@ -1664,7 +2073,7 @@ export function VinylDiscPlayer() {
               Nawfal UI Kit
             </h1>
             <p className="mt-1 text-[11px] text-neutral-600 dark:text-neutral-400 max-w-xl sm:text-xs">
-              Source-owned monochrome component collection with interactive AI workflows, audio interfaces, telemetry layouts, and copyable TSX/JSX/Vue/HTML code.
+              Source-owned monochrome component library covering enterprise SaaS tables, AI agent traces, auth vaults, motion primitives, and copyable TSX/JSX/Vue/HTML code.
             </p>
           </div>
 

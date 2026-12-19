@@ -191,7 +191,7 @@ export function CommunitySection() {
     stars: "1",
     forks: "0",
     openSource: "MIT License",
-    components: "56 Components",
+    components: "72 Components",
   });
 
   const GITHUB_COMPONENTS_URL = "https://github.com/xFalzz/nawfal-ui";
@@ -206,7 +206,7 @@ export function CommunitySection() {
             stars: data.stargazers_count.toString(),
             forks: data.forks_count ? data.forks_count.toString() : "0",
             openSource: data.license?.spdx_id ? `${data.license.spdx_id} License` : "MIT License",
-            components: "56 Components",
+            components: "72 Components",
           });
         }
       })
@@ -402,13 +402,13 @@ export function CommunitySection() {
         <div>
           <div className="flex items-center gap-2 font-mono text-xs text-neutral-500 dark:text-neutral-400">
             <Github className="h-4 w-4 text-neutral-700 dark:text-neutral-300" />
-            <span>Open Source Ecosystem • v5.3.2 • MIT License</span>
+            <span>Open Source Ecosystem • v5.4.0 • MIT License</span>
           </div>
           <h2 className="mt-1 text-xl font-bold tracking-tight text-neutral-900 dark:text-white">
             Nawfal UI Community Hub
           </h2>
           <p className="mt-1 text-xs text-neutral-600 dark:text-neutral-400 max-w-xl">
-            Browse real GitHub metrics, release history, and public developer notes for Nawfal UI&apos;s 56 source-owned components.
+            Browse real GitHub metrics, release history, and public developer notes for Nawfal UI&apos;s 72 source-owned components.
           </p>
         </div>
 

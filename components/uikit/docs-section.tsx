@@ -30,24 +30,24 @@ export function DocsSection() {
   ];
 
   const typographyTokens = [
-    { name: "Display XL", class: "text-3xl font-extrabold tracking-tight", sample: "Nawfal UI Kit v5.3" },
+    { name: "Display XL", class: "text-3xl font-extrabold tracking-tight", sample: "Nawfal UI Kit v5.4" },
     { name: "Heading", class: "text-xl font-bold tracking-tight", sample: "Enterprise Component Architecture" },
     { name: "Subheading", class: "text-xs font-semibold uppercase tracking-wider", sample: "DESIGN SYSTEM SPECIFICATIONS" },
     { name: "Body", class: "text-xs leading-relaxed", sample: "High-contrast monochromatic component primitives engineered for Next.js 14 and React 18." },
-    { name: "Caption Mono", class: "font-mono text-[10px] font-medium", sample: "npx nawfal-ui@latest init · 56 components · MIT License" },
+    { name: "Caption Mono", class: "font-mono text-[10px] font-medium", sample: "npx nawfal-ui@latest init · 72 components · MIT License" },
   ];
 
   const cliCommands = [
     { cmd: "npx nawfal-ui@latest init", desc: "Initialize project configuration (nawfal-ui.json), create components/uikit/ directory, and generate helper utilities." },
     { cmd: "npx nawfal-ui@latest add ai-reasoning-accordion", desc: "Download and install a specific standalone TSX component directly into your codebase." },
-    { cmd: "npx nawfal-ui@latest list", desc: "Display all 56 available enterprise components categorized by AI, Audio, Motion, and Telemetry." },
+    { cmd: "npx nawfal-ui@latest list", desc: "Display all 72 available enterprise components categorized by Data, AI, Security, Audio, Motion, and Telemetry." },
     { cmd: "npx nawfal-ui@latest diff", desc: "Compare local component modifications with upstream Nawfal UI releases." },
     { cmd: "npx nawfal-ui@latest help", desc: "Show full CLI command reference and usage options." },
   ];
 
   const simulatedTerminalOutputs: Record<string, string> = {
     "npx nawfal-ui@latest init": `==================================================
- NAWFAL UI KIT CLI - v5.3.2
+ NAWFAL UI KIT CLI - v5.4.0
 ==================================================
 [1/3] Initializing Nawfal UI Kit configuration...
   ✓ Created nawfal-ui.json configuration
@@ -61,7 +61,7 @@ export function DocsSection() {
 Run 'npx nawfal-ui add <component>' to install components.`,
 
     "npx nawfal-ui@latest add ai-reasoning-accordion": `==================================================
- NAWFAL UI KIT CLI - v5.3.2
+ NAWFAL UI KIT CLI - v5.4.0
 ==================================================
 [+] Installing component: ai-reasoning-accordion...
   ✓ Downloaded standalone TSX source
@@ -72,42 +72,42 @@ Success. Import via:
 import { AIReasoningAccordion } from "@/components/uikit/ai-reasoning-accordion";`,
 
     "npx nawfal-ui@latest list": `==================================================
- 📦 Available Enterprise Components (56 Total):
+ Available Enterprise Components (72 Total):
 ==================================================
-  • ai-reasoning-accordion
-  • voice-orb-visualizer
-  • spotlight-bento-grid
-  • border-beam-card
-  • macos-floating-dock
-  • server-latency-matrix
-  • git-commit-flow-graph
-  • vinyl-disc-player
-  • ai-neural-voice-spectrum
-  • ai-prompt-token-calculator
-  • quantum-particle-matrix
-  • cyber-parallax-hud-card
-  ... and 44 more primitives.`,
+  • interactive-data-table
+  • kanban-task-card
+  • billing-usage-meter
+  • api-key-vault-manager
+  • webhook-event-inspector
+  • model-routing-matrix
+  • rag-citation-viewer
+  • agent-tool-call-trace
+  • sparkline-kpi-deck
+  • feature-flag-matrix
+  • before-after-compare-slider
+  • contextual-action-drawer
+  ... and 60 more verified primitives.`,
 
     "npx nawfal-ui@latest diff": `==================================================
- 🔍 Nawfal UI Local Source Diff Checker
+ Nawfal UI Local Source Diff Checker
 ==================================================
-  • components/uikit/ai-reasoning-accordion.tsx: Up to date (v5.3.2)
-  • components/uikit/custom-components.tsx: Custom local edits detected (100% owned)
+  • components/uikit/ai-reasoning-accordion.tsx: Up to date (v5.4.0)
+  • components/uikit/enterprise-components.tsx: Custom local edits detected (100% owned)
 No upstream breaking conflicts found.`,
 
     "npx nawfal-ui@latest help": `==================================================
- 📖 Nawfal UI CLI Command Reference
+ Nawfal UI CLI Command Reference
 ==================================================
 Usage:
   npx nawfal-ui@latest init         Initialize Nawfal UI in project
   npx nawfal-ui@latest add <name>   Install component source file
-  npx nawfal-ui@latest list         List all 56 components
+  npx nawfal-ui@latest list         List all 72 components
   npx nawfal-ui@latest help         Show CLI help menu`,
   };
 
   const configSnippet = `{
   "$schema": "https://nawfal.site/schema.json",
-  "version": "5.3.2",
+  "version": "5.4.0",
   "style": "monochrome-enterprise",
   "rsc": true,
   "tsx": true,
@@ -164,7 +164,7 @@ export const springPresets = {
               <BookOpen aria-hidden="true" className="h-3.5 w-3.5 text-neutral-700 dark:text-neutral-300" />
               <span>TECHNICAL DOCUMENTATION</span>
               <span className="rounded border border-neutral-200 bg-neutral-100 px-2 py-0.5 text-neutral-700 dark:border-neutral-800 dark:bg-black dark:text-neutral-300 font-semibold">
-                v5.3.2 SPEC
+                v5.4.0 SPEC
               </span>
             </div>
             <h2 className="mt-1.5 text-2xl font-extrabold tracking-tight text-neutral-900 dark:text-white">
@@ -249,10 +249,11 @@ export const springPresets = {
 ├── lib/
 │   └── utils.ts              # cn() class merger helper (clsx + tailwind-merge)
 └── components/
-    └── uikit/                # 48 Standalone TSX Source Components
+    └── uikit/                # 72 Standalone Multi-Framework Source Components
+        ├── enterprise-components.tsx
+        ├── expert-studio-components.tsx
         ├── ai-neural-voice-spectrum.tsx
         ├── quantum-particle-matrix.tsx
-        ├── cyber-parallax-hud-card.tsx
         └── custom-components.tsx`}</code>
               </pre>
             </div>

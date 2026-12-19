@@ -171,7 +171,7 @@ export const KNOWLEDGE_BASE = {
       name: "Nawfal UI Kit & Enterprise CLI",
       type: "Open Source Component Library & CLI Engine",
       stack: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "Node CLI"],
-      description: "Enterprise UI component registry and copy-paste CLI engine (npx nawfal-ui@latest) featuring 56+ interactive components, live playground, and Tailwind design studio.",
+      description: "Enterprise UI component registry and copy-paste CLI engine (npx nawfal-ui@latest) featuring 72 interactive monochrome components, 25 production templates, 8 developer tools, and live Design Studio.",
       url: "https://nawfal.site/components",
       github: "https://github.com/xFalzz/nawfal-ui"
     },

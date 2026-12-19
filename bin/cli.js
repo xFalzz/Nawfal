@@ -15,7 +15,7 @@ const args = process.argv.slice(2);
 const command = args[0] || "init";
 
 console.log("\x1b[36m%s\x1b[0m", "==================================================");
-console.log("\x1b[1m\x1b[35m%s\x1b[0m", " NAWFAL UI KIT CLI - v5.3.2");
+console.log("\x1b[1m\x1b[35m%s\x1b[0m", " NAWFAL UI KIT CLI - v5.4.0");
 console.log("\x1b[36m%s\x1b[0m", "==================================================");
 
 if (command === "help" || command === "--help" || command === "-h") {
@@ -23,7 +23,7 @@ if (command === "help" || command === "--help" || command === "-h") {
 Usage:
   npx nawfal-ui@latest init         Initialize Nawfal UI Kit in current directory
   npx nawfal-ui@latest add <name>   Add specific UI Kit component
-  npx nawfal-ui@latest list         List all 56+ available components
+  npx nawfal-ui@latest list         List all 72 available components
   npx nawfal-ui@latest help         Show CLI help menu
 
 Language & Framework Options:
@@ -40,8 +40,13 @@ General Options:
 }
 
 if (command === "list") {
-  console.log("\n\x1b[33m📦 Available Enterprise Components (56 Total):\x1b[0m\n");
+  console.log("\n\x1b[33mAvailable Enterprise Components (72 Total):\x1b[0m\n");
   const componentsList = [
+    "interactive-data-table", "kanban-task-card", "billing-usage-meter", "sparkline-kpi-deck",
+    "api-key-vault-manager", "webhook-event-inspector", "feature-flag-matrix",
+    "model-routing-matrix", "rag-citation-viewer", "agent-tool-call-trace",
+    "date-range-preset-picker", "multi-tag-combobox", "file-upload-dropzone",
+    "contextual-action-drawer", "before-after-compare-slider", "spotlight-metric-bento",
     "ai-reasoning-accordion", "voice-orb-visualizer", "spotlight-bento-grid", "border-beam-card",
     "macos-floating-dock", "server-latency-matrix", "git-commit-flow-graph", "vinyl-disc-player",
     "ai-neural-voice-spectrum", "ai-prompt-token-calculator", "quantum-particle-matrix",
@@ -51,6 +56,7 @@ if (command === "list") {
     "particle-mesh-node", "terminal-code-window", "glass-input", "radar-sweep-badge"
   ];
   componentsList.forEach((c) => console.log(`  • \x1b[32m${c}\x1b[0m`));
+  console.log("  ... plus 32 additional primitives at https://nawfal.site/components");
   console.log("\nRun \x1b[36mnpx nawfal-ui add <component-name> [--js|--ts|--vue|--html]\x1b[0m to install.\n");
   process.exit(0);
 }
@@ -64,7 +70,7 @@ if (command === "init") {
 
   const defaultConfig = {
     $schema: "https://nawfal.site/schema.json",
-    version: "5.3.1",
+    version: "5.4.0",
     style: "monochrome-enterprise",
     language: isJs ? "javascript" : "typescript",
     tsx: !isJs,

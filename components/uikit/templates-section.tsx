@@ -41,6 +41,24 @@ import {
   VinylDiscPlayer,
 } from "@/components/uikit/advanced-components";
 
+// ─── Enterprise & Expert Studio Imports (v5.4.0) ─────────────────────────────
+import {
+  InteractiveDataTable,
+  KanbanTaskCard,
+  BillingUsageMeter,
+  ApiKeyVaultManager,
+  WebhookEventInspector,
+  DateRangePresetPicker,
+  MultiTagCombobox,
+} from "@/components/uikit/enterprise-components";
+import {
+  ModelRoutingMatrix,
+  RagCitationViewer,
+  AgentToolCallTrace,
+  SparklineKpiDeck,
+  FeatureFlagMatrix,
+} from "@/components/uikit/expert-studio-components";
+
 // ─── Category & Filter Config ─────────────────────────────────────────────────
 type Category = "All" | "AI & Intelligence" | "Media & Audio" | "DevOps & Systems" | "Auth & Security" | "Data & Analytics" | "Developer Tools" | "UI Controls";
 
@@ -931,6 +949,134 @@ export function AudiophileVinylDockDeck() {
     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
       <VinylDiscPlayer />
       <MacOSFloatingDock />
+    </div>
+  );
+}`
+    },
+    // ─── v5.4.0 Expert Production Templates ───────────────────────────────────
+    {
+      id: "ai-agent-rag-console",
+      title: "AI Agent Trace & Grounded RAG Console",
+      category: "AI & Intelligence" as Category,
+      difficulty: "Advanced",
+      components: ["ModelRoutingMatrix", "RagCitationViewer", "AgentToolCallTrace"],
+      description: "Full AI observability workspace combining model routing, inline grounded citations, and tool execution waterfall.",
+      preview: (
+        <div className="flex w-full flex-col gap-3 rounded-xl border border-neutral-800 bg-black p-4 text-white">
+          <div className="flex items-center justify-between border-b border-neutral-800 pb-2 font-mono text-[10px] uppercase text-neutral-400">
+            <span>AI Observability Console</span>
+            <span className="text-emerald-400">Grounded</span>
+          </div>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <RagCitationViewer />
+            <AgentToolCallTrace />
+          </div>
+        </div>
+      ),
+      code: `import { RagCitationViewer, AgentToolCallTrace } from "@/components/uikit/expert-studio-components";
+
+export function AIAgentRagConsole() {
+  return (
+    <div className="grid grid-cols-1 gap-4 rounded-xl border border-neutral-800 bg-black p-4 sm:grid-cols-2">
+      <RagCitationViewer />
+      <AgentToolCallTrace />
+    </div>
+  );
+}`
+    },
+    {
+      id: "saas-billing-rollout-console",
+      title: "SaaS Billing & Feature Rollout Console",
+      category: "Data & Analytics" as Category,
+      difficulty: "Intermediate",
+      components: ["BillingUsageMeter", "SparklineKpiDeck", "FeatureFlagMatrix"],
+      description: "Workspace operations dashboard combining usage quota tracking, interactive SVG KPI sparklines, and feature rollout sliders.",
+      preview: (
+        <div className="flex w-full flex-col gap-3 rounded-xl border border-neutral-800 bg-black p-4 text-white">
+          <div className="flex items-center justify-between border-b border-neutral-800 pb-2 font-mono text-[10px] uppercase text-neutral-400">
+            <span>Workspace Operations</span>
+            <span>Pro Tier</span>
+          </div>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <BillingUsageMeter />
+            <SparklineKpiDeck />
+          </div>
+        </div>
+      ),
+      code: `import { BillingUsageMeter } from "@/components/uikit/enterprise-components";
+import { SparklineKpiDeck } from "@/components/uikit/expert-studio-components";
+
+export function SaaSBillingConsole() {
+  return (
+    <div className="grid grid-cols-1 gap-4 rounded-xl border border-neutral-800 bg-black p-4 sm:grid-cols-2">
+      <BillingUsageMeter />
+      <SparklineKpiDeck />
+    </div>
+  );
+}`
+    },
+    {
+      id: "api-vault-webhook-debugger",
+      title: "API Key Vault & Webhook Debugger",
+      category: "Auth & Security" as Category,
+      difficulty: "Advanced",
+      components: ["ApiKeyVaultManager", "WebhookEventInspector", "FeatureFlagMatrix"],
+      description: "Developer portal security deck pairing rotatable API credentials with real-time webhook event replay.",
+      preview: (
+        <div className="flex w-full flex-col gap-3 rounded-xl border border-neutral-800 bg-black p-4 text-white">
+          <div className="flex items-center justify-between border-b border-neutral-800 pb-2 font-mono text-[10px] uppercase text-neutral-400">
+            <span>Developer Security Portal</span>
+            <span>TLS 1.3</span>
+          </div>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <ApiKeyVaultManager />
+            <WebhookEventInspector />
+          </div>
+        </div>
+      ),
+      code: `import { ApiKeyVaultManager, WebhookEventInspector } from "@/components/uikit/enterprise-components";
+
+export function DeveloperSecurityPortal() {
+  return (
+    <div className="grid grid-cols-1 gap-4 rounded-xl border border-neutral-800 bg-black p-4 sm:grid-cols-2">
+      <ApiKeyVaultManager />
+      <WebhookEventInspector />
+    </div>
+  );
+}`
+    },
+    {
+      id: "ops-data-filter-workbench",
+      title: "Operations Table & Filter Workbench",
+      category: "Developer Tools" as Category,
+      difficulty: "Intermediate",
+      components: ["InteractiveDataTable", "DateRangePresetPicker", "MultiTagCombobox", "KanbanTaskCard"],
+      description: "Complete operations panel featuring sortable service telemetry, date range presets, and multi-tag filtering.",
+      preview: (
+        <div className="flex w-full flex-col gap-3 rounded-xl border border-neutral-800 bg-black p-4 text-white">
+          <div className="flex items-center justify-between border-b border-neutral-800 pb-2 font-mono text-[10px] uppercase text-neutral-400">
+            <span>Service Operations Grid</span>
+            <span>Live Filter</span>
+          </div>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <InteractiveDataTable />
+            <div className="flex flex-col gap-3">
+              <DateRangePresetPicker />
+              <MultiTagCombobox />
+            </div>
+          </div>
+        </div>
+      ),
+      code: `import { InteractiveDataTable, DateRangePresetPicker, MultiTagCombobox } from "@/components/uikit/enterprise-components";
+
+export function OpsWorkbench() {
+  return (
+    <div className="grid grid-cols-1 gap-4 rounded-xl border border-neutral-800 bg-black p-4 sm:grid-cols-2">
+      <InteractiveDataTable />
+      <div className="flex flex-col gap-3">
+        <DateRangePresetPicker />
+        <MultiTagCombobox />
+      </div>
     </div>
   );
 }`
