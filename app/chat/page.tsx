@@ -1,18 +1,18 @@
+import ProfileHeader from "@/components/macro/profile-header";
 import Chat from "@/components/doc/chat/chat";
 import SubLinks from "@/components/macro/sub-links";
-import { KineticLineReveal } from "@/components/motion/kinetic-scroll";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Chat Room & AI Assistant",
   description:
-    "Real-time chat room and portfolio AI assistant for Nawfal Irfan Ramadhan. Ask about projects, 58 verified certifications, tech stack, and engineering work.",
+    "Real-time chat room and portfolio AI assistant for Nawfal Irfan Ramadhan. Ask about projects, certifications, tech stack, and engineering work.",
   keywords: [
     "Nawfal Irfan Ramadhan",
     "Chat Room",
     "AI Assistant",
     "Nawfal Assistant",
-    "Fullstack Portfolio",
+    "Frontend Portfolio",
     "Real-time Chat",
     "Software Engineer",
   ],
@@ -83,7 +83,7 @@ export default function ChatPage() {
       applicationCategory: "EducationalApplication",
       operatingSystem: "All",
       description:
-        "Digital assistant providing grounded answers about Nawfal Irfan Ramadhan's portfolio, projects, 58 certifications, and skills.",
+        "Digital assistant providing grounded answers about Nawfal Irfan Ramadhan's portfolio, projects, certifications, and skills.",
       author: {
         "@type": "Person",
         name: "Nawfal Irfan Ramadhan",
@@ -92,31 +92,25 @@ export default function ChatPage() {
   ];
 
   return (
-    <section className="flex h-full w-full flex-col bg-background text-foreground">
+    <section className="flex h-full w-full flex-col pt-4 md:grow md:pt-8 lg:pt-12">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+      <ProfileHeader />
 
-      <header className="border-b border-border/80">
-        <div className="pad-x flex flex-col gap-4 py-14 md:py-20">
-          <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
-            Gemini 3.1 Flash Lite · Realtime Chat
-          </p>
-          <h1 className="font-display text-[clamp(2.4rem,5.8vw,4.8rem)] font-semibold leading-[0.98] tracking-[-0.035em] text-foreground">
-            <KineticLineReveal immediate>
-              <span className="block">Chat Room &amp; AI Assistant</span>
-            </KineticLineReveal>
-          </h1>
-          <p className="max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-            Connect with the community or ask Nawfal&apos;s portfolio AI about Kelir, Verdara, Nawfal UI Kit, and 58 verified certifications.
-          </p>
-        </div>
-      </header>
+      <div className="pad-x mb-6">
+        <h1 className="text-balance text-left text-3xl font-semibold leading-[1.1] tracking-tight xs:text-4xl md:w-[60%] lg:text-5xl">
+          Chat Room &amp; AI
+        </h1>
+        <p className="mt-3 text-muted-foreground text-base max-w-lg">
+          Connect with the community in real-time or ask Nawfal&apos;s AI Assistant anything about his latest projects, certifications, and skills.
+        </p>
+      </div>
 
       <SubLinks />
 
-      <div className="pad-x w-full py-8 md:py-12">
+      <div className="pad-x py-6 md:py-8 w-full">
         <div className="w-full">
           <Chat />
         </div>

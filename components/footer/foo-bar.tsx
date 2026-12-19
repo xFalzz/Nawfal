@@ -1,8 +1,6 @@
-"use client";
-
-import { useState } from "react";
+import { ChevronRight } from "lucide-react";
 import Link from "next/link";
-import { ArrowUpRight, Calendar, Check, Copy } from "lucide-react";
+
 import {
   TbBrandDiscord,
   TbBrandGithub,
@@ -10,161 +8,140 @@ import {
   TbBrandLinkedin,
 } from "react-icons/tb";
 
+import {
+  HoverCard,
+  HoverItem,
+  HoverItems,
+  HoverLinks,
+  HoverTitle,
+} from "./hover-card";
+
 import Email from "./email-form";
 import { Command } from "@/components/macro/command-dialog";
-import { openCalMeeting } from "@/lib/cal";
-
-const SOCIAL_LINKS = [
-  {
-    name: "GitHub",
-    href: "https://github.com/xFalzz",
-    icon: TbBrandGithub,
-  },
-  {
-    name: "LinkedIn",
-    href: "https://www.linkedin.com/in/nawfal-irfan/",
-    icon: TbBrandLinkedin,
-  },
-  {
-    name: "Instagram",
-    href: "https://www.instagram.com/nawfaljr__",
-    icon: TbBrandInstagram,
-  },
-  {
-    name: "Discord",
-    href: "https://discord.gg/v6dgnKCpuM",
-    icon: TbBrandDiscord,
-  },
-];
-
-const NAV_LINKS = [
-  { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
-  { label: "Projects", href: "/projects" },
-  { label: "UI Kit", href: "/components" },
-  { label: "Certificates", href: "/certificate" },
-  { label: "Photography", href: "/photography" },
-  { label: "AI Chat", href: "/chat" },
-];
 
 const Footer = () => {
-  const [copied, setCopied] = useState(false);
-
-  const handleCopy = () => {
-    navigator.clipboard?.writeText("nawfalirfan005@gmail.com");
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
-
   return (
-    <footer className="z-40 w-full border-t border-border bg-card/40 text-foreground">
-      <div className="pad-x py-16 md:py-24">
-        <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-12">
-          {/* Left: Calm CTA, Cal.com Meeting & Socials */}
-          <div className="flex flex-col justify-between gap-10 lg:col-span-6">
-            <div className="flex flex-col gap-5">
-              <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
-                Contact
-              </p>
-              <h2 className="font-display text-3xl font-semibold leading-[1.06] tracking-[-0.03em] text-foreground sm:text-5xl">
-                Let&apos;s build something meaningful together.
-              </h2>
-              <p className="max-w-md text-sm leading-relaxed text-muted-foreground sm:text-base">
-                Open for fullstack engineering roles, freelance web products, and creative technical collaborations.
-              </p>
-
-              <div className="flex flex-wrap items-center gap-3 pt-2">
-                <button
-                  type="button"
-                  onClick={() => openCalMeeting()}
-                  className="kinetic-press inline-flex min-h-[46px] items-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:opacity-90"
-                >
-                  <Calendar aria-hidden="true" className="h-4 w-4" />
-                  <span>Book a 20-min Meeting</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={handleCopy}
-                  className="kinetic-press inline-flex min-h-[46px] items-center gap-2 rounded-lg border border-border bg-background px-4 py-2.5 font-mono text-xs text-foreground hover:bg-muted"
-                >
-                  {copied ? (
-                    <>
-                      <Check
-                        aria-hidden="true"
-                        className="h-3.5 w-3.5 text-emerald-500"
-                      />
-                      <span>Copied email</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy aria-hidden="true" className="h-3.5 w-3.5 text-muted-foreground" />
-                      <span>nawfalirfan005@gmail.com</span>
-                    </>
-                  )}
-                </button>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2.5">
-              {SOCIAL_LINKS.map((social) => {
-                const Icon = social.icon;
-                return (
-                  <Link
-                    key={social.name}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="kinetic-press inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-border bg-background px-3.5 py-2 text-xs font-medium text-muted-foreground hover:border-foreground/25 hover:text-foreground"
-                  >
-                    <Icon aria-hidden="true" className="h-4 w-4" />
-                    <span>{social.name}</span>
-                    <ArrowUpRight aria-hidden="true" className="h-3 w-3 opacity-60" />
-                  </Link>
-                );
-              })}
-            </div>
+    <footer className="z-40 flex h-fit w-full flex-col bg-background text-foreground">
+      <div className="grid grid-cols-2 border-t sm:grid-cols-5 lg:grid-cols-6 xl:grid-cols-8">
+        {/* Footer */}
+        <div className="col-span-2 flex items-center justify-center border-b px-4 py-3 sm:col-span-1 md:border-r lg:col-span-2 lg:border-b-0 lg:py-4 xl:col-span-4">
+          <p className="text-center text-sm font-semibold uppercase text-foreground">
+            Follow me
+          </p>
+          <div className="relative mx-4 flex h-[2px] w-full max-w-12 items-center rounded-full bg-foreground xs:max-w-14 sm:max-w-16 md:max-w-32">
+            <ChevronRight aria-hidden="true" className="absolute right-0 h-auto w-6 translate-x-2 text-foreground" />
           </div>
+          <p className="text-center text-sm font-semibold uppercase text-foreground">
+            Here
+          </p>
+        </div>
 
-          {/* Right: Direct Message Form */}
-          <div className="flex flex-col justify-center rounded-2xl border border-border bg-card p-6 sm:p-8 lg:col-span-6">
-            <h3 className="mb-5 font-display text-lg font-semibold text-foreground">
-              Send a direct message
-            </h3>
-            <Email />
-          </div>
+        {/* Social Icons */}
+        <Link
+          href="https://www.instagram.com/nawfaljr__"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Instagram (@nawfaljr__)"
+          className="anim group col-span-1 flex min-h-[52px] w-full items-center justify-center py-4 hover:bg-primary sm:aspect-video sm:py-8"
+        >
+          <TbBrandInstagram aria-hidden="true" className="anim h-5 w-5 md:w-6 md:h-6 text-foreground group-hover:scale-110 group-hover:text-primary-foreground" />
+        </Link>
+        <Link
+          href="https://github.com/xFalzz"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub (xFalzz)"
+          className="anim group col-span-1 flex min-h-[52px] w-full items-center justify-center py-4 hover:bg-primary sm:aspect-video sm:py-8"
+        >
+          <TbBrandGithub aria-hidden="true" className="anim h-5 w-5 md:w-6 md:h-6 text-foreground group-hover:scale-110 group-hover:text-primary-foreground" />
+        </Link>
+        <Link
+          href="https://www.linkedin.com/in/nawfal-irfan/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="LinkedIn (Nawfal Irfan Ramadhan)"
+          className="anim group col-span-1 flex min-h-[52px] w-full items-center justify-center py-4 hover:bg-primary sm:aspect-video sm:py-8"
+        >
+          <TbBrandLinkedin aria-hidden="true" className="anim h-5 w-5 md:w-6 md:h-6 text-foreground group-hover:scale-110 group-hover:text-primary-foreground" />
+        </Link>
+        <Link
+          href="https://discord.gg/v6dgnKCpuM"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Discord Community"
+          className="anim group col-span-1 flex min-h-[52px] w-full items-center justify-center py-4 hover:bg-primary sm:aspect-video sm:py-8"
+        >
+          <TbBrandDiscord aria-hidden="true" className="anim h-5 w-5 md:w-6 md:h-6 text-foreground group-hover:scale-110 group-hover:text-primary-foreground" />
+        </Link>
+      </div>
+
+      {/* Footer */}
+      <div className="grid h-fit grow grid-cols-1 grid-rows-2 border-t md:grid-cols-2">
+        <div className="grid h-full grid-cols-1 grid-rows-3 border-t md:row-span-2 md:border-r md:border-t-0">
+          <HoverCard className="border-b">
+            <HoverTitle>Nav</HoverTitle>
+            <HoverItem header="Nav">
+              <HoverLinks href="/">Home</HoverLinks>
+              <HoverLinks href="/about">About</HoverLinks>
+              <HoverLinks href="/projects">Projects</HoverLinks>
+              <HoverLinks href="/components">Components</HoverLinks>
+              <HoverLinks href="/certificate">Certificates</HoverLinks>
+              <HoverLinks href="/photography">Photography</HoverLinks>
+            </HoverItem>
+          </HoverCard>
+          <HoverCard className="border-b">
+            <HoverTitle>Soc</HoverTitle>
+            <HoverItem header="Soc">
+              <HoverLinks href="https://github.com/xFalzz" target="_blank">
+                GitHub
+              </HoverLinks>
+              <HoverLinks
+                href="https://www.linkedin.com/in/nawfal-irfan/"
+                target="_blank"
+              >
+                LinkedIn
+              </HoverLinks>
+              <HoverLinks
+                href="https://www.instagram.com/nawfaljr__"
+                target="_blank"
+              >
+                Instagram
+              </HoverLinks>
+              <HoverLinks
+                href="https://discord.gg/v6dgnKCpuM"
+                target="_blank"
+              >
+                Discord
+              </HoverLinks>
+            </HoverItem>
+          </HoverCard>
+          <HoverCard>
+            <HoverTitle>Kbd</HoverTitle>
+            <HoverItem header="Kbd">
+              <HoverItems>
+                <Command />
+              </HoverItems>
+            </HoverItem>
+          </HoverCard>
+        </div>
+
+        <div className="row-start-1 mx-auto flex h-full w-full flex-col justify-center px-4 py-6 md:row-span-2 md:px-8 lg:px-16 xl:px-24">
+          <p className="anim w-full text-left text-sm font-medium uppercase text-muted-foreground">
+            Contact Me
+          </p>
+          <p className="anim mb-8 mt-4 w-full max-w-sm text-balance text-left text-base font-medium text-foreground md:max-w-xs">
+            Have a project or role to discuss? Send a direct message below.
+          </p>
+          <Email />
         </div>
       </div>
 
-      {/* Clean Bottom Rail */}
-      <div className="border-t border-border">
-        <div className="pad-x flex flex-col gap-6 py-7 lg:flex-row lg:items-center lg:justify-between">
-          <nav
-            aria-label="Footer navigation"
-            className="flex flex-wrap items-center gap-x-5 gap-y-2"
-          >
-            {NAV_LINKS.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="text-xs text-muted-foreground transition-colors hover:text-foreground"
-              >
-                {item.label}
-              </Link>
-            ))}
-          </nav>
-
-          <div className="flex flex-wrap items-center gap-4">
-            <Command />
-          </div>
-        </div>
-
-        <div className="pad-x flex flex-col items-center justify-between gap-2 border-t border-border/70 py-5 text-xs text-muted-foreground sm:flex-row">
-          <span>© {new Date().getFullYear()} Nawfal Irfan Ramadhan</span>
-          <span>Yogyakarta, Indonesia</span>
-        </div>
+      <div className="flex items-center justify-center border-y px-4 py-8">
+        <code className="text-center text-xs text-muted-foreground md:text-sm">
+          © Nawfal {new Date().getFullYear()} | All rights reserved.
+        </code>
       </div>
     </footer>
   );
 };
-
 export default Footer;

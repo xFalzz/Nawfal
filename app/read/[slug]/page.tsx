@@ -55,19 +55,19 @@ export default async function Page({ params }: { params: { slug: string } }) {
       switch (child.type) {
         case "heading-one":
           return (
-            <h1 className="pb-6 font-display text-4xl font-bold uppercase tracking-[-0.03em]" key={index}>
+            <h1 className="pb-6 text-4xl font-bold" key={index}>
               {child.children[0].text}
             </h1>
           );
         case "heading-two":
           return (
-            <h2 className="py-4 font-display text-2xl font-bold tracking-tight" key={index}>
+            <h2 className="py-4 text-2xl font-semibold" key={index}>
               {child.children[0].text}
             </h2>
           );
         case "heading-three":
           return (
-            <h3 className="py-3 font-display text-xl font-semibold tracking-tight" key={index}>
+            <h3 className="py-3 text-xl font-semibold" key={index}>
               {child.children[0].text}
             </h3>
           );
@@ -177,8 +177,8 @@ export default async function Page({ params }: { params: { slug: string } }) {
   };
 
   return (
-    <section className="flex flex-col items-center py-8 md:py-14">
-      <h1 className="mb-6 w-full max-w-2xl px-5 font-display text-3xl font-bold uppercase leading-[1.02] tracking-[-0.035em] md:mb-10 md:text-5xl">
+    <section className="flex flex-col items-center py-6 md:py-12">
+      <h1 className="mb-6 w-full max-w-xl px-5 text-3xl font-bold md:mb-12 md:text-4xl lg:text-5xl lg:leading-normal">
         {detail?.title}
       </h1>
       {detail ? (

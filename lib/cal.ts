@@ -6,8 +6,7 @@ export const CAL_FALLBACK_URL = `https://cal.com/${CAL_LINK}`;
 
 /**
  * Programmatically initializes and opens the Cal.com booking modal.
- * Works reliably from any button or dynamically mounted dialog, with automatic
- * fallback to opening Cal.com in a new tab if embed scripts are blocked.
+ * Falls back to opening Cal.com in a new tab if embed scripts are blocked.
  */
 export async function openCalMeeting(): Promise<void> {
   if (typeof window === "undefined") return;

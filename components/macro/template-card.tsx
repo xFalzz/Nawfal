@@ -1,20 +1,26 @@
-import { ArrowUpRight, Code2, Lock } from "lucide-react";
+import { SiVercel } from "react-icons/si";
+import { FiLock } from "react-icons/fi";
+
+// Assets
 import Image, { StaticImageData } from "next/image";
 import Link from "next/link";
 
-export interface TemplateCardProps {
-  name: string;
-  url: string;
-  image: StaticImageData | string;
-  type: string;
-  stack: string[];
-  price: string;
-  category: string;
-  caseStudySlug?: string;
-  repoUrl?: string;
-  featured?: boolean;
-  indexNumber?: string;
-}
+const TemplateStack = ({ stack }: { stack: string[] }) => {
+  return (
+    <div className="anim absolute -top-full left-0 z-10 flex w-full items-center justify-around border-b bg-popover px-2 group-hover:top-0 sm:px-3">
+      {stack.map((item, index) => (
+        <div className="flex w-full items-center justify-around" key={index}>
+          <code className="py-2.5 text-[10px] leading-none text-foreground sm:py-3 sm:text-xs">
+            {item}
+          </code>
+          {index !== stack.length - 1 && (
+            <div className="h-auto w-[1px] self-stretch bg-border" />
+          )}
+        </div>
+      ))}
+    </div>
+  );
+};
 
 const TemplateCard = ({
   name,
@@ -24,143 +30,78 @@ const TemplateCard = ({
   stack,
   price,
   category,
-  caseStudySlug,
-  repoUrl,
-  featured = false,
-  indexNumber,
-}: TemplateCardProps) => {
-  const isStaticImage =
-    typeof image === "object" && image !== null && "src" in image;
-  const primaryHref = caseStudySlug ? `/projects/${caseStudySlug}` : url || "#";
-  const primaryExternal = !caseStudySlug && Boolean(url && url !== "#");
-
-  const mediaNode = isStaticImage ? (
-    <Image
-      src={image as StaticImageData}
-      alt={name}
-      placeholder="blur"
-      sizes={
-        featured
-          ? "(max-width: 768px) 100vw, 50vw"
-          : "(max-width: 768px) 100vw, 33vw"
-      }
-      className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-    />
-  ) : (
-    <Image
-      src={image as string}
-      alt={name}
-      fill
-      sizes="(max-width: 768px) 100vw, 33vw"
-      className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-    />
-  );
+}: {
+  name: string;
+  url: string;
+  image: StaticImageData | string;
+  type: string;
+  stack: string[];
+  price: string;
+  category: string;
+}) => {
+  const isStaticImage = typeof image === "object" && image !== null && "src" in image;
 
   return (
-    <article className="kinetic-card-lift group flex h-full w-full flex-col overflow-hidden rounded-xl border border-border bg-card hover:border-foreground/30">
-      {primaryExternal ? (
-        <a
-          href={primaryHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`Open ${name}`}
-          className="relative block aspect-[16/10] w-full overflow-hidden border-b border-border bg-muted"
-        >
-          {mediaNode}
-        </a>
-      ) : (
-        <Link
-          href={primaryHref}
-          aria-label={`Read ${name} case study`}
-          className="relative block aspect-[16/10] w-full overflow-hidden border-b border-border bg-muted"
-        >
-          {mediaNode}
-        </Link>
-      )}
-
-      <div className="flex flex-1 flex-col justify-between gap-4 p-5">
-        <div className="flex flex-col gap-2">
-          <div className="flex items-center justify-between gap-2 font-mono text-[11px] text-muted-foreground">
-            <span className="truncate">
-              {indexNumber ? `${indexNumber} · ` : ""}
-              {category}
-            </span>
-            <span className="inline-flex shrink-0 items-center gap-1 rounded-md border border-border bg-background px-2 py-0.5 text-[10px] text-foreground">
-              {price === "Locked" && (
-                <Lock aria-hidden="true" className="h-2.5 w-2.5" />
-              )}
-              {price}
-            </span>
-          </div>
-
-          <h2
-            className={`font-display font-semibold tracking-[-0.02em] text-foreground ${
-              featured
-                ? "text-2xl leading-tight sm:text-3xl"
-                : "text-lg leading-snug"
-            }`}
-          >
-            {name}
-          </h2>
-
-          <p className="text-xs leading-relaxed text-muted-foreground">{type}</p>
+    <Link
+      href={url || "#"}
+      target={url && url !== "#" ? "_blank" : "_self"}
+      className="anim group relative flex h-fit w-full cursor-pointer flex-col overflow-hidden rounded border bg-popover pt-2.5"
+    >
+      <div className="absolute right-0 top-0 h-fit rounded-bl-lg rounded-tr bg-accent px-2 py-0.5 z-10">
+        <code className="text-[10px] font-medium leading-none text-accent-foreground sm:text-xs">
+          {category}
+        </code>
+      </div>
+      <div className="flex w-full items-center gap-x-2 overflow-hidden border-b px-3 pb-3">
+        <div className="flex aspect-square h-8 w-8 items-center justify-center rounded-full border p-1.5 shrink-0">
+          <SiVercel className="h-full w-full text-foreground" />
         </div>
-
-        <div className="flex flex-col gap-3">
-          <div className="flex flex-wrap gap-1.5">
-            {stack.map((item) => (
-              <span
-                key={item}
-                className="rounded border border-border bg-background px-2 py-0.5 font-mono text-[10px] text-muted-foreground"
-              >
-                {item}
-              </span>
-            ))}
+        <div className="flex w-full cursor-pointer flex-col gap-y-1 min-w-0">
+          <div className="flex w-full items-center justify-between gap-x-2">
+            <h1 className="text-sm font-medium leading-none text-foreground truncate">
+              {name}
+            </h1>
           </div>
-
-          <div className="flex flex-wrap items-center gap-2 border-t border-border pt-3">
-            {caseStudySlug && (
-              <Link
-                href={`/projects/${caseStudySlug}`}
-                className="kinetic-press inline-flex min-h-[40px] items-center gap-1.5 rounded-md bg-primary px-3.5 py-1.5 font-display text-xs font-semibold uppercase tracking-wide text-primary-foreground hover:opacity-90"
-              >
-                <span>Case Study</span>
-                <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
-              </Link>
-            )}
-            {url && url !== "#" && (
-              <a
-                href={url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`kinetic-press inline-flex min-h-[40px] items-center gap-1.5 rounded-md px-3.5 py-1.5 text-xs font-medium ${
-                  caseStudySlug
-                    ? "border border-border bg-background text-foreground hover:bg-muted"
-                    : "bg-primary font-display font-semibold uppercase tracking-wide text-primary-foreground hover:opacity-90"
-                }`}
-              >
-                <span>
-                  {url.includes("github.com") ? "Repository" : "Live Demo"}
-                </span>
-                <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
-              </a>
-            )}
-            {repoUrl && (
-              <a
-                href={repoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="kinetic-press inline-flex min-h-[40px] items-center gap-1.5 rounded-md border border-border bg-background px-3 py-1.5 text-xs font-medium text-foreground hover:bg-muted"
-              >
-                <Code2 aria-hidden="true" className="h-3.5 w-3.5" />
-                <span>GitHub</span>
-              </a>
-            )}
+          <p className="text-xs leading-none text-muted-foreground truncate">
+            {url && url !== "#" ? url.replace("https://", "") : "GitHub Repository"}
+          </p>
+        </div>
+      </div>
+      <div className="relative flex aspect-[4/3] h-auto w-full items-center justify-center overflow-hidden rounded-b bg-muted/30">
+        <TemplateStack stack={stack} />
+        {isStaticImage ? (
+          <Image
+            src={image as StaticImageData}
+            alt={name}
+            placeholder="blur"
+            className="h-auto w-full object-cover group-hover:blur-sm anim p-6"
+          />
+        ) : (
+          <Image
+            src={image as string}
+            alt={name}
+            width={400}
+            height={300}
+            className="h-auto w-full object-cover group-hover:blur-sm anim p-6"
+            unoptimized
+          />
+        )}
+        <div className="anim absolute -bottom-full left-0 z-10 flex w-full items-center justify-around border-t bg-popover px-3 group-hover:bottom-0">
+          {/* Star */}
+          <div className="flex items-center gap-x-1 py-3">
+            <code className="text-xs leading-none text-accent-foreground">
+              {type}
+            </code>
+          </div>
+          <div className="h-auto w-[1px] self-stretch bg-border" />
+          <div className="flex items-center gap-x-1 py-3">
+            <code className="text-xs leading-none text-accent-foreground underline underline-offset-2">
+              {price === "Locked" ? <FiLock size={12} /> : price}
+            </code>
           </div>
         </div>
       </div>
-    </article>
+    </Link>
   );
 };
-
 export default TemplateCard;

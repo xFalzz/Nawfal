@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import ProfileHeader from "@/components/macro/profile-header";
 import SubLinks from "@/components/macro/sub-links";
-import { ArrowUpRight } from "lucide-react";
+import { TbExternalLink } from "react-icons/tb";
 import CertificateGrid from "@/components/doc/certificate/certificate-grid";
-import { KineticLineReveal } from "@/components/motion/kinetic-scroll";
 
 export const metadata: Metadata = {
   title: "Licenses & 58 Verified Certifications",
@@ -17,6 +17,7 @@ export const metadata: Metadata = {
     "RevoU Data Analytics Nawfal",
     "Juara 3 UI UX Design HIMASI Nawfal",
     "Dicoding Certificates Nawfal",
+    "Nawfal Irfan Credentials",
     "Fullstack Certifications"
   ],
   alternates: {
@@ -482,47 +483,60 @@ const categoryColors: Record<string, string> = {
 
 export default function CertificatePage() {
   return (
-    <section
-      id="certificate"
-      className="flex h-full w-full flex-col bg-background text-foreground"
-    >
-      <header className="border-b border-border/80">
-        <div className="pad-x flex flex-col gap-4 py-14 md:py-20">
-          <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
-            Credentials · {certificates.length} Verified Records
-          </p>
-          <h1 className="font-display text-[clamp(2.4rem,5.8vw,4.8rem)] font-semibold leading-[0.98] tracking-[-0.035em] text-foreground">
-            <KineticLineReveal immediate>
-              <span className="block">Licenses &amp; Certifications</span>
-            </KineticLineReveal>
-          </h1>
-          <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-            {certificates.length} verified certificates and competition awards across Microsoft Elevate AI, Google Cloud, IBM SkillsBuild, AWS, RevoU, Dicoding, and HIMASI.
-          </p>
-        </div>
-      </header>
+    <section id="certificate" className="flex h-full w-full flex-col pt-4 md:grow md:pt-8 lg:pt-12">
+      <ProfileHeader />
+
+      <div className="pad-x mb-6">
+        <h1 className="text-balance text-left text-3xl font-semibold leading-[1.1] tracking-tight xs:text-4xl md:w-[60%] lg:text-5xl">
+          Licenses &amp; Certifications
+        </h1>
+        <p className="mt-3 text-muted-foreground text-base max-w-lg">
+          {certificates.length} verified certificates and competition awards earned across AI, Cloud, Data Analytics, UI/UX Design, Web Development, and Cybersecurity from Microsoft, Google, IBM SkillsBuild, AWS, RevoU, Dicoding, and HIMASI.
+        </p>
+      </div>
 
       <SubLinks />
 
-      <div className="pad-x py-10 md:py-14">
+      <div className="pad-x py-6 md:py-10">
+        {/* Stats */}
+        <div className="mb-6 flex flex-wrap gap-2 sm:gap-3 md:mb-8 md:gap-4">
+          {categories.slice(1).map((cat) => {
+            const count = certificates.filter((c) => c.category === cat).length;
+            if (count === 0) return null;
+            return (
+              <div
+                key={cat}
+                className="flex items-center gap-x-2 rounded-full border bg-popover px-3 py-1"
+              >
+                <div className={`h-2 w-2 rounded-full bg-gradient-to-r ${categoryColors[cat]}`} />
+                <span className="text-xs font-medium text-popover-foreground">{cat}</span>
+                <span className="text-xs text-muted-foreground">({count})</span>
+              </div>
+            );
+          })}
+          <div className="flex items-center gap-x-2 rounded-full border bg-popover px-3 py-1">
+            <span className="text-xs font-medium text-popover-foreground">Total</span>
+            <span className="text-xs text-muted-foreground">({certificates.length})</span>
+          </div>
+        </div>
+
+        {/* Certificate Grid with Modal Viewer */}
         <CertificateGrid
           certificates={certificates}
           categories={categories}
           categoryColors={categoryColors}
         />
 
-        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6 font-mono text-xs text-muted-foreground">
-          <span>
-            Complete credential ledger ({certificates.length} records verified)
-          </span>
+
+        {/* LinkedIn link */}
+        <div className="mt-8 flex items-center gap-x-2 text-sm text-muted-foreground">
+          <span>View all {certificates.length} certifications on</span>
           <Link
             href="https://www.linkedin.com/in/nawfal-irfan/details/certifications/"
             target="_blank"
-            rel="noopener noreferrer"
-            className="kinetic-press inline-flex min-h-[40px] items-center gap-1.5 rounded-md border border-border bg-card px-4 py-2 uppercase tracking-wider text-foreground hover:bg-muted"
+            className="inline-flex items-center gap-x-1 font-medium text-foreground hover:underline"
           >
-            <span>Verify on LinkedIn</span>
-            <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
+            LinkedIn <TbExternalLink size={13} />
           </Link>
         </div>
       </div>

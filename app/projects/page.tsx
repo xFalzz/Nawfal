@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 // Components
 import { ProjectShowcase } from "@/components/projects/project-showcase";
 import TechStack from "@/components/macro/tech-stack";
-import { KineticLineReveal } from "@/components/motion/kinetic-scroll";
 
 // Assets
 import KelirImage from "@/public/images/projects/kelir.png";
@@ -37,7 +36,7 @@ export const metadata: Metadata = {
     "macOS Clone Next.js",
     "KURA AI",
     "Nawfal UI Kit",
-    "Fullstack React Projects",
+    "Fullstack React Projects"
   ],
   alternates: {
     canonical: "/projects",
@@ -54,23 +53,17 @@ const Projects = [
   {
     name: "Kelir - Spatial Cultural Heritage",
     url: "https://kelir-phi.vercel.app/",
-    repoUrl: "https://github.com/xFalzz/kelir",
-    caseStudySlug: "kelir",
-    featured: true,
     image: KelirImage,
-    type: "Competition Project | Procedural WebGL 3D, Digital Twin CAD & Pamomong AI",
-    stack: ["Svelte 5", "Three.js", "MediaPipe", "Gemini + BM25"],
+    type: "Competition Project | 3D WebGL & Cultural AI",
+    stack: ["Svelte 5", "Three.js", "MediaPipe", "Gemini AI"],
     price: "Live",
     category: "AI & 3D Graphics",
   },
   {
     name: "Verdara - Spatial Eco-Twin",
     url: "https://verdaraa.vercel.app/",
-    repoUrl: "https://github.com/xFalzz/verdara",
-    caseStudySlug: "verdara",
-    featured: true,
     image: VerdaraImage,
-    type: "Meta Global AI Hackathon by Cerebral Valley | 3D Eco-Town & Meta SAM 3.1",
+    type: "Meta Global AI Hackathon by Cerebral Valley",
     stack: ["Meta SAM 3.1", "Meta AI", "Three.js", "Next 15"],
     price: "Live",
     category: "AI & 3D Graphics",
@@ -120,6 +113,7 @@ const Projects = [
     price: "Free",
     category: "AI & Automation",
   },
+
   {
     name: "MacOS Clone",
     url: "https://github.com/xFalzz/MacOS-clone",
@@ -180,28 +174,21 @@ const Page = () => {
   return (
     <section
       id="projects"
-      className="flex h-full w-full grow flex-col bg-background text-foreground"
+      className="flex h-full w-full grow flex-col gap-y-4 py-4 md:gap-y-8 md:py-8 lg:gap-y-12 lg:py-12"
     >
-      <header className="border-b border-border/80">
-        <div className="pad-x flex flex-col gap-4 py-14 md:py-20">
-          <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
-            Projects · 2024 to 2026
-          </p>
-          <h1 className="font-display text-[clamp(2.4rem,5.8vw,4.8rem)] font-semibold leading-[0.98] tracking-[-0.035em] text-foreground">
-            <KineticLineReveal immediate>
-              <span className="block">Featured &amp; Open Source Works</span>
-            </KineticLineReveal>
-          </h1>
-          <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-            Fullstack platforms, procedural 3D WebGL exhibitions, computer-vision prototypes, and developer tools built with Next.js, Svelte 5, TypeScript, Python, and Google Cloud.
-          </p>
-        </div>
-      </header>
-
-      <div className="py-10 md:py-14">
-        <ProjectShowcase projects={Projects} />
+      <div className="pad-x flex h-full w-full flex-col gap-y-4 md:gap-y-5">
+        <h1 className="text-balance text-left text-3xl font-semibold leading-tight lg:text-4xl">
+          Featured &amp; Open Source Projects
+        </h1>
+        <p className="w-full max-w-xl text-muted-foreground">
+          Selected <span className="font-medium text-foreground">AI platforms</span>,{" "}
+          <span className="font-medium text-foreground">full-stack web applications</span>,{" "}
+          <span className="font-medium text-foreground">open-source libraries</span>, and{" "}
+          <span className="font-medium text-foreground">3D WebGL computer vision tools</span> built with Next.js, Svelte 5, TypeScript, Python, and Google Cloud.
+        </p>
       </div>
-
+      <div className="h-[1px] w-full bg-border" />
+      <ProjectShowcase projects={Projects} />
       <TechStack />
     </section>
   );

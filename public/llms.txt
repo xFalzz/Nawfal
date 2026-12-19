@@ -1,6 +1,6 @@
 # Nawfal Irfan Ramadhan (https://nawfal.site/)
 
-> Official portfolio, case studies, and monochrome UI component library of Nawfal Irfan Ramadhan (GitHub: @xFalzz), a Fullstack Software Engineer and AI Systems Architect based in Yogyakarta, Indonesia.
+> Official portfolio and monochrome UI component library of Nawfal Irfan Ramadhan (GitHub: @xFalzz), a Fullstack Software Engineer and AI Systems Architect based in Yogyakarta, Indonesia.
 
 ## Identity
 - Full Name: Nawfal Irfan Ramadhan
@@ -11,19 +11,16 @@
 - Contact: nawfalirfan005@gmail.com
 - Profiles: https://github.com/xFalzz | https://www.linkedin.com/in/nawfal-irfan/ | https://www.instagram.com/nawfaljr__/ | https://www.npmjs.com/package/nawfal-ui
 
-## Flagship Projects & Case Studies
-- [Kelir (Spatial Cultural Heritage 3D)](https://nawfal.site/projects/kelir): Procedural 3D WebGL exhibition & Digital Twin CAD platform mapping five Indonesian heritage artifacts (keris, gamelan saron, batik, joglo, wayang kulit) with Svelte 5, Three.js, 21-point MediaPipe Hands, Web Audio karawitan synthesis, 86 Hanacaraka characters, and the Pamomong Nusantara AI agent (Gemini + Okapi BM25). Live: https://kelir-phi.vercel.app/ | GitHub: https://github.com/xFalzz/kelir
-- [Verdara (Spatial Eco-Twin)](https://nawfal.site/projects/verdara): Interactive 3D Living Eco-Town built for the Meta Global AI Hackathon by Cerebral Valley using Meta SAM 3.1 spatial segmentation, three Meta AI specialists, Three.js, and Next.js 15 across 105+ countries. Live: https://verdaraa.vercel.app/ | GitHub: https://github.com/xFalzz/verdara
-- [Nawfal UI Kit (v5.3.2)](https://nawfal.site/projects/nawfal-ui): Open-source monochrome UI component library and multi-framework CLI (`npx nawfal-ui@latest init`) shipping 56 source-owned components for React TSX/JSX, Vue 3, and HTML5. Live Hub: https://nawfal.site/components | GitHub: https://github.com/xFalzz/nawfal-ui
+## Flagship Projects
+- [Kelir (Spatial Cultural Heritage 3D)](https://kelir-phi.vercel.app/): Procedural 3D WebGL exhibition & Digital Twin CAD platform mapping five Indonesian heritage artifacts (keris, gamelan saron, batik, joglo, wayang kulit) with Svelte 5, Three.js, 21-point MediaPipe Hands, Web Audio karawitan synthesis, 86 Hanacaraka characters, and the Pamomong Nusantara AI agent (Gemini + Okapi BM25). GitHub: https://github.com/xFalzz/kelir
+- [Verdara (Spatial Eco-Twin)](https://verdaraa.vercel.app/): Interactive 3D Living Eco-Town built for the Meta Global AI Hackathon by Cerebral Valley using Meta SAM 3.1 spatial segmentation, three Meta AI specialists, Three.js, and Next.js 15 across 105+ countries. GitHub: https://github.com/xFalzz/verdara
+- [Nawfal UI Kit (v5.3.2)](https://nawfal.site/components): Open-source monochrome UI component library and multi-framework CLI (`npx nawfal-ui@latest init`) shipping 56 source-owned components for React TSX/JSX, Vue 3, and HTML5. GitHub: https://github.com/xFalzz/nawfal-ui
 - [Hijara](https://hijara.vercel.app/): Serverless sustainability intelligence platform built for Google #JuaraVibeCoding using Gemini Vision, Next.js, Supabase, and Google Cloud Run.
 - [KURA](https://kuraa.vercel.app): Game catalog indexing 897,000+ titles with Next.js, TypeScript, Firebase, and RAWG API.
 
 ## Primary Routes
-- https://nawfal.site/ (Home & Editorial Showcase)
+- https://nawfal.site/ (Home)
 - https://nawfal.site/projects (Full Project Archive)
-- https://nawfal.site/projects/kelir (Kelir Case Study)
-- https://nawfal.site/projects/verdara (Verdara Case Study)
-- https://nawfal.site/projects/nawfal-ui (Nawfal UI Kit Case Study)
 - https://nawfal.site/components (Nawfal UI Kit Workbench, Docs, Playground)
 - https://nawfal.site/about (Background, Experience, Education)
 - https://nawfal.site/certificate (58 Verified Credentials & Awards)
