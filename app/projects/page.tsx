@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 // Components
 import { ProjectShowcase } from "@/components/projects/project-showcase";
 import TechStack from "@/components/macro/tech-stack";
+import { KineticLineReveal } from "@/components/motion/kinetic-scroll";
 
 // Assets
 import KelirImage from "@/public/images/projects/kelir.png";
@@ -36,7 +37,7 @@ export const metadata: Metadata = {
     "macOS Clone Next.js",
     "KURA AI",
     "Nawfal UI Kit",
-    "Fullstack React Projects"
+    "Fullstack React Projects",
   ],
   alternates: {
     canonical: "/projects",
@@ -119,7 +120,6 @@ const Projects = [
     price: "Free",
     category: "AI & Automation",
   },
-
   {
     name: "MacOS Clone",
     url: "https://github.com/xFalzz/MacOS-clone",
@@ -180,24 +180,38 @@ const Page = () => {
   return (
     <section
       id="projects"
-      className="flex h-full w-full grow flex-col gap-y-4 py-4 md:gap-y-8 md:py-8 lg:gap-y-12 lg:py-12"
+      className="flex h-full w-full grow flex-col bg-background text-foreground"
     >
-      <div className="pad-x flex h-full w-full flex-col gap-y-4 md:gap-y-5">
-        <p className="font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">
-          Selected Engineering Archive (2024 - 2026)
-        </p>
-        <h1 className="font-serif text-balance text-left text-4xl font-normal leading-[0.98] tracking-tight sm:text-5xl lg:text-6xl">
-          Featured &amp; Open Source Projects
-        </h1>
-        <p className="w-full max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-          Selected <span className="font-medium text-foreground">AI platforms</span>,{" "}
-          <span className="font-medium text-foreground">full-stack web applications</span>,{" "}
-          <span className="font-medium text-foreground">open-source libraries</span>, and{" "}
-          <span className="font-medium text-foreground">3D WebGL computer vision tools</span> built with Next.js, Svelte 5, TypeScript, Python, and Google Cloud.
-        </p>
+      <header className="relative overflow-hidden border-b border-border">
+        <div
+          aria-hidden="true"
+          className="kinetic-grid-bg pointer-events-none absolute inset-0 opacity-50 [mask-image:radial-gradient(ellipse_at_top,black_25%,transparent_80%)]"
+        />
+        <div className="pad-x relative z-10 flex flex-col gap-5 py-12 md:py-16 lg:py-20">
+          <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
+            <span>Selected Engineering Archive (2024 - 2026)</span>
+            <span className="tabular-nums">{Projects.length} Shipped Builds</span>
+          </div>
+          <h1 className="font-display text-[clamp(2.5rem,6.4vw,5.4rem)] font-bold uppercase leading-[0.94] tracking-[-0.04em] text-foreground">
+            <KineticLineReveal immediate>
+              <span className="block">Featured &amp;</span>
+            </KineticLineReveal>
+            <KineticLineReveal immediate delay={0.08}>
+              <span className="block text-muted-foreground">
+                Open Source Works.
+              </span>
+            </KineticLineReveal>
+          </h1>
+          <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+            Production fullstack platforms, procedural 3D WebGL exhibitions, computer-vision prototypes, and source-owned developer tools engineered with Next.js, Svelte 5, TypeScript, Python, and Google Cloud.
+          </p>
+        </div>
+      </header>
+
+      <div className="py-10 md:py-14">
+        <ProjectShowcase projects={Projects} />
       </div>
-      <div className="h-[1px] w-full bg-border" />
-      <ProjectShowcase projects={Projects} />
+
       <TechStack />
     </section>
   );

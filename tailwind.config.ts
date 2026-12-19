@@ -27,9 +27,14 @@ const config = {
     },
     extend: {
       fontFamily: {
-        sans: ["var(--font-geist-sans)", "system-ui", "sans-serif"],
-        serif: ["var(--font-serif)", "Georgia", "Times New Roman", "serif"],
-        mono: ["var(--font-geist-mono)", "ui-monospace", "SFMono-Regular", "monospace"],
+        display: ["var(--font-display)", "system-ui", "sans-serif"],
+        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        mono: [
+          "var(--font-mono)",
+          "ui-monospace",
+          "SFMono-Regular",
+          "monospace",
+        ],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -89,9 +94,9 @@ const config = {
           to: { height: "0" },
         },
         ping: {
-          0: { transform: "scale(1)", opacity: "1" },
-          75: { transform: "scale(1.1)", opacity: "0" },
-          100: { transform: "scale(1.1)", opacity: "0" },
+          "0%": { transform: "scale(1)", opacity: "1" },
+          "75%": { transform: "scale(1.1)", opacity: "0" },
+          "100%": { transform: "scale(1.1)", opacity: "0" },
         },
         marquee: {
           "0%": { transform: "translateX(0%)" },
@@ -102,7 +107,7 @@ const config = {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
         ping: "ping 1s cubic-bezier(0, 0, 0.2, 1) infinite",
-        marquee: "marquee 10s linear infinite",
+        marquee: "marquee 24s linear infinite",
         shimmer: "shimmer 8s infinite",
       },
     },

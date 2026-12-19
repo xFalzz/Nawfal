@@ -13,6 +13,7 @@ export interface TemplateCardProps {
   caseStudySlug?: string;
   repoUrl?: string;
   featured?: boolean;
+  indexNumber?: string;
 }
 
 const TemplateCard = ({
@@ -26,41 +27,46 @@ const TemplateCard = ({
   caseStudySlug,
   repoUrl,
   featured = false,
+  indexNumber,
 }: TemplateCardProps) => {
-  const isStaticImage = typeof image === "object" && image !== null && "src" in image;
+  const isStaticImage =
+    typeof image === "object" && image !== null && "src" in image;
   const primaryHref = caseStudySlug ? `/projects/${caseStudySlug}` : url || "#";
   const primaryExternal = !caseStudySlug && Boolean(url && url !== "#");
 
+  const mediaNode = isStaticImage ? (
+    <Image
+      src={image as StaticImageData}
+      alt={name}
+      placeholder="blur"
+      sizes={
+        featured
+          ? "(max-width: 768px) 100vw, 50vw"
+          : "(max-width: 768px) 100vw, 33vw"
+      }
+      className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+    />
+  ) : (
+    <Image
+      src={image as string}
+      alt={name}
+      fill
+      sizes="(max-width: 768px) 100vw, 33vw"
+      className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+    />
+  );
+
   return (
-    <article className="group flex h-full w-full flex-col overflow-hidden rounded-xl border border-border bg-card transition-colors hover:border-foreground/30">
-      {/* Crisp Media Frame (no blur on hover, sharp preview) */}
+    <article className="kinetic-card-lift group flex h-full w-full flex-col overflow-hidden rounded-xl border border-border bg-card hover:border-foreground/30">
       {primaryExternal ? (
         <a
           href={primaryHref}
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`Open ${name}`}
-          className={`relative block w-full overflow-hidden border-b border-border bg-muted ${
-            featured ? "aspect-[16/10]" : "aspect-[16/10]"
-          }`}
+          className="relative block aspect-[16/10] w-full overflow-hidden border-b border-border bg-muted"
         >
-          {isStaticImage ? (
-            <Image
-              src={image as StaticImageData}
-              alt={name}
-              placeholder="blur"
-              sizes={featured ? "(max-width: 768px) 100vw, 50vw" : "(max-width: 768px) 100vw, 33vw"}
-              className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-            />
-          ) : (
-            <Image
-              src={image as string}
-              alt={name}
-              fill
-              sizes="(max-width: 768px) 100vw, 33vw"
-              className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-            />
-          )}
+          {mediaNode}
         </a>
       ) : (
         <Link
@@ -68,48 +74,36 @@ const TemplateCard = ({
           aria-label={`Read ${name} case study`}
           className="relative block aspect-[16/10] w-full overflow-hidden border-b border-border bg-muted"
         >
-          {isStaticImage ? (
-            <Image
-              src={image as StaticImageData}
-              alt={name}
-              placeholder="blur"
-              sizes={featured ? "(max-width: 768px) 100vw, 50vw" : "(max-width: 768px) 100vw, 33vw"}
-              className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-            />
-          ) : (
-            <Image
-              src={image as string}
-              alt={name}
-              fill
-              sizes="(max-width: 768px) 100vw, 33vw"
-              className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-            />
-          )}
+          {mediaNode}
         </Link>
       )}
 
-      {/* Permanent, Touch-Friendly Metadata & Actions */}
       <div className="flex flex-1 flex-col justify-between gap-4 p-5">
         <div className="flex flex-col gap-2">
-          <div className="flex items-center justify-between gap-2 font-mono text-[11px] text-muted-foreground">
-            <span className="truncate">{category}</span>
+          <div className="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+            <span className="truncate">
+              {indexNumber ? `${indexNumber} // ` : ""}
+              {category}
+            </span>
             <span className="inline-flex shrink-0 items-center gap-1 rounded border border-border bg-background px-2 py-0.5 text-[10px] text-foreground">
-              {price === "Locked" && <Lock aria-hidden="true" className="h-2.5 w-2.5" />}
+              {price === "Locked" && (
+                <Lock aria-hidden="true" className="h-2.5 w-2.5" />
+              )}
               {price}
             </span>
           </div>
 
           <h2
-            className={`${
-              featured ? "font-serif text-3xl font-normal leading-tight" : "text-lg font-semibold leading-snug"
-            } text-foreground`}
+            className={`font-display font-bold tracking-[-0.025em] text-foreground ${
+              featured
+                ? "text-2xl uppercase leading-tight sm:text-3xl"
+                : "text-lg leading-snug"
+            }`}
           >
             {name}
           </h2>
 
-          <p className="text-xs leading-relaxed text-muted-foreground">
-            {type}
-          </p>
+          <p className="text-xs leading-relaxed text-muted-foreground">{type}</p>
         </div>
 
         <div className="flex flex-col gap-3">
@@ -117,7 +111,7 @@ const TemplateCard = ({
             {stack.map((item) => (
               <span
                 key={item}
-                className="rounded border border-border bg-background px-2 py-0.5 font-mono text-[11px] text-muted-foreground"
+                className="rounded border border-border bg-background px-2 py-0.5 font-mono text-[10px] text-muted-foreground"
               >
                 {item}
               </span>
@@ -128,7 +122,7 @@ const TemplateCard = ({
             {caseStudySlug && (
               <Link
                 href={`/projects/${caseStudySlug}`}
-                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-md bg-primary px-3.5 py-1.5 text-xs font-medium text-primary-foreground transition-opacity hover:opacity-90"
+                className="kinetic-press inline-flex min-h-[40px] items-center gap-1.5 rounded-md bg-primary px-3.5 py-1.5 font-display text-xs font-semibold uppercase tracking-wide text-primary-foreground hover:opacity-90"
               >
                 <span>Case Study</span>
                 <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
@@ -139,13 +133,15 @@ const TemplateCard = ({
                 href={url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-md px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                className={`kinetic-press inline-flex min-h-[40px] items-center gap-1.5 rounded-md px-3.5 py-1.5 text-xs font-medium ${
                   caseStudySlug
                     ? "border border-border bg-background text-foreground hover:bg-muted"
-                    : "bg-primary text-primary-foreground hover:opacity-90"
+                    : "bg-primary font-display font-semibold uppercase tracking-wide text-primary-foreground hover:opacity-90"
                 }`}
               >
-                <span>{url.includes("github.com") ? "View Repository" : "Live Demo"}</span>
+                <span>
+                  {url.includes("github.com") ? "Repository" : "Live Demo"}
+                </span>
                 <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
               </a>
             )}
@@ -154,7 +150,7 @@ const TemplateCard = ({
                 href={repoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-md border border-border bg-background px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:bg-muted"
+                className="kinetic-press inline-flex min-h-[40px] items-center gap-1.5 rounded-md border border-border bg-background px-3 py-1.5 text-xs font-medium text-foreground hover:bg-muted"
               >
                 <Code2 aria-hidden="true" className="h-3.5 w-3.5" />
                 <span>GitHub</span>

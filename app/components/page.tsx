@@ -1673,24 +1673,30 @@ export function VinylDiscPlayer() {
   };
 
   return (
-    <div className="pad-x min-h-[100svh] w-full pb-8 pt-4 sm:pb-12 md:pt-8">
-      {/* Ecosystem Hero Header */}
-      <section className="relative overflow-hidden rounded-xl border border-neutral-200 bg-white p-4 text-neutral-900 dark:border-neutral-800 dark:bg-black dark:text-white shadow-xs sm:p-5 md:p-6">
-        <div className="flex flex-col items-start justify-between gap-3 sm:gap-4 md:flex-row md:items-center">
+    <div className="min-h-[100svh] w-full bg-background pb-12 text-foreground">
+      {/* Ecosystem Kinetic Header */}
+      <header className="relative overflow-hidden border-b border-border">
+        <div
+          aria-hidden="true"
+          className="kinetic-grid-bg pointer-events-none absolute inset-0 opacity-50 [mask-image:radial-gradient(ellipse_at_top,black_25%,transparent_80%)]"
+        />
+        <div className="pad-x relative z-10 flex flex-col items-start justify-between gap-6 py-10 md:flex-row md:items-end md:py-14">
           <div className="min-w-0 flex-1">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded border border-neutral-200 bg-neutral-100 px-2 py-0.5 font-mono text-[9px] uppercase text-neutral-700 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-300 sm:text-[10px]">
-                v5.3.2 Enterprise Edition
+            <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
+              <span className="rounded border border-border bg-card px-2 py-0.5 text-foreground">
+                v5.3.2 Enterprise
               </span>
-              <span className="flex items-center gap-1 font-mono text-[9px] text-emerald-700 dark:text-emerald-400 sm:text-[10px]">
-                <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-600 dark:bg-emerald-400" /> {uikitComponents.length} Components Verified
+              <span className="inline-flex items-center gap-1.5 text-foreground">
+                <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-600 dark:bg-emerald-500" />
+                {uikitComponents.length} Modules Verified
               </span>
+              <span className="hidden sm:inline">TSX · JSX · Vue 3 · HTML</span>
             </div>
-            <h1 className="mt-2 text-xl font-extrabold tracking-tight text-neutral-900 dark:text-white sm:text-2xl md:text-3xl">
+            <h1 className="mt-4 font-display text-[clamp(2.2rem,5.4vw,4.4rem)] font-bold uppercase leading-[0.94] tracking-[-0.04em] text-foreground">
               Nawfal UI Kit
             </h1>
-            <p className="mt-1 text-[11px] text-neutral-600 dark:text-neutral-400 max-w-xl sm:text-xs">
-              Source-owned monochrome component collection with interactive AI workflows, audio interfaces, telemetry layouts, and copyable TSX/JSX/Vue/HTML code.
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground">
+              Source-owned strict monochrome component library featuring AI workflows, audio widgets, telemetry displays, layout templates, and interactive Design Studio controls.
             </p>
           </div>
 
@@ -1699,28 +1705,29 @@ export function VinylDiscPlayer() {
             type="button"
             onClick={handleCopyCli}
             aria-label="Copy CLI command npx nawfal-ui@latest init"
-            className="group flex min-h-[44px] w-full items-center justify-between gap-2 rounded-lg border border-neutral-200 bg-neutral-50 px-3 py-2 font-mono text-[11px] text-neutral-800 transition-colors hover:border-neutral-400 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-300 dark:hover:border-neutral-600 sm:w-auto sm:gap-3 sm:px-3.5 sm:text-xs"
+            className="kinetic-press group flex min-h-[46px] w-full items-center justify-between gap-3 rounded-lg border border-border bg-card px-4 py-2.5 font-mono text-xs text-foreground hover:border-foreground/30 sm:w-auto"
           >
-            <span className="flex min-w-0 items-center gap-2">
-              <Terminal aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-neutral-500 dark:text-neutral-400 sm:h-4 sm:w-4" />
+            <span className="flex min-w-0 items-center gap-2.5">
+              <Terminal aria-hidden="true" className="h-4 w-4 shrink-0 text-muted-foreground" />
               <span className="truncate">npx nawfal-ui@latest init</span>
             </span>
-            <span aria-hidden="true" className="shrink-0 rounded border border-neutral-300 bg-neutral-200 p-1 text-neutral-700 group-hover:text-black dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-300 dark:group-hover:text-white">
-              {copiedCli ? <Check className="h-3 w-3 text-emerald-600 dark:text-emerald-400" /> : <Copy className="h-3 w-3" />}
+            <span aria-hidden="true" className="shrink-0 rounded border border-border bg-background p-1 text-muted-foreground group-hover:text-foreground">
+              {copiedCli ? <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-500" /> : <Copy className="h-3.5 w-3.5" />}
             </span>
           </button>
         </div>
-      </section>
+      </header>
 
+      <div className="pad-x pt-6">
       {/* Sticky Navigation Tabs */}
-      <nav className="sticky top-[57px] z-30 my-3 flex items-center justify-between gap-1 overflow-x-auto rounded-lg border border-neutral-200 bg-white/90 p-1 backdrop-blur-md no-scrollbar dark:border-neutral-800 dark:bg-neutral-950/90 sm:my-6 sm:gap-2 touch-pan-x scroll-smooth">
-        <div className="flex shrink-0 items-center gap-0.5 sm:gap-1">
+      <nav className="sticky top-[57px] z-30 mb-6 flex items-center justify-between gap-1 overflow-x-auto rounded-lg border border-border bg-card/90 p-1.5 backdrop-blur-md no-scrollbar touch-pan-x scroll-smooth">
+        <div className="flex shrink-0 items-center gap-1">
           <button
             onClick={() => setActiveTab("components")}
-            className={`shrink-0 flex items-center gap-1.5 rounded px-2.5 py-1.5 text-[11px] sm:text-xs font-semibold whitespace-nowrap transition-all ${
+            className={`kinetic-press shrink-0 flex items-center gap-1.5 rounded-md px-3 py-2 font-mono text-[11px] uppercase tracking-wider whitespace-nowrap transition-colors ${
               activeTab === "components"
-                ? "bg-neutral-900 text-white dark:bg-white dark:text-black shadow-xs"
-                : "text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white"
+                ? "bg-primary font-semibold text-primary-foreground"
+                : "text-muted-foreground hover:bg-muted hover:text-foreground"
             }`}
           >
             <Layers className="h-3.5 w-3.5 shrink-0" />
@@ -1729,10 +1736,10 @@ export function VinylDiscPlayer() {
 
           <button
             onClick={() => setActiveTab("documents")}
-            className={`shrink-0 flex items-center gap-1.5 rounded px-2.5 py-1.5 text-[11px] sm:text-xs font-semibold whitespace-nowrap transition-all ${
+            className={`kinetic-press shrink-0 flex items-center gap-1.5 rounded-md px-3 py-2 font-mono text-[11px] uppercase tracking-wider whitespace-nowrap transition-colors ${
               activeTab === "documents"
-                ? "bg-neutral-900 text-white dark:bg-white dark:text-black shadow-xs"
-                : "text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white"
+                ? "bg-primary font-semibold text-primary-foreground"
+                : "text-muted-foreground hover:bg-muted hover:text-foreground"
             }`}
           >
             <Code2 className="h-3.5 w-3.5 shrink-0" />
@@ -1741,10 +1748,10 @@ export function VinylDiscPlayer() {
 
           <button
             onClick={() => setActiveTab("tools")}
-            className={`shrink-0 flex items-center gap-1.5 rounded px-2.5 py-1.5 text-[11px] sm:text-xs font-semibold whitespace-nowrap transition-all ${
+            className={`kinetic-press shrink-0 flex items-center gap-1.5 rounded-md px-3 py-2 font-mono text-[11px] uppercase tracking-wider whitespace-nowrap transition-colors ${
               activeTab === "tools"
-                ? "bg-neutral-900 text-white dark:bg-white dark:text-black shadow-xs"
-                : "text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white"
+                ? "bg-primary font-semibold text-primary-foreground"
+                : "text-muted-foreground hover:bg-muted hover:text-foreground"
             }`}
           >
             <Sliders className="h-3.5 w-3.5 shrink-0" />
@@ -1753,10 +1760,10 @@ export function VinylDiscPlayer() {
 
           <button
             onClick={() => setActiveTab("templates")}
-            className={`shrink-0 flex items-center gap-1.5 rounded px-2.5 py-1.5 text-[11px] sm:text-xs font-semibold whitespace-nowrap transition-all ${
+            className={`kinetic-press shrink-0 flex items-center gap-1.5 rounded-md px-3 py-2 font-mono text-[11px] uppercase tracking-wider whitespace-nowrap transition-colors ${
               activeTab === "templates"
-                ? "bg-neutral-900 text-white dark:bg-white dark:text-black shadow-xs"
-                : "text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white"
+                ? "bg-primary font-semibold text-primary-foreground"
+                : "text-muted-foreground hover:bg-muted hover:text-foreground"
             }`}
           >
             <LayoutGrid className="h-3.5 w-3.5 shrink-0" />
@@ -1765,10 +1772,10 @@ export function VinylDiscPlayer() {
 
           <button
             onClick={() => setActiveTab("playground")}
-            className={`shrink-0 flex items-center gap-1.5 rounded px-2.5 py-1.5 text-[11px] sm:text-xs font-semibold whitespace-nowrap transition-all ${
+            className={`kinetic-press shrink-0 flex items-center gap-1.5 rounded-md px-3 py-2 font-mono text-[11px] uppercase tracking-wider whitespace-nowrap transition-colors ${
               activeTab === "playground"
-                ? "bg-neutral-900 text-white dark:bg-white dark:text-black shadow-xs"
-                : "text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white"
+                ? "bg-primary font-semibold text-primary-foreground"
+                : "text-muted-foreground hover:bg-muted hover:text-foreground"
             }`}
           >
             <Sliders className="h-3.5 w-3.5 shrink-0" />
@@ -1777,22 +1784,22 @@ export function VinylDiscPlayer() {
 
           <button
             onClick={() => setActiveTab("learn")}
-            className={`shrink-0 flex items-center gap-1.5 rounded px-2.5 py-1.5 text-[11px] sm:text-xs font-semibold whitespace-nowrap transition-all ${
+            className={`kinetic-press shrink-0 flex items-center gap-1.5 rounded-md px-3 py-2 font-mono text-[11px] uppercase tracking-wider whitespace-nowrap transition-colors ${
               activeTab === "learn"
-                ? "bg-neutral-900 text-white dark:bg-white dark:text-black shadow-xs"
-                : "text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white"
+                ? "bg-primary font-semibold text-primary-foreground"
+                : "text-muted-foreground hover:bg-muted hover:text-foreground"
             }`}
           >
             <BookOpen className="h-3.5 w-3.5 shrink-0" />
-            <span className="whitespace-nowrap">Learn & FAQ</span>
+            <span className="whitespace-nowrap">Learn &amp; FAQ</span>
           </button>
 
           <button
             onClick={() => setActiveTab("community")}
-            className={`shrink-0 flex items-center gap-1.5 rounded px-2.5 py-1.5 text-[11px] sm:text-xs font-semibold whitespace-nowrap transition-all ${
+            className={`kinetic-press shrink-0 flex items-center gap-1.5 rounded-md px-3 py-2 font-mono text-[11px] uppercase tracking-wider whitespace-nowrap transition-colors ${
               activeTab === "community"
-                ? "bg-neutral-900 text-white dark:bg-white dark:text-black shadow-xs"
-                : "text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white"
+                ? "bg-primary font-semibold text-primary-foreground"
+                : "text-muted-foreground hover:bg-muted hover:text-foreground"
             }`}
           >
             <Users className="h-3.5 w-3.5 shrink-0" />
@@ -1800,9 +1807,9 @@ export function VinylDiscPlayer() {
           </button>
         </div>
 
-        <div className="hidden shrink-0 items-center gap-1.5 px-2 font-mono text-[10px] text-neutral-400 lg:flex">
-          <Zap className="h-3 w-3 text-neutral-400" />
-          <span>Enterprise Taxonomy</span>
+        <div className="hidden shrink-0 items-center gap-1.5 px-2 font-mono text-[10px] uppercase tracking-wider text-muted-foreground lg:flex">
+          <Zap className="h-3 w-3" />
+          <span>Monochrome System</span>
         </div>
       </nav>
 
@@ -1965,6 +1972,7 @@ export function VinylDiscPlayer() {
           </motion.div>
         )}
       </AnimatePresence>
+      </div>
     </div>
   );
 }

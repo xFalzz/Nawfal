@@ -1,7 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 // Components
 import Navbar from "@/components/navbar/nav-bar";
@@ -10,33 +13,52 @@ import { Toaster } from "@/components/ui/toaster";
 import { ThemeProvider } from "@/components/ui/theme-provider";
 import IntroPage from "@/components/intro/intro-page";
 import { GlobalCommandPalette } from "@/components/macro/global-command-palette";
+import { ScrollProgressRail } from "@/components/motion/kinetic-scroll";
+
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(ScrollTrigger);
+}
 
 export default function ClientLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const pathname = usePathname();
   const [showIntro, setShowIntro] = useState(false);
-  const [isBot, setIsBot] = useState(false);
   const [hasChecked, setHasChecked] = useState(false);
 
   useEffect(() => {
-    // Check for performance bots / SEO crawlers
-    const botDetected = /Lighthouse|PageSpeed|Googlebot|Chrome-Lighthouse/i.test(navigator.userAgent);
-    setIsBot(botDetected);
+    const botDetected =
+      /Lighthouse|PageSpeed|Googlebot|Chrome-Lighthouse/i.test(
+        navigator.userAgent
+      );
 
-    // Navigation logic for intro
-    const navigationType = (window.performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming)?.type;
-    const wasFromInternal = sessionStorage.getItem("nawfal_from_internal") === "true";
-    
-    const shouldSkip = botDetected || 
-                     navigationType === "reload" || 
-                     navigationType === "back_forward" || 
-                     wasFromInternal;
+    const navigationType = (
+      window.performance.getEntriesByType(
+        "navigation"
+      )[0] as PerformanceNavigationTiming
+    )?.type;
+    const wasFromInternal =
+      sessionStorage.getItem("nawfal_from_internal") === "true";
+
+    const shouldSkip =
+      botDetected ||
+      navigationType === "reload" ||
+      navigationType === "back_forward" ||
+      wasFromInternal;
 
     setShowIntro(!shouldSkip);
     setHasChecked(true);
   }, []);
+
+  useEffect(() => {
+    if (!hasChecked || showIntro) return;
+    const timer = window.setTimeout(() => {
+      ScrollTrigger.refresh();
+    }, 180);
+    return () => window.clearTimeout(timer);
+  }, [pathname, hasChecked, showIntro]);
 
   useEffect(() => {
     const loadCal = () => {
@@ -60,8 +82,10 @@ export default function ClientLayout({
     <>
       {showIntro && <IntroPage onComplete={() => setShowIntro(false)} />}
       <div
-        className={`transition-opacity duration-1000 ${
-          !hasChecked || showIntro ? "pointer-events-none opacity-0" : "opacity-100"
+        className={`transition-opacity duration-700 ${
+          !hasChecked || showIntro
+            ? "pointer-events-none opacity-0"
+            : "opacity-100"
         }`}
       >
         <ThemeProvider
@@ -70,6 +94,7 @@ export default function ClientLayout({
           enableSystem
           disableTransitionOnChange={false}
         >
+          <ScrollProgressRail />
           <SpeedInsights />
           <GlobalCommandPalette />
           <a

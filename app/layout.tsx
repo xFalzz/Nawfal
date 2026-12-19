@@ -1,16 +1,29 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
+import {
+  Space_Grotesk,
+  Plus_Jakarta_Sans,
+  JetBrains_Mono,
+} from "next/font/google";
 
-// Fonts
-import { GeistSans } from "geist/font/sans";
-import { GeistMono } from "geist/font/mono";
-import { Instrument_Serif } from "next/font/google";
-
-const instrumentSerif = Instrument_Serif({
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-serif",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const jetBrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-mono",
   display: "swap",
 });
 
@@ -21,10 +34,11 @@ import "./globals.css";
 import ClientLayout from "./client-layout";
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://nawfal.site'),
+  metadataBase: new URL("https://nawfal.site"),
   title: {
-    default: "Nawfal Irfan Ramadhan | Fullstack Software Engineer & AI Systems Architect",
-    template: "%s | Nawfal Irfan Ramadhan"
+    default:
+      "Nawfal Irfan Ramadhan | Fullstack Software Engineer & AI Systems Architect",
+    template: "%s | Nawfal Irfan Ramadhan",
   },
   description:
     "Official portfolio of Nawfal Irfan Ramadhan (xFalzz): Fullstack Software Engineer, AI Systems Architect, and creator of Kelir, Verdara (Meta Global AI Hackathon), and Nawfal UI Kit.",
@@ -54,7 +68,7 @@ export const metadata: Metadata = {
     "TypeScript",
     "Python AI",
     "Three.js React",
-    "UI/UX Designer"
+    "UI/UX Designer",
   ],
   authors: [{ name: "Nawfal Irfan Ramadhan", url: "https://nawfal.site" }],
   creator: "Nawfal Irfan Ramadhan",
@@ -70,22 +84,25 @@ export const metadata: Metadata = {
     locale: "id_ID",
     alternateLocale: ["en_US"],
     url: "https://nawfal.site",
-    title: "Nawfal Irfan Ramadhan | Fullstack Software Engineer & AI Systems Architect",
-    description: "Official portfolio of Nawfal Irfan Ramadhan (xFalzz): Fullstack Software Engineer, AI Systems Architect, and creator of Kelir, Verdara, and Nawfal UI Kit.",
+    title:
+      "Nawfal Irfan Ramadhan | Fullstack Software Engineer & AI Systems Architect",
+    description:
+      "Official portfolio of Nawfal Irfan Ramadhan (xFalzz): Fullstack Software Engineer, AI Systems Architect, and creator of Kelir, Verdara, and Nawfal UI Kit.",
     siteName: "Nawfal Irfan Ramadhan Portfolio",
     images: [
       {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "Nawfal Irfan Ramadhan, Fullstack Software Engineer"
-      }
-    ]
+        alt: "Nawfal Irfan Ramadhan, Fullstack Software Engineer",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Nawfal Irfan Ramadhan | Fullstack Software Engineer",
-    description: "Fullstack Software Engineer and AI Systems Architect building web applications, 3D spatial interfaces, and UI systems.",
+    description:
+      "Fullstack Software Engineer and AI Systems Architect building web applications, 3D spatial interfaces, and UI systems.",
     images: ["/opengraph-image"],
   },
   robots: {
@@ -94,9 +111,9 @@ export const metadata: Metadata = {
     googleBot: {
       index: true,
       follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
     },
   },
 };
@@ -114,11 +131,11 @@ const globalJsonLd = {
       jobTitle: "Fullstack Software Engineer & AI Systems Architect",
       worksFor: {
         "@type": "Organization",
-        name: "Freelance & Independent Open Source Developer"
+        name: "Freelance & Independent Open Source Developer",
       },
       alumniOf: {
         "@type": "CollegeOrUniversity",
-        name: "Universitas Bina Sarana Informatika"
+        name: "Universitas Bina Sarana Informatika",
       },
       url: "https://nawfal.site",
       image: "https://nawfal.site/images/falz.jpg",
@@ -133,26 +150,28 @@ const globalJsonLd = {
         "Node.js",
         "Python",
         "Tailwind CSS",
-        "UI/UX Design Systems"
+        "UI/UX Design Systems",
       ],
       sameAs: [
         "https://github.com/xFalzz",
         "https://www.linkedin.com/in/nawfal-irfan",
         "https://www.instagram.com/nawfaljr__",
-        "https://www.npmjs.com/package/nawfal-ui"
+        "https://www.npmjs.com/package/nawfal-ui",
       ],
-      description: "Nawfal Irfan Ramadhan is a Fullstack Software Engineer, AI Enthusiast, and Information Systems student at Universitas Bina Sarana Informatika. Creator of Nawfal UI Kit."
+      description:
+        "Nawfal Irfan Ramadhan is a Fullstack Software Engineer, AI Enthusiast, and Information Systems student at Universitas Bina Sarana Informatika. Creator of Nawfal UI Kit.",
     },
     {
       "@type": "WebSite",
       "@id": "https://nawfal.site/#website",
       url: "https://nawfal.site",
       name: "Nawfal Irfan Ramadhan | Official Portfolio & UI Kit",
-      description: "Projects, verified certifications, monochrome UI components, and software engineering work by Nawfal Irfan Ramadhan.",
+      description:
+        "Projects, 58 verified certifications, monochrome UI components, and software engineering work by Nawfal Irfan Ramadhan.",
       publisher: {
-        "@id": "https://nawfal.site/#person"
+        "@id": "https://nawfal.site/#person",
       },
-      inLanguage: ["en-US", "id-ID"]
+      inLanguage: ["en-US", "id-ID"],
     },
     {
       "@type": "ProfilePage",
@@ -160,10 +179,10 @@ const globalJsonLd = {
       url: "https://nawfal.site",
       name: "Nawfal Irfan Ramadhan Profile",
       mainEntity: {
-        "@id": "https://nawfal.site/#person"
-      }
-    }
-  ]
+        "@id": "https://nawfal.site/#person",
+      },
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -174,7 +193,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${GeistSans.variable} ${GeistMono.variable} ${instrumentSerif.variable}`}
+      className={`${spaceGrotesk.variable} ${plusJakartaSans.variable} ${jetBrainsMono.variable}`}
       suppressHydrationWarning
     >
       <head>
