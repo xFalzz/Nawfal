@@ -7,7 +7,7 @@
 - Location: Yogyakarta, Indonesia
 - Education: Bachelor of Science in Information Systems, Universitas Bina Sarana Informatika (UBSI), GPA 3.78 / 4.00
 - Experience: Freelance Web Developer (Fiverr, Nov 2025 - Present), AI Training Apprenticeship (Microsoft Elevate Training Center, Oct 2025 - Mar 2026), Multimedia Intern (BTKP DIY, Mar 2024 - Aug 2024)
-- Certifications: 48+ verified credentials across Microsoft, Google Cloud, IBM, AWS, Dicoding, Komdigi, and Udemy
+- Certifications: 58 verified credentials & awards across Microsoft, Google Cloud, IBM SkillsBuild (AI Agents & LLM), AWS, RevoU (Data Analytics), Dicoding, Komdigi, Udemy, and Juara 3 Lomba UI/UX Design Kategori Mahasiswa (HIMASI, Dec 2026)
 - Contact: nawfalirfan005@gmail.com
 - Profiles: https://github.com/xFalzz | https://www.linkedin.com/in/nawfal-irfan/ | https://www.instagram.com/nawfaljr__/ | https://www.npmjs.com/package/nawfal-ui
 
@@ -26,6 +26,6 @@
 - https://nawfal.site/projects/nawfal-ui (Nawfal UI Kit Case Study)
 - https://nawfal.site/components (Nawfal UI Kit Workbench, Docs, Playground)
 - https://nawfal.site/about (Background, Experience, Education)
-- https://nawfal.site/certificate (48+ Verified Credentials)
+- https://nawfal.site/certificate (58 Verified Credentials & Awards)
 - https://nawfal.site/chat (AI Portfolio Assistant & Chat Room)
 - https://nawfal.site/photography (Visual Photography Archive)

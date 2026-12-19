@@ -227,7 +227,7 @@ export default function EditorialHome() {
             </div>
 
             <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
-              I engineer fullstack web applications, procedural 3D WebGL exhibitions, and source-owned UI systems. Information Systems student at UBSI with 48+ verified credentials across Microsoft, Google Cloud, and AWS.
+              I engineer fullstack web applications, procedural 3D WebGL exhibitions, and source-owned UI systems. Information Systems student at UBSI with 58 verified credentials & awards across Microsoft, Google Cloud, IBM SkillsBuild, and AWS.
             </p>
 
             <button
@@ -673,7 +673,7 @@ export default function EditorialHome() {
                 href="/certificate"
                 className="inline-flex min-h-[44px] items-center gap-1.5 rounded-md border border-border bg-card px-4 py-2 text-xs font-medium text-foreground transition-colors hover:bg-muted"
               >
-                <span>48+ Verified Certificates</span>
+                <span>58 Verified Certificates</span>
                 <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
               </Link>
               <Link

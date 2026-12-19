@@ -39,7 +39,7 @@ export default function NotFound() {
     },
     {
       title: "Certificates",
-      desc: "48+ lisensi & sertifikasi",
+      desc: "58 lisensi, sertifikasi & penghargaan",
       icon: Award,
       href: "/certificate",
       color: "text-amber-500 bg-amber-500/10 border-amber-500/20",

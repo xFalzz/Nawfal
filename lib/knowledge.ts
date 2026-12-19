@@ -56,17 +56,18 @@ export const KNOWLEDGE_BASE = {
     }
   ],
   certificationSummary: {
-    total: "48+",
-    issuers: ["Microsoft", "Google Cloud", "IBM", "AWS", "Dicoding", "Komdigi", "Udemy", "Cisco", "Oracle", "FreeCodeCamp", "SoloLearn"],
+    total: "58",
+    issuers: ["Microsoft", "Google Cloud", "IBM SkillsBuild", "AWS", "RevoU", "Dicoding", "Komdigi", "Udemy", "HIMASI", "BTKP DIY"],
     categories: {
-      Microsoft: "13+ certificates covering Azure AI, Fabric, Machine Learning, Cloud, and Security",
-      Google: "10+ Google Cloud Skill Badges and Certificates covering Cloud Run, ML APIs, Compute, Generative AI",
-      IBM: "2 IBM certificates: IBM AI Literacy Badge, IBM Design Thinking Practitioner",
+      Microsoft: "13 certificates covering Azure AI, Fabric, Machine Learning, Cloud, and Security",
+      Google: "9 Google Cloud Skill Badges and Certificates covering Cloud Run, ML APIs, Compute, AppSheet, and #JuaraVibeCoding",
+      IBM: "7 IBM & IBM SkillsBuild credentials: Build an AI Agent Digital Badge, Intelligent by Design: Build an AI Agent, Introduction to Large Language Models, Lab: Troubleshoot Your Code Using IBM Bob, IBM AI Literacy Badge, IBM Design Thinking Practitioner",
       AWS: "AWS Cloud & Generative AI Fundamentals",
-      Dicoding: "Multiple Dicoding certificates in AI, Machine Learning, Data Analytics, Web Development",
+      RevoU: "Intro to Data Analytics (Mini Course, May 2026)",
+      Dicoding: "15 Dicoding certificates in AI, Machine Learning, Data Science, SQL, JavaScript, and Web Development",
       Komdigi: "Ethical Hacker For Dummies, Introduction to Cyber Security",
-      Udemy: "Microsoft Excel Comprehensive Guide and more",
-      Umum: "General certifications including Seminar certificates"
+      Udemy: "Microsoft Excel Comprehensive Guide, Complete Web Development & Software Engineering",
+      Umum: "Juara 3 Lomba UI/UX Design Kategori Mahasiswa (HIMASI, Dec 2026), BEC Software Engineering, UBSI ORMIK & SEMOT, National Seminar"
     }
   },
   certificates: [
@@ -89,8 +90,17 @@ export const KNOWLEDGE_BASE = {
     { name: "Google Cloud Skill Badge - Use Machine Learning APIs on Google Cloud", issuer: "Google Cloud Skills Boost", category: "Google" },
     { name: "Google Cloud Skill Badge - The Basics of Google Cloud Compute", issuer: "Google Cloud Skills Boost", category: "Google" },
     // IBM
+    { name: "Build an AI Agent (Digital Credential Badge)", issuer: "IBM SkillsBuild", category: "IBM" },
+    { name: "Intelligent by Design: Build an AI Agent (Learning Plan)", issuer: "IBM SkillsBuild", category: "IBM" },
+    { name: "Intelligent by Design: Build an AI Agent", issuer: "IBM SkillsBuild", category: "IBM" },
+    { name: "Introduction to Large Language Models", issuer: "IBM SkillsBuild", category: "IBM" },
+    { name: "Lab: Troubleshoot Your Code Using IBM Bob", issuer: "IBM SkillsBuild", category: "IBM" },
     { name: "IBM AI Literacy Badge", issuer: "IBM", category: "IBM" },
     { name: "IBM Design Thinking Practitioner", issuer: "IBM", category: "IBM" },
+    // RevoU
+    { name: "Intro to Data Analytics (Mini Course)", issuer: "RevoU", category: "RevoU" },
+    // Awards & Umum
+    { name: "Juara 3 Lomba UI/UX Design Kategori Mahasiswa", issuer: "HIMASI", category: "Umum" },
     // AWS
     { name: "AWS Cloud & Generative AI Fundamentals", issuer: "AWS / Dicoding", category: "AWS" },
     // Dicoding

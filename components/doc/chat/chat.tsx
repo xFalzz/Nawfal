@@ -833,7 +833,7 @@ const Chat = () => {
                     Official Nawfal Assistant
                   </p>
                   <p className="text-xs text-muted-foreground leading-relaxed">
-                    Tanyakan apapun seputar proyek, keahlian, pengalaman kerja, atau 48+ sertifikasi milik Nawfal. Selalu faktual & terkini.
+                    Tanyakan apapun seputar proyek, keahlian, pengalaman kerja, atau 58 sertifikasi dan penghargaan milik Nawfal. Selalu faktual & terkini.
                   </p>
                 </div>
 
@@ -841,19 +841,19 @@ const Chat = () => {
                 <div className="grid grid-cols-1 gap-2 w-full pt-1">
                   {[
                     {
-                      label: "🚀 Proyek Unggulan",
+                      label: "Proyek Unggulan",
                       query: "Apa saja proyek unggulan yang telah dibuat Nawfal?",
                     },
                     {
-                      label: "🏆 Sertifikasi (48+)",
+                      label: "Sertifikasi & Penghargaan (58)",
                       query: "Sertifikasi apa saja yang dimiliki oleh Nawfal?",
                     },
                     {
-                      label: "💼 Pengalaman & Pendidikan",
+                      label: "Pengalaman & Pendidikan",
                       query: "Bagaimana riwayat pengalaman kerja dan pendidikan Nawfal?",
                     },
                     {
-                      label: "📫 Cara Menghubungi",
+                      label: "Cara Menghubungi",
                       query: "Bagaimana cara menghubungi Nawfal?",
                     },
                   ].map((item) => (

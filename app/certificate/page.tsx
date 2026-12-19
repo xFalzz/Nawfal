@@ -6,24 +6,26 @@ import { TbExternalLink } from "react-icons/tb";
 import CertificateGrid from "@/components/doc/certificate/certificate-grid";
 
 export const metadata: Metadata = {
-  title: "Licenses & 48+ Certifications",
+  title: "Licenses & 58 Verified Certifications",
   description:
-    "48+ verified technical licenses and professional credentials earned by Nawfal Irfan Ramadhan across Microsoft Elevate AI, Google Cloud, AWS, Dicoding, and Udemy.",
+    "58 verified technical licenses, competition awards, and professional credentials earned by Nawfal Irfan Ramadhan across Microsoft Elevate AI, Google Cloud, IBM SkillsBuild, AWS, RevoU, Dicoding, and HIMASI.",
   keywords: [
     "Nawfal Irfan Ramadhan Certifications",
     "Microsoft Elevate Nawfal Irfan Ramadhan",
+    "IBM SkillsBuild AI Agent Nawfal",
     "Google Cloud Nawfal Irfan",
+    "RevoU Data Analytics Nawfal",
+    "Juara 3 UI UX Design HIMASI Nawfal",
     "Dicoding Certificates Nawfal",
-    "Nawfal Irfan Credentials",
     "Fullstack Certifications"
   ],
   alternates: {
     canonical: "/certificate",
   },
   openGraph: {
-    title: "Licenses & 48+ Certifications | Nawfal Irfan Ramadhan",
+    title: "Licenses & 58 Verified Certifications | Nawfal Irfan Ramadhan",
     description:
-      "48+ verified technical credentials earned by Nawfal Irfan Ramadhan from Microsoft, Google Cloud, AWS, and Dicoding.",
+      "58 verified technical credentials and competition awards earned by Nawfal Irfan Ramadhan from Microsoft, Google Cloud, IBM SkillsBuild, AWS, RevoU, and Dicoding.",
     url: "https://nawfal.site/certificate",
   },
 };
@@ -196,6 +198,41 @@ const certificates: Certificate[] = [
 
   // IBM
   {
+    name: "Build an AI Agent (Digital Credential Badge)",
+    issuer: "IBM SkillsBuild",
+    file: "/Sertifikasi/Sertifikat-IBM/BuildanAIAgent_Badge20261212-20-ii6x7y.pdf",
+    category: "IBM",
+    color: "from-blue-700 to-cyan-600",
+  },
+  {
+    name: "Intelligent by Design: Build an AI Agent (Learning Plan)",
+    issuer: "IBM SkillsBuild",
+    file: "/Sertifikasi/Sertifikat-IBM/Completion Certificate Intelligent by Design Build an AI Agent (Earn a digital credential!)_ SkillsBuild.pdf",
+    category: "IBM",
+    color: "from-blue-700 to-cyan-600",
+  },
+  {
+    name: "Intelligent by Design: Build an AI Agent",
+    issuer: "IBM SkillsBuild",
+    file: "/Sertifikasi/Sertifikat-IBM/Completion Certificate Intelligent by Design Build an AI Agent_ SkillsBuild.pdf",
+    category: "IBM",
+    color: "from-blue-700 to-cyan-600",
+  },
+  {
+    name: "Introduction to Large Language Models",
+    issuer: "IBM SkillsBuild",
+    file: "/Sertifikasi/Sertifikat-IBM/Completion Certificate Introduction to LLM_ SkillsBuild.pdf",
+    category: "IBM",
+    color: "from-blue-700 to-cyan-600",
+  },
+  {
+    name: "Lab: Troubleshoot Your Code Using IBM Bob",
+    issuer: "IBM SkillsBuild",
+    file: "/Sertifikasi/Sertifikat-IBM/Completion Certificate Lab Troubleshoot Your Code Using IBM Bob _ SkillsBuild.pdf",
+    category: "IBM",
+    color: "from-blue-700 to-cyan-600",
+  },
+  {
     name: "IBM AI Literacy Badge",
     issuer: "IBM",
     file: "/Sertifikasi/Sertifikat-IBM/AILiteracy_Badge20260802-8-8m26k3.pdf",
@@ -208,6 +245,15 @@ const certificates: Certificate[] = [
     file: "/Sertifikasi/Sertifikat-IBM/IBMDesign20260802-8-smkwkd.pdf",
     category: "IBM",
     color: "from-blue-700 to-cyan-600",
+  },
+
+  // RevoU
+  {
+    name: "Intro to Data Analytics (Mini Course)",
+    issuer: "RevoU",
+    file: "/Sertifikasi/Sertifikat-Revou/DAMC_nawfalirfan052@gmail.com_DAMC-270426-01-1-00074 (1).pdf",
+    category: "RevoU",
+    color: "from-amber-500 to-yellow-600",
   },
 
   // Amazon / AWS
@@ -383,6 +429,13 @@ const certificates: Certificate[] = [
 
   // Umum
   {
+    name: "Juara 3 Lomba UI/UX Design Kategori Mahasiswa",
+    issuer: "HIMASI",
+    file: "/Sertifikasi/Sertifikat-Umum/Nawfal Irfan Ramadhan.pdf",
+    category: "Umum",
+    color: "from-slate-500 to-gray-700",
+  },
+  {
     name: "BEC Software Engineering 2025",
     issuer: "Bina Edukasi Cendekia",
     file: "/Sertifikasi/Sertifikat-Umum/BEC-XII-19251710-SWE2025.pdf",
@@ -412,13 +465,14 @@ const certificates: Certificate[] = [
   },
 ];
 
-const categories = ["All", "Microsoft", "Google", "IBM", "Amazon", "Dicoding", "Komdigi", "Udemy", "Kompetensi", "Umum"];
+const categories = ["All", "Microsoft", "Google", "IBM", "Amazon", "RevoU", "Dicoding", "Komdigi", "Udemy", "Kompetensi", "Umum"];
 
 const categoryColors: Record<string, string> = {
   Microsoft: "from-blue-500 to-blue-700",
   Google: "from-red-500 to-yellow-500",
   IBM: "from-blue-700 to-cyan-600",
   Amazon: "from-orange-400 to-orange-600",
+  RevoU: "from-amber-500 to-yellow-600",
   Dicoding: "from-violet-500 to-purple-700",
   Komdigi: "from-green-600 to-emerald-700",
   Udemy: "from-rose-500 to-red-700",
@@ -432,11 +486,14 @@ export default function CertificatePage() {
       <ProfileHeader />
 
       <div className="pad-x mb-6">
-        <h1 className="text-balance text-left text-3xl font-semibold leading-[1.1] tracking-tight xs:text-4xl md:w-[60%] lg:text-5xl">
+        <p className="font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">
+          Verified Credentials &amp; Awards ({certificates.length})
+        </p>
+        <h1 className="mt-2 font-serif text-balance text-left text-4xl font-normal leading-[0.98] tracking-tight sm:text-5xl lg:text-6xl">
           Licenses &amp; Certifications
         </h1>
-        <p className="mt-3 text-muted-foreground text-base max-w-lg">
-          A collection of certificates earned across AI, Cloud, Web Development, and Cybersecurity from Microsoft, Google, AWS, and more.
+        <p className="mt-3 text-muted-foreground text-base max-w-xl">
+          {certificates.length} verified certificates and competition awards across AI Agents, Cloud Architecture, Data Analytics, UI/UX Design, Web Development, and Cybersecurity.
         </p>
       </div>
 
@@ -475,13 +532,14 @@ export default function CertificatePage() {
 
         {/* LinkedIn link */}
         <div className="mt-8 flex items-center gap-x-2 text-sm text-muted-foreground">
-          <span>View all 29+ certifications on</span>
+          <span>View all {certificates.length} verified credentials on</span>
           <Link
             href="https://www.linkedin.com/in/nawfal-irfan/details/certifications/"
             target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center gap-x-1 font-medium text-foreground hover:underline"
           >
-            LinkedIn <TbExternalLink size={13} />
+            LinkedIn <TbExternalLink aria-hidden="true" size={13} />
           </Link>
         </div>
       </div>

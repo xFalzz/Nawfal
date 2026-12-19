@@ -33,7 +33,7 @@ export function GlobalCommandPalette() {
     { label: "Case Study: Kelir", path: "/projects/kelir", icon: <FolderGit2 className="h-4 w-4" />, category: "Case Study", description: "3D WebGL cultural heritage, MediaPipe hands & BM25 AI" },
     { label: "Case Study: Verdara", path: "/projects/verdara", icon: <FolderGit2 className="h-4 w-4" />, category: "Case Study", description: "Meta Global AI Hackathon 3D living eco-town & SAM 3.1" },
     { label: "Case Study: Nawfal UI Kit", path: "/projects/nawfal-ui", icon: <Layers className="h-4 w-4" />, category: "Case Study", description: "56 source-owned monochrome components & CLI architecture" },
-    { label: "Certificates & Credentials", path: "/certificate", icon: <Award className="h-4 w-4" />, category: "Achievements", description: "48+ Google, IBM & Coursera certs" },
+    { label: "Certificates & Credentials", path: "/certificate", icon: <Award className="h-4 w-4" />, category: "Achievements", description: "58 Microsoft, Google, IBM SkillsBuild, AWS & RevoU certs" },
     { label: "Photography Gallery", path: "/photography", icon: <Camera className="h-4 w-4" />, category: "Gallery", description: "Visual & street photography showcase" },
     { label: "UI Kit Components", path: "/components?tab=components", icon: <Layers className="h-4 w-4" />, category: "UI Kit", description: "56 monochrome React primitives" },
     { label: "Enterprise Documentation", path: "/components?tab=documents", icon: <BookOpen className="h-4 w-4" />, category: "Docs", description: "CLI installation & component architecture" },
