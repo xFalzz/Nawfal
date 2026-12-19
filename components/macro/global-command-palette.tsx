@@ -29,7 +29,7 @@ export function GlobalCommandPalette() {
   const navItems: NavItem[] = [
     { label: "Home Page", path: "/", icon: <Home className="h-4 w-4" />, category: "Navigation", description: "Return to landing page" },
     { label: "About Nawfal", path: "/about", icon: <User className="h-4 w-4" />, category: "Profile", description: "Biography, education & experience" },
-    { label: "Featured Projects", path: "/projects", icon: <FolderGit2 className="h-4 w-4" />, category: "Work", description: "Verdara (Meta AI Hackathon), Hijara, KURA, macOS Sequoia" },
+    { label: "Featured Projects", path: "/projects", icon: <FolderGit2 className="h-4 w-4" />, category: "Work", description: "Kelir (3D Heritage AI), Verdara (Meta AI), Hijara, KURA" },
     { label: "Certificates & Credentials", path: "/certificate", icon: <Award className="h-4 w-4" />, category: "Achievements", description: "48+ Google, IBM & Coursera certs" },
     { label: "Photography Gallery", path: "/photography", icon: <Camera className="h-4 w-4" />, category: "Gallery", description: "Visual & street photography showcase" },
     { label: "UI Kit Components", path: "/components?tab=components", icon: <Layers className="h-4 w-4" />, category: "UI Kit", description: "56 monochrome React primitives" },

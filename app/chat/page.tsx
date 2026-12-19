@@ -17,13 +17,13 @@ export const metadata: Metadata = {
     "Software Engineer",
   ],
   alternates: {
-    canonical: "https://nawfal.vercel.app/chat",
+    canonical: "https://nawfal.site/chat",
   },
   openGraph: {
     title: "Chat Room & AI Assistant | Nawfal Irfan Ramadhan",
     description:
       "Join the conversation and connect with Nawfal Irfan Ramadhan's digital assistant in real-time.",
-    url: "https://nawfal.vercel.app/chat",
+    url: "https://nawfal.site/chat",
     siteName: "Nawfal Irfan Ramadhan",
     locale: "en_US",
     type: "website",
@@ -66,13 +66,13 @@ export default function ChatPage() {
           "@type": "ListItem",
           position: 1,
           name: "Home",
-          item: "https://nawfal.vercel.app",
+          item: "https://nawfal.site",
         },
         {
           "@type": "ListItem",
           position: 2,
           name: "Chat",
-          item: "https://nawfal.vercel.app/chat",
+          item: "https://nawfal.site/chat",
         },
       ],
     },

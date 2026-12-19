@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     title: "Professional Licenses & 48+ Certifications — Nawfal Irfan Ramadhan",
     description:
       "Explore 48+ verified technical credentials earned by Nawfal Irfan Ramadhan from Microsoft, Google Cloud, AWS, and Dicoding.",
-    url: "https://nawfal.vercel.app/certificate",
+    url: "https://nawfal.site/certificate",
   },
 };
 

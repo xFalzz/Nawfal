@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     title: "Nawfal UI Kit — Enterprise Monochromatic React & Multi-Framework UI Library",
     description:
       "56+ production-ready, source-owned enterprise components for Next.js 15, React 19, Vue 3, and HTML5. Crafted with strict monochromatic precision by Nawfal Irfan Ramadhan.",
-    url: "https://nawfal.vercel.app/components",
+    url: "https://nawfal.site/components",
     type: "website",
   },
 };

@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Visual Photography & Perspectives — Nawfal Irfan Ramadhan",
     description: "Visual media collection and photography gallery by Nawfal Irfan Ramadhan (@nawfaljr__).",
-    url: "https://nawfal.vercel.app/photography",
+    url: "https://nawfal.site/photography",
   },
 };
 

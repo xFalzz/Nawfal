@@ -103,13 +103,22 @@ export const KNOWLEDGE_BASE = {
     { name: "Microsoft Excel Comprehensive Guide", issuer: "Udemy", category: "Udemy" }
   ],
   techStack: [
-    "React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS",
+    "React", "Next.js", "Svelte 5", "TypeScript", "JavaScript", "Tailwind CSS",
     "Node.js", "Firebase", "Supabase", "MySQL", "PostgreSQL",
     "Git", "GitHub", "Cloudflare", "AWS Cloud", "Google Cloud", "Prisma",
-    "Framer Motion", "Canvas API", "Gemini AI", "Python", "OpenCV", "MediaPipe",
+    "Framer Motion", "Canvas API", "Web Audio API", "Gemini AI", "Okapi BM25", "Python", "OpenCV", "MediaPipe",
     "Three.js / React Three Fiber", "Meta SAM 3.1", "Meta AI / Llama", "RAWG API", "TMDB API"
   ],
   projects: [
+    {
+      name: "Kelir (ꦏꦼꦭꦶꦂ) - Spatial Cultural Heritage 3D",
+      type: "Competition Project (WebGL 3D, Digital Twin CAD & Cultural AI)",
+      stack: ["Svelte 5", "TypeScript", "Three.js (WebGL PBR/CAD)", "MediaPipe Hands", "Web Audio API", "Gemini AI + Okapi BM25", "PWA"],
+      description: "Progressive web app and procedural 3D WebGL exhibition mapping five Indonesian heritage artifacts (keris, gamelan saron, batik, joglo architecture, and wayang kulit) across five spatial rooms with CAD anatomy inspection, 21-point local MediaPipe hand gesture control, Web Audio karawitan synthesis, 86 Hanacaraka Javanese script characters, and the Pamomong Nusantara reference-grounded AI agent.",
+      status: "Live",
+      url: "https://kelir-phi.vercel.app/",
+      github: "https://github.com/xFalzz/kelir"
+    },
     {
       name: "Verdara - Spatial Eco-Twin (Living Eco-Town)",
       type: "Hackathon Project (Meta Global AI Hackathon by Cerebral Valley)",
@@ -152,8 +161,8 @@ export const KNOWLEDGE_BASE = {
       name: "Nawfal UI Kit & Enterprise CLI",
       type: "Open Source Component Library & CLI Engine",
       stack: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "Node CLI"],
-      description: "Enterprise UI component registry and copy-paste CLI engine (npx nawfal-ui@latest) featuring 48+ interactive components, live playground, and Tailwind design studio.",
-      url: "https://nawfal.vercel.app/components",
+      description: "Enterprise UI component registry and copy-paste CLI engine (npx nawfal-ui@latest) featuring 56+ interactive components, live playground, and Tailwind design studio.",
+      url: "https://nawfal.site/components",
       github: "https://github.com/xFalzz/nawfal-ui"
     },
     {
@@ -215,12 +224,12 @@ export const KNOWLEDGE_BASE = {
     instagram: "@nawfaljr__",
     githubId: "xFalzz",
     github: "https://github.com/xFalzz",
-    website: "nawfal.vercel.app",
+    website: "nawfal.site",
     fiverr: "Available on Fiverr for freelance web development"
   },
   inspirations: [
     "WPU (Sandhika Galih)", "Kelas Terbuka", "Sekolah Koding", "Petani Kode",
     "FreeCodeCamp", "CodeWithChris", "Theodevoid", "Dea.Afrizal"
   ],
-  lastUpdated: "August 2026"
+  lastUpdated: "December 2026"
 };

@@ -106,7 +106,7 @@ Usage:
   };
 
   const configSnippet = `{
-  "$schema": "https://nawfal.vercel.app/schema.json",
+  "$schema": "https://nawfal.site/schema.json",
   "version": "5.3.2",
   "style": "monochrome-enterprise",
   "rsc": true,
@@ -177,7 +177,7 @@ export const springPresets = {
 
           <div className="flex items-center gap-2 font-mono text-xs">
             <a
-              href="https://nawfal.vercel.app/schema.json"
+              href="https://nawfal.site/schema.json"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-1.5 rounded-lg border border-neutral-300 bg-neutral-100 px-3 py-1.5 text-[11px] font-bold text-neutral-800 dark:border-neutral-700 dark:bg-neutral-900 dark:text-white hover:bg-neutral-200 dark:hover:bg-neutral-800 transition-all"
@@ -245,7 +245,7 @@ export const springPresets = {
               </h4>
               <pre className="mt-3 overflow-x-auto rounded-lg border border-neutral-200 bg-neutral-50 p-4 text-[11px] leading-relaxed text-neutral-800 dark:border-neutral-800 dark:bg-black dark:text-neutral-300">
                 <code>{`my-nextjs-app/
-├── nawfal-ui.json             # Nawfal UI project config (schema: https://nawfal.vercel.app/schema.json)
+├── nawfal-ui.json             # Nawfal UI project config (schema: https://nawfal.site/schema.json)
 ├── lib/
 │   └── utils.ts              # cn() class merger helper (clsx + tailwind-merge)
 └── components/
@@ -321,7 +321,7 @@ export const springPresets = {
                 </span>
                 <div className="flex items-center gap-3">
                   <a
-                    href="https://nawfal.vercel.app/schema.json"
+                    href="https://nawfal.site/schema.json"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-[10px] text-sky-500 underline flex items-center gap-1"

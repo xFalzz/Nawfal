@@ -61,6 +61,44 @@ export default function Page() {
               type="single"
               collapsible
             >
+              <AccordionItem value="item-kelir">
+                <AccordionTrigger>Kelir - Spatial Cultural Heritage 3D</AccordionTrigger>
+                <AccordionContent>
+                  <p className="mb-4 text-muted-foreground">
+                    Competition project mapping five Indonesian heritage artifacts (keris, gamelan saron, batik, joglo, and wayang kulit) into five procedural{" "}
+                    <span className="text-foreground">WebGL 3D</span> rooms with{" "}
+                    <span className="text-foreground">Svelte 5</span>, CAD anatomy inspection, 21-point{" "}
+                    <span className="text-foreground">MediaPipe Hands</span> gesture control, 86 Hanacaraka characters, and the Pamomong Nusantara AI agent.
+                  </p>
+                  <div className="flex items-center justify-between gap-x-4">
+                    <div className="flex items-center gap-x-2">
+                      <Badge
+                        variant="secondary"
+                        className="relative flex w-fit items-center gap-x-2 rounded-full"
+                      >
+                        <div className="h-1.5 w-1.5 rounded-full bg-green-500" />
+                        Live
+                      </Badge>
+                      <Link
+                        href="https://github.com/xFalzz/kelir"
+                        target="_blank"
+                        className="rounded-sm border bg-popover px-2 py-0.5 text-popover-foreground hover:bg-accent transition-colors"
+                      >
+                        <code className="text-xs font-medium">GitHub</code>
+                      </Link>
+                    </div>
+                    <Link
+                      href="https://kelir-phi.vercel.app/"
+                      target="_blank"
+                      className="rounded-sm border bg-popover px-2 text-popover-foreground"
+                    >
+                      <code className="text-xs font-medium md:text-sm">
+                        Visit Project
+                      </code>
+                    </Link>
+                  </div>
+                </AccordionContent>
+              </AccordionItem>
               <AccordionItem value="item-verdara">
                 <AccordionTrigger>Verdara - Spatial Eco-Twin 🌿</AccordionTrigger>
                 <AccordionContent>

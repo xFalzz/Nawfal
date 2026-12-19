@@ -63,7 +63,7 @@ if (command === "init") {
   const configPath = path.join(cwd, "nawfal-ui.json");
 
   const defaultConfig = {
-    $schema: "https://nawfal.vercel.app/schema.json",
+    $schema: "https://nawfal.site/schema.json",
     version: "5.3.1",
     style: "monochrome-enterprise",
     language: isJs ? "javascript" : "typescript",
@@ -125,7 +125,7 @@ export function cn(...inputs: ClassValue[]) {
   console.log("\x1b[36m%s\x1b[0m", "==================================================");
   console.log("\nNext Steps:");
   console.log(`  1. Add a component: \x1b[33mnpx nawfal-ui add ai-reasoning-accordion${isJs ? " --js" : ""}\x1b[0m`);
-  console.log("  2. Explore components online: \x1b[33mhttps://nawfal.vercel.app/components\x1b[0m\n");
+  console.log("  2. Explore components online: \x1b[33mhttps://nawfal.site/components\x1b[0m\n");
   process.exit(0);
 }
 

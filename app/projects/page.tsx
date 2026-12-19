@@ -5,6 +5,7 @@ import { ProjectShowcase } from "@/components/projects/project-showcase";
 import TechStack from "@/components/macro/tech-stack";
 
 // Assets
+import KelirImage from "@/public/images/projects/kelir.png";
 import VerdaraImage from "@/public/images/projects/verdara.png";
 import MacOSImage from "@/public/images/projects/MacOS-clone.jpg";
 import QRQuickImage from "@/public/images/projects/OpenGraphIMG.jpg";
@@ -21,9 +22,11 @@ import SnakesImage from "@/public/images/projects/snakess.png";
 export const metadata: Metadata = {
   title: "Engineering Projects & Architecture — Nawfal Irfan Ramadhan",
   description:
-    "Explore fullstack software engineering and AI projects built by Nawfal Irfan Ramadhan, including Verdara (Meta Global AI Hackathon by Cerebral Valley), Nawfal UI Kit, Hijara, macOS Sequoia Clone, and KURA AI.",
+    "Explore fullstack software engineering and AI projects built by Nawfal Irfan Ramadhan, including Kelir (3D Spatial Cultural Heritage & AI), Verdara (Meta Global AI Hackathon by Cerebral Valley), Nawfal UI Kit, Hijara, macOS Sequoia Clone, and KURA AI.",
   keywords: [
     "Nawfal Irfan Ramadhan Projects",
+    "Kelir Spatial Cultural Heritage",
+    "Kelir WebGL 3D",
     "Verdara Spatial Eco-Twin",
     "Meta Global AI Hackathon",
     "Cerebral Valley Hackathon",
@@ -41,12 +44,21 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Engineering Projects & Architecture — Nawfal Irfan Ramadhan",
     description:
-      "Explore production-grade fullstack software applications, AI models, and open-source systems engineered by Nawfal Irfan Ramadhan, featuring Verdara (Meta Global AI Hackathon).",
-    url: "https://nawfal.vercel.app/projects",
+      "Explore production-grade fullstack software applications, AI models, and open-source systems engineered by Nawfal Irfan Ramadhan, featuring Kelir and Verdara.",
+    url: "https://nawfal.site/projects",
   },
 };
 
 const Projects = [
+  {
+    name: "Kelir - Spatial Cultural Heritage",
+    url: "https://kelir-phi.vercel.app/",
+    image: KelirImage,
+    type: "Competition Project | 3D WebGL & Cultural AI",
+    stack: ["Svelte 5", "Three.js", "MediaPipe", "Gemini AI"],
+    price: "Live",
+    category: "AI & 3D Graphics",
+  },
   {
     name: "Verdara - Spatial Eco-Twin",
     url: "https://verdaraa.vercel.app/",

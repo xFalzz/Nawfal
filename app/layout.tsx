@@ -11,19 +11,21 @@ import "./globals.css";
 import ClientLayout from "./client-layout";
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://nawfal.vercel.app'),
+  metadataBase: new URL('https://nawfal.site'),
   title: {
     default: "Nawfal Irfan Ramadhan — Fullstack Software Engineer & AI Systems Architect",
     template: "%s | Nawfal Irfan Ramadhan"
   },
   description:
-    "Official portfolio and ecosystem of Nawfal Irfan Ramadhan (xFalzz). Fullstack Software Engineer, AI Systems Architect, and Creator of Verdara (Meta Global AI Hackathon) & Nawfal UI Kit. Explore production-grade web applications, 48+ verified certifications, and UI architecture.",
+    "Official portfolio and ecosystem of Nawfal Irfan Ramadhan (xFalzz). Fullstack Software Engineer, AI Systems Architect, and Creator of Kelir, Verdara (Meta Global AI Hackathon), and Nawfal UI Kit. Explore production-grade web applications, 48+ verified certifications, and UI architecture.",
   keywords: [
     "Nawfal",
     "Nawfal Irfan Ramadhan",
     "Nawfal Irfan",
     "Nawfal Ramadhan",
     "xFalzz",
+    "Kelir",
+    "Kelir Spatial Cultural Heritage",
     "Verdara",
     "Verdara Spatial Eco-Twin",
     "Meta Global AI Hackathon",
@@ -35,7 +37,7 @@ export const metadata: Metadata = {
     "AI Systems Architect",
     "Nawfal UI Kit",
     "nawfal-ui",
-    "nawfal.vercel.app",
+    "nawfal.site",
     "Informatika Universitas Bina Sarana Informatika",
     "Next.js 15",
     "React 19",
@@ -44,7 +46,7 @@ export const metadata: Metadata = {
     "Three.js React",
     "UI/UX Designer"
   ],
-  authors: [{ name: "Nawfal Irfan Ramadhan", url: "https://nawfal.vercel.app" }],
+  authors: [{ name: "Nawfal Irfan Ramadhan", url: "https://nawfal.site" }],
   creator: "Nawfal Irfan Ramadhan",
   publisher: "Nawfal Irfan Ramadhan",
   alternates: {
@@ -57,7 +59,7 @@ export const metadata: Metadata = {
     type: "profile",
     locale: "id_ID",
     alternateLocale: ["en_US"],
-    url: "https://nawfal.vercel.app",
+    url: "https://nawfal.site",
     title: "Nawfal Irfan Ramadhan — Fullstack Software Engineer & AI Systems Architect",
     description: "Official portfolio of Nawfal Irfan Ramadhan (xFalzz). Fullstack Software Engineer, AI Systems Architect, and Creator of Nawfal UI Kit.",
     siteName: "Nawfal Irfan Ramadhan Portfolio",
@@ -94,7 +96,7 @@ const globalJsonLd = {
   "@graph": [
     {
       "@type": "Person",
-      "@id": "https://nawfal.vercel.app/#person",
+      "@id": "https://nawfal.site/#person",
       name: "Nawfal Irfan Ramadhan",
       givenName: "Nawfal Irfan",
       familyName: "Ramadhan",
@@ -108,8 +110,8 @@ const globalJsonLd = {
         "@type": "CollegeOrUniversity",
         name: "Universitas Bina Sarana Informatika"
       },
-      url: "https://nawfal.vercel.app",
-      image: "https://nawfal.vercel.app/images/falz.jpg",
+      url: "https://nawfal.site",
+      image: "https://nawfal.site/images/falz.jpg",
       gender: "Male",
       nationality: "Indonesian",
       knowsAbout: [
@@ -133,22 +135,22 @@ const globalJsonLd = {
     },
     {
       "@type": "WebSite",
-      "@id": "https://nawfal.vercel.app/#website",
-      url: "https://nawfal.vercel.app",
+      "@id": "https://nawfal.site/#website",
+      url: "https://nawfal.site",
       name: "Nawfal Irfan Ramadhan — Official Portfolio & UI Kit Ecosystem",
       description: "Explore projects, certifications, interactive UI components, and software engineering articles by Nawfal Irfan Ramadhan.",
       publisher: {
-        "@id": "https://nawfal.vercel.app/#person"
+        "@id": "https://nawfal.site/#person"
       },
       inLanguage: ["en-US", "id-ID"]
     },
     {
       "@type": "ProfilePage",
-      "@id": "https://nawfal.vercel.app/#profilepage",
-      url: "https://nawfal.vercel.app",
+      "@id": "https://nawfal.site/#profilepage",
+      url: "https://nawfal.site",
       name: "Nawfal Irfan Ramadhan Profile",
       mainEntity: {
-        "@id": "https://nawfal.vercel.app/#person"
+        "@id": "https://nawfal.site/#person"
       }
     }
   ]

@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     title: "About Nawfal Irfan Ramadhan — Fullstack Software Engineer",
     description:
       "Fullstack Software Engineer and AI Systems Architect based in Yogyakarta. Information Systems student at UBSI, certified in Microsoft AI and Google Cloud.",
-    url: "https://nawfal.vercel.app/about",
+    url: "https://nawfal.site/about",
   },
 };
 
@@ -63,7 +63,7 @@ const Page = () => {
             I don&apos;t just write code, I build products.
           </p>
           <p className="text-sm">
-            <span className="font-medium text-foreground">Tech Stack:</span> Next.js, React, TypeScript, Tailwind CSS, Node.js, Python, Three.js, Meta SAM, Firebase, Google Cloud.
+            <span className="font-medium text-foreground">Tech Stack:</span> Next.js, React, Svelte 5, TypeScript, Tailwind CSS, Node.js, Python, Three.js, Meta SAM, Firebase, Google Cloud.
           </p>
         </div>
       </div>

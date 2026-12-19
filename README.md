@@ -5,7 +5,7 @@
 
   <p>
     <a href="https://www.npmjs.com/package/nawfal-ui"><img src="https://img.shields.io/npm/v/nawfal-ui?style=for-the-badge&color=000000&label=NPM%20Version" alt="npm version" /></a>
-    <a href="https://nawfal.vercel.app/components"><img src="https://img.shields.io/badge/Live_Playground-nawfal.vercel.app-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Playground" /></a>
+    <a href="https://nawfal.site/components"><img src="https://img.shields.io/badge/Live_Playground-nawfal.site-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Playground" /></a>
     <a href="https://github.com/xFalzz/nawfal-ui/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-000000?style=for-the-badge" alt="license" /></a>
     <a href="https://github.com/xFalzz/nawfal-ui"><img src="https://img.shields.io/badge/Components-56%20Verified-000000?style=for-the-badge" alt="components" /></a>
   </p>
@@ -77,7 +77,7 @@ npx nawfal-ui@latest list
 
 Explore live previews, test geometry controls, switch theme canvases (*Obsidian, Graphite, Pure-Light*), and copy assembly blocks directly:
 
-👉 **[nawfal.vercel.app/components](https://nawfal.vercel.app/components)**
+👉 **[nawfal.site/components](https://nawfal.site/components)**
 
 ---
 
@@ -85,8 +85,9 @@ Explore live previews, test geometry controls, switch theme canvases (*Obsidian,
 
 | Project | Description | Stack | Links |
 | :--- | :--- | :--- | :--- |
+| **Kelir (`ꦏꦼꦭꦶꦂ`)** | Procedural 3D WebGL exhibition & Digital Twin CAD platform for Indonesian cultural heritage with MediaPipe hand gestures & Pamomong Nusantara AI agent. | `Svelte 5` `Three.js` `MediaPipe` `Gemini AI` | [Live Site](https://kelir-phi.vercel.app/) • [GitHub](https://github.com/xFalzz/kelir) |
 | **Verdara** | 3D Spatial Living Eco-Town built for the Meta Global AI Hackathon by Cerebral Valley. Features Meta SAM 3.1 & Meta AI specialists. | `Meta SAM 3.1` `Meta AI` `Three.js` `Next 15` | [Live Site](https://verdaraa.vercel.app/) • [GitHub](https://github.com/xFalzz/verdara) |
-| **Nawfal UI Kit** | Enterprise monochromatic UI library & multi-framework CLI engine with 56+ verified primitives. | `Next.js 15` `React 19` `Framer Motion` `Tailwind` | [Live Hub](https://nawfal.vercel.app/components) • [NPM](https://www.npmjs.com/package/nawfal-ui) |
+| **Nawfal UI Kit** | Enterprise monochromatic UI library & multi-framework CLI engine with 56+ verified primitives. | `Next.js 15` `React 19` `Framer Motion` `Tailwind` | [Live Hub](https://nawfal.site/components) • [NPM](https://www.npmjs.com/package/nawfal-ui) |
 | **Hijara** | AI-powered sustainability intelligence platform built for Google #JuaraVibeCoding. | `Gemini Vision` `Cloud Run` `Next.js` | [Live Site](https://hijara.vercel.app/) |
 | **KURA** | Game discovery and encyclopedia platform with 897,000+ games. | `Next.js` `TypeScript` `RAWG API` `Firebase` | [Live Site](https://kuraa.vercel.app) |
 
@@ -95,7 +96,7 @@ Explore live previews, test geometry controls, switch theme canvases (*Obsidian,
 ### 📬 Author & Connect
 
 - 👤 **Creator**: **Nawfal Irfan Ramadhan** (Kasihan, Yogyakarta, Indonesia)
-- 🌐 **Website**: [nawfal.vercel.app](https://nawfal.vercel.app)
+- 🌐 **Website**: [nawfal.site](https://nawfal.site)
 - 📧 **Email**: [nawfalirfan005@gmail.com](mailto:nawfalirfan005@gmail.com)
 - 💼 **LinkedIn**: [Nawfal Irfan Ramadhan](https://www.linkedin.com/in/nawfal-irfan/)
 - 📷 **Instagram**: [@nawfaljr__](https://instagram.com/nawfaljr__)
