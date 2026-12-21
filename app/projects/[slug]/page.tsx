@@ -50,12 +50,14 @@ export default function CaseStudyPage({
   if (!study) notFound();
 
   const currentIndex = CASE_STUDIES.findIndex((s) => s.slug === study.slug);
+  const prevStudy =
+    CASE_STUDIES[(currentIndex - 1 + CASE_STUDIES.length) % CASE_STUDIES.length];
   const nextStudy = CASE_STUDIES[(currentIndex + 1) % CASE_STUDIES.length];
 
   return (
     <article className="flex w-full flex-col bg-background text-foreground">
       {/* Top Breadcrumb Rail */}
-      <div className="pad-x border-b border-border py-3.5">
+      <div className="pad-x flex items-center justify-between gap-3 border-b border-border py-3.5">
         <Link
           href="/projects"
           className="kinetic-press inline-flex min-h-[40px] items-center gap-2 font-mono text-xs uppercase tracking-wider text-muted-foreground hover:text-foreground"
@@ -63,6 +65,9 @@ export default function CaseStudyPage({
           <ArrowLeft aria-hidden="true" className="h-3.5 w-3.5" />
           <span>Back to All Projects</span>
         </Link>
+        <span className="font-mono text-xs tabular-nums text-muted-foreground">
+          Case Study {study.index} / {String(CASE_STUDIES.length).padStart(2, "0")}
+        </span>
       </div>
 
       {/* Clean Header */}
@@ -90,32 +95,40 @@ export default function CaseStudyPage({
           </div>
 
           <div className="flex flex-wrap gap-2.5 lg:col-span-4 lg:justify-end">
-            <a
-              href={study.liveUrl}
-              target={
-                study.liveUrl.startsWith("https://nawfal.site")
-                  ? "_self"
-                  : "_blank"
-              }
-              rel={
-                study.liveUrl.startsWith("https://nawfal.site")
-                  ? undefined
-                  : "noopener noreferrer"
-              }
-              className="kinetic-press inline-flex min-h-[44px] items-center gap-2 rounded-md bg-primary px-5 py-2.5 font-sans text-xs font-semibold uppercase tracking-wide text-primary-foreground hover:opacity-90"
-            >
-              <span>Open Live Project</span>
-              <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
-            </a>
-            <a
-              href={study.repoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="kinetic-press inline-flex min-h-[44px] items-center gap-2 rounded-md border border-border bg-card px-4 py-2.5 text-xs font-medium text-foreground hover:bg-muted"
-            >
-              <Code2 aria-hidden="true" className="h-4 w-4" />
-              <span>Source Code</span>
-            </a>
+            {study.liveUrl && (
+              <a
+                href={study.liveUrl}
+                target={
+                  study.liveUrl.startsWith("https://nawfal.site")
+                    ? "_self"
+                    : "_blank"
+                }
+                rel={
+                  study.liveUrl.startsWith("https://nawfal.site")
+                    ? undefined
+                    : "noopener noreferrer"
+                }
+                className="kinetic-press inline-flex min-h-[44px] items-center gap-2 rounded-md bg-primary px-5 py-2.5 font-sans text-xs font-semibold uppercase tracking-wide text-primary-foreground hover:opacity-90"
+              >
+                <span>Open Live Project</span>
+                <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+              </a>
+            )}
+            {study.repoUrl && (
+              <a
+                href={study.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`kinetic-press inline-flex min-h-[44px] items-center gap-2 rounded-md px-4 py-2.5 text-xs font-medium ${
+                  study.liveUrl
+                    ? "border border-border bg-card text-foreground hover:bg-muted"
+                    : "bg-primary font-sans font-semibold uppercase tracking-wide text-primary-foreground hover:opacity-90"
+                }`}
+              >
+                <Code2 aria-hidden="true" className="h-4 w-4" />
+                <span>Source Code</span>
+              </a>
+            )}
             {study.extraUrl && (
               <a
                 href={study.extraUrl.href}
@@ -303,8 +316,21 @@ npx nawfal-ui add spotlight-bento-grid --html`}</code>
         </div>
       </section>
 
-      {/* Next Case Study Navigation */}
+      {/* Previous / Next Case Study Navigation */}
       <section className="pad-x border-t border-border bg-card py-14 md:py-20">
+        <div className="mb-8 flex items-center justify-between border-b border-border pb-4 font-mono text-xs text-muted-foreground">
+          <Link
+            href={`/projects/${prevStudy.slug}`}
+            className="inline-flex min-h-[36px] items-center gap-1.5 hover:text-foreground"
+          >
+            <ArrowLeft aria-hidden="true" className="h-3.5 w-3.5" />
+            <span>Prev: {prevStudy.title}</span>
+          </Link>
+          <span className="tabular-nums">
+            {study.index} / {String(CASE_STUDIES.length).padStart(2, "0")}
+          </span>
+        </div>
+
         <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
           Next Case Study
         </p>

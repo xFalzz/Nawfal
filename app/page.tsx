@@ -237,29 +237,40 @@ export default function Page() {
                 <AccordionTrigger>QRQuick</AccordionTrigger>
                 <AccordionContent>
                   <p className="mb-4 text-muted-foreground">
-                    Fast QR code generator built for direct sharing and customization with{" "}
-                    <span className="text-foreground">TypeScript</span>,{" "}
-                    <span className="text-foreground">Next.js</span>, and{" "}
-                    <span className="text-foreground">Prisma</span>.
+                    Optical Print Proof QR Studio (14 QR types, A6/A4 PDF &amp; QRIS CRC-16 standees), Smart URL Shortener with analytics, Bulk CSV-to-ZIP, and Gemini AI built with{" "}
+                    <span className="text-foreground">Next.js 16</span>,{" "}
+                    <span className="text-foreground">React 19</span>,{" "}
+                    <span className="text-foreground">Prisma 7 + PostgreSQL</span>, and{" "}
+                    <span className="text-foreground">Better Auth</span>.
                   </p>
-                  <div className="flex items-center justify-between gap-x-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <Badge
                       variant="secondary"
                       className="relative flex w-fit items-center gap-x-2 rounded-full"
                     >
                       <div className="h-1.5 w-1.5 rounded-full bg-emerald-600 dark:bg-emerald-500" />
-                      Live
+                      Live · v5.0
                     </Badge>
-                    <Link
-                      href="https://qrquicks.vercel.app/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="rounded-sm border bg-popover px-2.5 py-1 text-popover-foreground transition-colors hover:bg-muted"
-                    >
-                      <code className="text-xs font-medium md:text-sm">
-                        Open Live Demo
-                      </code>
-                    </Link>
+                    <div className="flex items-center gap-2">
+                      <Link
+                        href="/projects/qrquick"
+                        className="rounded-sm border bg-popover px-2.5 py-1 text-popover-foreground transition-colors hover:bg-muted"
+                      >
+                        <code className="text-xs font-medium md:text-sm">
+                          Case Study
+                        </code>
+                      </Link>
+                      <Link
+                        href="https://qrquicks.vercel.app/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="rounded-sm border bg-popover px-2.5 py-1 text-popover-foreground transition-colors hover:bg-muted"
+                      >
+                        <code className="text-xs font-medium md:text-sm">
+                          Open Live Demo
+                        </code>
+                      </Link>
+                    </div>
                   </div>
                 </AccordionContent>
               </AccordionItem>

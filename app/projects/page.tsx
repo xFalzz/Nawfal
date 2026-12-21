@@ -8,8 +8,8 @@ import { KineticLineReveal } from "@/components/motion/kinetic-scroll";
 // Assets
 import KelirImage from "@/public/images/projects/kelir.png";
 import VerdaraImage from "@/public/images/projects/verdara.png";
+import QRQuickImage from "@/public/images/projects/qrquick.png";
 import MacOSImage from "@/public/images/projects/MacOS-clone.jpg";
-import QRQuickImage from "@/public/images/projects/OpenGraphIMG.jpg";
 import ParticleFlowSquashImage from "@/public/images/projects/particleflowsquash.png";
 import MoveiHubImage from "@/public/images/projects/MoveiHub.png";
 import KostAfifaImage from "@/public/images/projects/kost-afifa.png";
@@ -21,31 +21,29 @@ import KelasMM2Image from "@/public/images/projects/xiimm2.png";
 import SnakesImage from "@/public/images/projects/snakess.png";
 
 export const metadata: Metadata = {
-  title: "Engineering Projects & Architecture",
+  title: "Engineering Projects & Case Studies",
   description:
-    "Fullstack software engineering and AI projects built by Nawfal Irfan Ramadhan, including Kelir (3D Spatial Cultural Heritage & AI), Verdara (Meta Global AI Hackathon by Cerebral Valley), Nawfal UI Kit, Hijara, macOS Sequoia Clone, and KURA.",
+    "Fullstack software engineering, spatial 3D, and AI projects built by Nawfal Irfan Ramadhan with full architecture case studies, including Kelir, Verdara, QRQuick (Optical Print Proof QR & Smart Link Platform), Hijara, KURA, MoveiHub, and macOS Clone.",
   keywords: [
     "Nawfal Irfan Ramadhan Projects",
+    "QRQuick Optical Print Proof",
+    "QRQuick QR Studio Smart URL Shortener",
     "Kelir Spatial Cultural Heritage",
-    "Kelir WebGL 3D",
     "Verdara Spatial Eco-Twin",
     "Meta Global AI Hackathon",
-    "Cerebral Valley Hackathon",
-    "Meta SAM 3.1",
-    "Nawfal Portfolio Projects",
-    "Hijara Store E-Commerce",
-    "macOS Clone Next.js",
-    "KURA AI",
+    "Hijara AI Sustainability Platform",
+    "KURA Game Encyclopedia",
+    "MoveiHub TMDB OpenAI",
     "Nawfal UI Kit",
-    "Fullstack React Projects",
+    "Fullstack Case Studies",
   ],
   alternates: {
     canonical: "/projects",
   },
   openGraph: {
-    title: "Engineering Projects & Architecture | Nawfal Irfan Ramadhan",
+    title: "Engineering Projects & Case Studies | Nawfal Irfan Ramadhan",
     description:
-      "Production fullstack web applications, 3D spatial interfaces, and open-source tools built by Nawfal Irfan Ramadhan, featuring Kelir and Verdara.",
+      "Production fullstack web applications, Optical Print Proof QR platform (QRQuick), 3D spatial interfaces (Kelir & Verdara), and architecture case studies by Nawfal Irfan Ramadhan.",
     url: "https://nawfal.site/projects",
   },
 };
@@ -76,19 +74,35 @@ const Projects = [
     category: "AI & 3D Graphics",
   },
   {
+    name: "QRQuick - Optical Print Proof QR & Smart Link Platform",
+    url: "https://qrquicks.vercel.app/",
+    repoUrl: "https://github.com/xFalzz/QRQuick",
+    caseStudySlug: "qrquick",
+    featured: true,
+    image: QRQuickImage,
+    type: "Fullstack v5.0 | 14 QR Types, Smart Shortener, QRIS CRC-16 Standee, Bulk ZIP & Gemini AI",
+    stack: ["Next 16", "React 19", "Prisma 7 + PG", "Gemini AI"],
+    price: "Live",
+    category: "AI & Cloud",
+  },
+  {
     name: "Hijara - AI Sustainability Platform",
     url: "https://hijara.vercel.app/",
+    caseStudySlug: "hijara",
+    featured: true,
     image: HijaraImage,
-    type: "Google #JuaraVibeCoding Project",
-    stack: ["Gemini Vision", "Cloud Run", "Next 15"],
+    type: "Google #JuaraVibeCoding Project | Multimodal Eco-Guidance & Serverless Cloud Run",
+    stack: ["Gemini Vision", "Cloud Run", "Next 15", "TypeScript"],
     price: "Live",
     category: "AI & Cloud",
   },
   {
     name: "KURA - Game Encyclopedia",
     url: "https://kuraa.vercel.app",
+    repoUrl: "https://github.com/xFalzz/KURA",
+    caseStudySlug: "kura",
     image: KuraImage,
-    type: "Personal Project | 897k+ Games",
+    type: "Personal Project | 897k+ Games Catalog & Firebase Library",
     stack: ["Next", "TS", "RAWG API", "Firebase"],
     price: "Free",
     category: "Web Application",
@@ -96,8 +110,10 @@ const Projects = [
   {
     name: "MoveiHub",
     url: "https://moveihub.vercel.app/",
+    repoUrl: "https://github.com/xFalzz/MoveiHub",
+    caseStudySlug: "moveihub",
     image: MoveiHubImage,
-    type: "Personal Project | 21 Stars",
+    type: "Open Source Project | 26 GitHub Stars & OpenAI Recommender",
     stack: ["Next", "TS", "TMDB", "OpenAI"],
     price: "Free",
     category: "Web Application",
@@ -105,26 +121,32 @@ const Projects = [
   {
     name: "Particle Flow Squash",
     url: "https://particleflowsquash.vercel.app/",
+    repoUrl: "https://github.com/xFalzz/Particle-Flow-Squash",
+    caseStudySlug: "particle-flow-squash",
     image: ParticleFlowSquashImage,
-    type: "3D Gesture Interaction",
+    type: "3D Gesture Interaction | 15,000-Particle GPU WebGL Simulation",
     stack: ["MediaPipe", "R3F", "Three.js", "TS"],
     price: "Free",
     category: "AI & 3D Graphics",
   },
   {
     name: "nexus-vision",
-    url: "https://github.com/xFalzz/nexus-vision",
+    url: "",
+    repoUrl: "https://github.com/xFalzz/nexus-vision",
+    caseStudySlug: "nexus-vision",
     image: NexusVisionImage,
-    type: "Python AI Productivity Studio",
+    type: "Python AI Productivity Studio | OpenCV Vision & Air-Drawing Automation",
     stack: ["Python", "OpenCV", "MediaPipe", "AI"],
     price: "Free",
     category: "AI & Automation",
   },
   {
     name: "MacOS Clone",
-    url: "https://github.com/xFalzz/MacOS-clone",
+    url: "",
+    repoUrl: "https://github.com/xFalzz/MacOS-clone",
+    caseStudySlug: "macos-clone",
     image: MacOSImage,
-    type: "macOS Desktop Experience | 8 Stars",
+    type: "macOS Desktop Experience | 8 GitHub Stars & Draggable Window Manager",
     stack: ["Preact", "TypeScript", "SCSS"],
     price: "Free",
     category: "Web Application",
@@ -132,26 +154,20 @@ const Projects = [
   {
     name: "Kost Putri Afifa",
     url: "https://www.kostafifa.my.id/",
+    caseStudySlug: "kost-putri-afifa",
     image: KostAfifaImage,
-    type: "Freelance Client Project",
+    type: "Freelance Client Project | Yogyakarta Hospitality & Room Gallery",
     stack: ["Next 15", "React 19", "TS", "Firebase"],
     price: "Locked",
     category: "Client Project",
   },
   {
-    name: "QRQuick",
-    url: "https://qrquicks.vercel.app/",
-    image: QRQuickImage,
-    type: "QR Code Platform | 4 Stars",
-    stack: ["TypeScript", "Next", "Prisma"],
-    price: "Free",
-    category: "Utility Tool",
-  },
-  {
     name: "sinopsisp",
     url: "https://sinopsisp.vercel.app",
+    repoUrl: "https://github.com/xFalzz/sinopsisp",
+    caseStudySlug: "sinopsisp",
     image: SinopsispImage,
-    type: "Film & Game Analysis Blog",
+    type: "Film & Game Analysis Blog | 4 GitHub Stars & Headless CMS",
     stack: ["Next", "TS", "Tailwind", "CMS"],
     price: "Free",
     category: "Web Application",
@@ -159,8 +175,10 @@ const Projects = [
   {
     name: "Website XII MM 2",
     url: "https://xiidusemulti2.vercel.app",
+    repoUrl: "https://github.com/xFalzz/Website-KelasMM2",
+    caseStudySlug: "website-xii-mm-2",
     image: KelasMM2Image,
-    type: "SMK N 2 Sewon Memory Archive",
+    type: "SMK N 2 Sewon Memory Archive | 7 GitHub Stars & Zero-Dep Static Web",
     stack: ["JavaScript", "HTML5", "CSS3"],
     price: "Free",
     category: "Web Application",
@@ -168,8 +186,10 @@ const Projects = [
   {
     name: "Snakes Community",
     url: "https://snakes-zeta.vercel.app/",
+    repoUrl: "https://github.com/xFalzz/Snakes",
+    caseStudySlug: "snakes-community",
     image: SnakesImage,
-    type: "Herpetology Community Platform",
+    type: "Herpetology Community Platform | 5 GitHub Stars & Species Directory",
     stack: ["JavaScript", "Tailwind", "Node.js"],
     price: "Free",
     category: "Web Application",
@@ -185,7 +205,7 @@ const Page = () => {
       <header className="border-b border-border/80">
         <div className="pad-x flex flex-col gap-4 py-14 md:py-20">
           <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
-            Projects · 2024 to 2026
+            Projects · 2024 to 2026 · All 13 Works Include Full Case Studies
           </p>
           <h1 className="font-sans text-[clamp(2.4rem,5.8vw,4.8rem)] font-semibold leading-[0.98] tracking-[-0.035em] text-foreground">
             <KineticLineReveal immediate>
@@ -193,7 +213,7 @@ const Page = () => {
             </KineticLineReveal>
           </h1>
           <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-            Fullstack platforms, procedural 3D WebGL exhibitions, computer-vision prototypes, and developer tools built with Next.js, Svelte 5, TypeScript, Python, and Google Cloud.
+            Fullstack platforms, Optical Print Proof QR tooling, procedural 3D WebGL exhibitions, computer-vision prototypes, and developer tools built with Next.js, Svelte 5, TypeScript, Prisma, Python, and Google Cloud.
           </p>
         </div>
       </header>

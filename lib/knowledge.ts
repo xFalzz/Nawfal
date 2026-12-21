@@ -183,11 +183,12 @@ export const KNOWLEDGE_BASE = {
       github: "https://github.com/xFalzz/MacOS-clone"
     },
     {
-      name: "QRQuick",
-      type: "Personal Project",
-      stack: ["TypeScript", "Next.js", "Prisma", "React", "Tailwind CSS"],
-      description: "A functional QR code generator focusing on utility and simplicity.",
-      url: "https://qrquicks.vercel.app/"
+      name: "QRQuick (Optical Print Proof QR & Smart Link Platform v5.0)",
+      type: "Fullstack Production Platform (4 GitHub Stars)",
+      stack: ["Next.js 16", "React 19", "Tailwind CSS 4", "Prisma 7", "PostgreSQL", "Better Auth", "Gemini AI", "jsPDF", "jsQR", "JSZip", "Vitest"],
+      description: "Bilingual (EN/ID) print-ready QR Code Studio (14 QR types, WCAG contrast & jsQR verification, 2048px PNG/SVG, A6 standee & A4 sticker PDFs), Smart URL Shortener (custom alias, UTM, scrypt password gate, iOS/Android routing, 14-day analytics & CSV export), Bulk CSV-to-ZIP (up to 100), client-side EMVCo QRIS CRC-16 Standee Maker, server-managed Gemini AI Studio, and REST API v1.",
+      url: "https://qrquicks.vercel.app/",
+      github: "https://github.com/xFalzz/QRQuick"
     },
     {
       name: "Particle Flow Squash",

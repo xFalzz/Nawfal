@@ -112,7 +112,7 @@ export function ProjectShowcase({ projects }: ProjectShowcaseProps) {
         <div className="pad-x flex flex-col gap-5">
           <div className="flex items-center justify-between border-b border-border pb-3 font-mono text-xs text-muted-foreground">
             <span>Featured Flagship Works</span>
-            <span>Case Studies Included</span>
+            <span>All Projects Include Case Studies</span>
           </div>
           <ScrollRevealGroup className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8">
             {featuredProjects.map((project, idx) => (

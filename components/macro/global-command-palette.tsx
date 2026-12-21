@@ -29,9 +29,10 @@ export function GlobalCommandPalette() {
   const navItems: NavItem[] = [
     { label: "Home Page", path: "/", icon: <Home className="h-4 w-4" />, category: "Navigation", description: "Return to landing page" },
     { label: "About Nawfal", path: "/about", icon: <User className="h-4 w-4" />, category: "Profile", description: "Biography, education & experience" },
-    { label: "Featured Projects", path: "/projects", icon: <FolderGit2 className="h-4 w-4" />, category: "Work", description: "Kelir (3D Heritage AI), Verdara (Meta AI), Hijara, KURA" },
+    { label: "Featured Projects", path: "/projects", icon: <FolderGit2 className="h-4 w-4" />, category: "Work", description: "Kelir, Verdara, QRQuick v5.0, Hijara, KURA (all with case studies)" },
     { label: "Case Study: Kelir", path: "/projects/kelir", icon: <FolderGit2 className="h-4 w-4" />, category: "Case Study", description: "3D WebGL cultural heritage, MediaPipe hands & BM25 AI" },
     { label: "Case Study: Verdara", path: "/projects/verdara", icon: <FolderGit2 className="h-4 w-4" />, category: "Case Study", description: "Meta Global AI Hackathon 3D living eco-town & SAM 3.1" },
+    { label: "Case Study: QRQuick", path: "/projects/qrquick", icon: <FolderGit2 className="h-4 w-4" />, category: "Case Study", description: "Optical Print Proof QR Studio, Smart Shortener, QRIS CRC-16 & Gemini AI" },
     { label: "Case Study: Nawfal UI Kit", path: "/projects/nawfal-ui", icon: <Layers className="h-4 w-4" />, category: "Case Study", description: "92 source-owned monochrome components & CLI architecture" },
     { label: "Certificates & Credentials", path: "/certificate", icon: <Award className="h-4 w-4" />, category: "Achievements", description: "58 Microsoft, Google, IBM SkillsBuild, AWS & RevoU certs" },
     { label: "Photography Gallery", path: "/photography", icon: <Camera className="h-4 w-4" />, category: "Gallery", description: "Visual & street photography showcase" },

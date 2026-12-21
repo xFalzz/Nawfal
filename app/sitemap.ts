@@ -1,68 +1,60 @@
-import { MetadataRoute } from 'next'
- 
+import { MetadataRoute } from "next";
+import { CASE_STUDIES } from "@/lib/case-studies";
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://nawfal.site'
-  
+  const baseUrl = "https://nawfal.site";
+  const now = new Date();
+
+  const caseStudyEntries: MetadataRoute.Sitemap = CASE_STUDIES.map((study) => ({
+    url: `${baseUrl}/projects/${study.slug}`,
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: 0.85,
+  }));
+
   return [
     {
       url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
+      lastModified: now,
+      changeFrequency: "weekly",
       priority: 1,
     },
     {
       url: `${baseUrl}/about`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
+      lastModified: now,
+      changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${baseUrl}/projects`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
+      lastModified: now,
+      changeFrequency: "weekly",
       priority: 0.9,
     },
-    {
-      url: `${baseUrl}/projects/kelir`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/projects/verdara`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/projects/nawfal-ui`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.9,
-    },
+    ...caseStudyEntries,
     {
       url: `${baseUrl}/photography`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
+      lastModified: now,
+      changeFrequency: "monthly",
       priority: 0.7,
     },
     {
       url: `${baseUrl}/chat`,
-      lastModified: new Date(),
-      changeFrequency: 'always',
+      lastModified: now,
+      changeFrequency: "always",
       priority: 0.9,
     },
     {
       url: `${baseUrl}/certificate`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
+      lastModified: now,
+      changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${baseUrl}/components`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
+      lastModified: now,
+      changeFrequency: "weekly",
       priority: 0.9,
     },
-  ]
+  ];
 }

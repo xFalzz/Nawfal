@@ -14,16 +14,28 @@
 ## Flagship Projects
 - [Kelir (Spatial Cultural Heritage 3D)](https://kelir-phi.vercel.app/): Procedural 3D WebGL exhibition & Digital Twin CAD platform mapping five Indonesian heritage artifacts (keris, gamelan saron, batik, joglo, wayang kulit) with Svelte 5, Three.js, 21-point MediaPipe Hands, Web Audio karawitan synthesis, 86 Hanacaraka characters, and the Pamomong Nusantara AI agent (Gemini + Okapi BM25). GitHub: https://github.com/xFalzz/kelir
 - [Verdara (Spatial Eco-Twin)](https://verdaraa.vercel.app/): Interactive 3D Living Eco-Town built for the Meta Global AI Hackathon by Cerebral Valley using Meta SAM 3.1 spatial segmentation, three Meta AI specialists, Three.js, and Next.js 15 across 105+ countries. GitHub: https://github.com/xFalzz/verdara
+- [QRQuick v5.0 (Optical Print Proof QR & Smart Link Platform)](https://qrquicks.vercel.app/): Bilingual (EN/ID) print-ready QR Code Studio (14 QR types, WCAG contrast & jsQR verification, SVG/2048px PNG, A6 standee & A4 sticker PDFs), Smart URL Shortener (custom alias, UTM, scrypt password gate, iOS/Android routing, 14-day analytics & CSV export), Bulk CSV-to-ZIP (up to 100), client-side EMVCo QRIS CRC-16 Standee Maker, server-managed Gemini AI Studio, and REST API v1 built with Next.js 16, React 19, Tailwind CSS 4, Better Auth, and Prisma 7 + PostgreSQL. GitHub: https://github.com/xFalzz/QRQuick
 - [Nawfal UI Kit (v5.5.0)](https://nawfal.site/components): Open-source monochrome UI component library and multi-framework CLI (`npx nawfal-ui@latest init`) shipping 92 source-owned components, 32 production templates, and 10 developer utilities for React TSX/JSX, Vue 3, and HTML5. GitHub: https://github.com/xFalzz/nawfal-ui
 - [Hijara](https://hijara.vercel.app/): Serverless sustainability intelligence platform built for Google #JuaraVibeCoding using Gemini Vision, Next.js, Supabase, and Google Cloud Run.
 - [KURA](https://kuraa.vercel.app): Game catalog indexing 897,000+ titles with Next.js, TypeScript, Firebase, and RAWG API.
 
 ## Primary Routes
 - https://nawfal.site/ (Home)
-- https://nawfal.site/projects (Full Project Archive)
+- https://nawfal.site/projects (Full Project Archive - All 13 Projects Include Case Studies)
 - https://nawfal.site/projects/kelir (Kelir Case Study)
 - https://nawfal.site/projects/verdara (Verdara Case Study)
+- https://nawfal.site/projects/qrquick (QRQuick v5.0 Case Study)
+- https://nawfal.site/projects/hijara (Hijara Case Study)
 - https://nawfal.site/projects/nawfal-ui (Nawfal UI Kit Case Study)
+- https://nawfal.site/projects/kura (KURA Case Study)
+- https://nawfal.site/projects/moveihub (MoveiHub Case Study)
+- https://nawfal.site/projects/particle-flow-squash (Particle Flow Squash Case Study)
+- https://nawfal.site/projects/nexus-vision (nexus-vision Case Study)
+- https://nawfal.site/projects/macos-clone (MacOS Clone Case Study)
+- https://nawfal.site/projects/kost-putri-afifa (Kost Putri Afifa Case Study)
+- https://nawfal.site/projects/sinopsisp (sinopsisp Case Study)
+- https://nawfal.site/projects/website-xii-mm-2 (Website XII MM 2 Case Study)
+- https://nawfal.site/projects/snakes-community (Snakes Community Case Study)
 - https://nawfal.site/components (Nawfal UI Kit Workbench, Docs, Playground)
 - https://nawfal.site/about (Background, Experience, Education)
 - https://nawfal.site/certificate (58 Verified Credentials & Awards)
