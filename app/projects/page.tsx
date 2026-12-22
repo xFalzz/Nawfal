@@ -11,7 +11,7 @@ import VerdaraImage from "@/public/images/projects/verdara.png";
 import QRQuickImage from "@/public/images/projects/qrquick.png";
 import MacOSImage from "@/public/images/projects/MacOS-clone.jpg";
 import ParticleFlowSquashImage from "@/public/images/projects/particleflowsquash.png";
-import MoveiHubImage from "@/public/images/projects/MoveiHub.png";
+import MoveiHubImage from "@/public/images/projects/MoveiHub.jpg";
 import KostAfifaImage from "@/public/images/projects/kost-afifa.png";
 import KuraImage from "@/public/images/projects/kura.png";
 import HijaraImage from "@/public/images/projects/hijara.png";
@@ -23,17 +23,18 @@ import SnakesImage from "@/public/images/projects/snakess.png";
 export const metadata: Metadata = {
   title: "Engineering Projects & Case Studies",
   description:
-    "Fullstack software engineering, spatial 3D, and AI projects built by Nawfal Irfan Ramadhan with full architecture case studies, including Kelir, Verdara, QRQuick (Optical Print Proof QR & Smart Link Platform), Hijara, KURA, MoveiHub, and macOS Clone.",
+    "Fullstack software engineering, spatial 3D, and AI projects built by Nawfal Irfan Ramadhan with full architecture case studies, including Kelir, Verdara, QRQuick (Optical Print Proof QR & Smart Link Platform), MoveiHub (Global Cinema Intelligence & 90-Film Legal Screening Room), Hijara, KURA, and macOS Clone.",
   keywords: [
     "Nawfal Irfan Ramadhan Projects",
     "QRQuick Optical Print Proof",
     "QRQuick QR Studio Smart URL Shortener",
+    "MoveiHub Cinema Intelligence Screening Room",
+    "MoveiBot AI Concierge",
     "Kelir Spatial Cultural Heritage",
     "Verdara Spatial Eco-Twin",
     "Meta Global AI Hackathon",
     "Hijara AI Sustainability Platform",
     "KURA Game Encyclopedia",
-    "MoveiHub TMDB OpenAI",
     "Nawfal UI Kit",
     "Fullstack Case Studies",
   ],
@@ -43,7 +44,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Engineering Projects & Case Studies | Nawfal Irfan Ramadhan",
     description:
-      "Production fullstack web applications, Optical Print Proof QR platform (QRQuick), 3D spatial interfaces (Kelir & Verdara), and architecture case studies by Nawfal Irfan Ramadhan.",
+      "Production fullstack web applications, MoveiHub Cinema Intelligence & Legal Screening Room, QRQuick Optical Print Proof QR platform, 3D spatial interfaces (Kelir & Verdara), and architecture case studies by Nawfal Irfan Ramadhan.",
     url: "https://nawfal.site/projects",
   },
 };
@@ -108,14 +109,14 @@ const Projects = [
     category: "Web Application",
   },
   {
-    name: "MoveiHub",
+    name: "MoveiHub - Cinema Intelligence & Screening Room",
     url: "https://moveihub.vercel.app/",
     repoUrl: "https://github.com/xFalzz/MoveiHub",
     caseStudySlug: "moveihub",
     image: MoveiHubImage,
-    type: "Open Source Project | 26 GitHub Stars & OpenAI Recommender",
-    stack: ["Next", "TS", "TMDB", "OpenAI"],
-    price: "Free",
+    type: "Open Source | 26 GitHub Stars · 90-Film Legal Ad-Free Screening Room, Compare Studio & MoveiBot AI",
+    stack: ["Next 15.5", "React 19", "Prisma + PG", "AI SDK", "hls.js"],
+    price: "Live",
     category: "Web Application",
   },
   {

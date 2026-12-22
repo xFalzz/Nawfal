@@ -274,6 +274,48 @@ export default function Page() {
                   </div>
                 </AccordionContent>
               </AccordionItem>
+              <AccordionItem value="item-3b">
+                <AccordionTrigger>MoveiHub</AccordionTrigger>
+                <AccordionContent>
+                  <p className="mb-4 text-muted-foreground">
+                    Bilingual (EN / ID) global cinema intelligence platform with a 90-film 100% legal ad-free Screening Room, Compare Studio, and MoveiBot AI Concierge built with{" "}
+                    <span className="text-foreground">Next.js 15.5</span>,{" "}
+                    <span className="text-foreground">React 19</span>,{" "}
+                    <span className="text-foreground">Prisma + PostgreSQL</span>,{" "}
+                    <span className="text-foreground">Vercel AI SDK</span>, and{" "}
+                    <span className="text-foreground">hls.js</span>.
+                  </p>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <Badge
+                      variant="secondary"
+                      className="relative flex w-fit items-center gap-x-2 rounded-full"
+                    >
+                      <div className="h-1.5 w-1.5 rounded-full bg-emerald-600 dark:bg-emerald-500" />
+                      Live · 26 Stars
+                    </Badge>
+                    <div className="flex items-center gap-2">
+                      <Link
+                        href="/projects/moveihub"
+                        className="rounded-sm border bg-popover px-2.5 py-1 text-popover-foreground transition-colors hover:bg-muted"
+                      >
+                        <code className="text-xs font-medium md:text-sm">
+                          Case Study
+                        </code>
+                      </Link>
+                      <Link
+                        href="https://moveihub.vercel.app/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="rounded-sm border bg-popover px-2.5 py-1 text-popover-foreground transition-colors hover:bg-muted"
+                      >
+                        <code className="text-xs font-medium md:text-sm">
+                          Open Live Demo
+                        </code>
+                      </Link>
+                    </div>
+                  </div>
+                </AccordionContent>
+              </AccordionItem>
               <AccordionItem value="item-4">
                 <AccordionTrigger>Particle Flow Squash</AccordionTrigger>
                 <AccordionContent>

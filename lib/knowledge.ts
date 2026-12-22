@@ -161,11 +161,12 @@ export const KNOWLEDGE_BASE = {
       url: "https://www.kostafifa.my.id/"
     },
     {
-      name: "MoveiHub",
-      type: "Personal Project",
-      stack: ["Next.js", "TypeScript", "Tailwind CSS", "TMDB API", "OpenAI"],
-      description: "A movie streaming dashboard powered by TMDB API. Features a dark mode UI, movie details, and an AI assistant for recommendations.",
-      url: "https://moveihub.vercel.app/"
+      name: "MoveiHub (Global Cinema Intelligence & Legal Screening Room)",
+      type: "Open Source Production Platform (26 GitHub Stars)",
+      stack: ["Next.js 15.5", "React 19", "TypeScript", "Tailwind CSS 4", "Prisma 6", "PostgreSQL", "Vercel AI SDK (Gemini + OpenAI)", "hls.js", "Bunny Stream", "TMDB API", "Zod"],
+      description: "Bilingual (EN/ID) global cinema platform built on a Noir Celluloid editorial design system, featuring a 90-film 100% legal ad-free Screening Room with custom hls.js/MP4 Native Cinema Player, head-to-head Compare Studio (ratings, budget, box office ROI, regional OTT), MoveiBot AI Concierge with live catalog tool-calling, Filmmaker Creator Portal, and Zero-Trust PostgreSQL Admin CMS.",
+      url: "https://moveihub.vercel.app/",
+      github: "https://github.com/xFalzz/MoveiHub"
     },
     {
       name: "Nawfal UI Kit & Enterprise CLI",

@@ -407,54 +407,65 @@ export const CASE_STUDIES: CaseStudy[] = [
     index: "07",
     title: "MoveiHub",
     subtitle:
-      "Modern movie discovery dashboard powered by TMDB and an integrated OpenAI recommendation assistant.",
-    year: "2025",
-    context: "Open Source Project (26 GitHub Stars)",
-    role: "Fullstack Web Engineer",
-    category: "Web Application & AI",
+      "Global cinema intelligence, head-to-head Compare Studio, MoveiBot AI Concierge, and a 90-film 100% legal ad-free Screening Room.",
+    year: "2026",
+    context: "Open Source Production Platform (26 GitHub Stars)",
+    role: "Creator & Fullstack Engineer",
+    category: "Fullstack Cinema Platform & AI",
     liveUrl: "https://moveihub.vercel.app/",
     repoUrl: "https://github.com/xFalzz/MoveiHub",
-    image: "/images/projects/MoveiHub.png",
+    image: "/images/projects/MoveiHub.jpg",
     imageAlt:
-      "MoveiHub movie streaming discovery dashboard with TMDB catalog and AI assistant",
+      "MoveiHub Noir Celluloid editorial home spotlight with Top 10 rail, Vault, regional switcher, and MoveiBot AI Concierge",
     summary:
-      "MoveiHub is an open-source cinema discovery platform combining real-time TMDB metadata with an OpenAI-powered recommendation assistant in a sleek dark-mode interface, earning 26 stars on GitHub.",
+      "MoveiHub is a bilingual (EN / ID) global cinema platform built with Next.js 15.5, React 19, TypeScript, Tailwind CSS 4, Prisma + PostgreSQL, Vercel AI SDK, and hls.js. It unifies real-time TMDB film and series dossiers, a Compare Studio, a 90-film 100% legal ad-free Screening Room, a MoveiBot AI Concierge, a Filmmaker Creator Portal, and a Zero-Trust Admin CMS.",
     problem:
-      "Standard movie catalogs rely purely on rigid genre filters and popularity lists, making it hard to find films matching a specific mood, pacing, or narrative theme.",
+      "Film discovery sites either trap users in cluttered ad-ridden streams or stop at static TMDB posters without comparing budgets/ROI, verifying regional legal streaming availability, or offering legal independent and classic cinema playback in one cohesive workspace.",
     solution:
-      "Paired a responsive TMDB-driven browsing dashboard (trending releases, ratings, cast, and trailers) with a conversational OpenAI recommendation assistant so users can discover films through natural prompts.",
-    stack: ["Next.js", "TypeScript", "TMDB API", "OpenAI API", "Tailwind CSS"],
+      "Engineered a Noir Celluloid & Projector Gold cinema platform pairing live TMDB intelligence and head-to-head title comparison with a 90-film zero-ad legal Screening Room (custom hls.js + MP4 theater), a tool-calling MoveiBot AI Concierge, Taste DNA recommendations, and a PostgreSQL-backed Creator & Admin CMS.",
+    stack: [
+      "Next.js 15.5",
+      "React 19",
+      "TypeScript (Strict)",
+      "Tailwind CSS 4",
+      "Prisma 6 + PostgreSQL",
+      "Vercel AI SDK (Gemini + OpenAI)",
+      "hls.js & Bunny Stream",
+      "TMDB API",
+      "Zod",
+    ],
     architecture: [
       {
-        title: "Real-Time TMDB Content Feeds",
+        title: "90-Film 100% Legal Ad-Free Screening Room (/watch)",
         detail:
-          "Surfaces trending, top-rated, upcoming, and genre-filtered titles with high-resolution posters, synopses, and ratings.",
+          "Curates 49 modern 2010 to 2025 festival/indie films and 41 restored zero-ad classics sourced strictly from Public Domain, Creative Commons, official studio free releases, and direct filmmaker agreements, complete with Taste DNA Match, Continue Watching, and 6 Viewing Mood presets.",
       },
       {
-        title: "Conversational OpenAI Recommender",
+        title: "Native Ad-Free Cinema Player & Signed HLS (/watch/[slug])",
         detail:
-          "Interprets user taste prompts (mood, decade, similar films) and returns tailored watchlists grounded in movie metadata.",
+          "Delivers signed stream authorization (/api/stream/authorize) into a custom HTML5 + hls.js player supporting Cinema Mode, WebVTT subtitles, keyboard shortcuts, Resume Watching, and Double-Feature Pairing.",
       },
       {
-        title: "Cinema-Focused Dark Interface",
+        title: "Cinema Compare Studio (/compare) & Regional OTT",
         detail:
-          "Uses high-contrast dark surfaces so movie artwork and trailers stand out cleanly without visual clutter.",
+          "Compares titles side by side across TMDB ratings, runtime, production budget, global box office ROI, shared genre DNA, creative credits, and region-aware legal OTT providers in English and Bahasa Indonesia.",
       },
       {
-        title: "Fast Search & Detail Routing",
+        title: "MoveiBot AI Concierge (/ai) & Zero-Trust CMS",
         detail:
-          "Combines debounced title search with dedicated film detail views for seamless desktop and mobile exploration.",
+          "Powered by Vercel AI SDK (@ai-sdk/google and @ai-sdk/openai) with live catalog tool-calling, direct Screening Room playback cards, spoiler protection, a Filmmaker Creator Portal (/creators), and a Prisma + PostgreSQL Admin Studio.",
       },
     ],
     highlights: [
       { label: "Community", value: "26 GitHub Stars" },
-      { label: "Catalog API", value: "TMDB Real-Time" },
-      { label: "AI Discovery", value: "OpenAI Assistant" },
-      { label: "Stack", value: "Next.js · Tailwind" },
+      { label: "Screening Room", value: "90 Legal Ad-Free Films" },
+      { label: "AI Concierge", value: "MoveiBot (AI SDK)" },
+      { label: "Stack", value: "Next 15.5 · Prisma · HLS" },
     ],
     tradeoffs: [
-      "Integrated TMDB API directly for up-to-date release catalogs while keeping OpenAI focused specifically on natural-language discovery and thematic recommendations.",
-      "Optimized image sizing and lazy loading across poster carousels to prevent heavy artwork grids from degrading mobile scroll performance.",
+      "Enforced a strict 100% legal, zero-video-ad policy with signed stream authorization instead of embedding ad-heavy third-party iframes, protecting viewer experience and copyright integrity.",
+      "Built MoveiBot on Vercel AI SDK with live catalog tool-calling and spoiler guardrails rather than ungrounded chat so every recommendation links cleanly to real titles, Screening Room playback, and regional OTT availability.",
+      "Split PostgreSQL (Prisma 6) for Screening Room curation, Creator Portal submissions, and CMS workflows from real-time TMDB API calls so global film metadata stays fresh without duplicating external catalogs.",
     ],
   },
   {
