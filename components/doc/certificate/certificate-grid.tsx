@@ -495,10 +495,10 @@ export default function CertificateGrid({
             </span>
           </div>
 
-          <ScrollRevealGroup className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-7">
+          <ScrollRevealGroup className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-2 lg:gap-7">
             {featuredCertificates.map((cert, idx) => (
-              <div key={cert.id} data-reveal-item>
-                <Tilt3DSurface>
+              <div key={cert.id} data-reveal-item className="h-full">
+                <Tilt3DSurface className="h-full">
                   <article className="kinetic-card-lift group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card hover:border-foreground/35">
                     <button
                       type="button"
@@ -888,7 +888,7 @@ export default function CertificateGrid({
                   </span>
                 </div>
 
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                <div className="grid grid-cols-1 items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                   {group.items.map((cert) => {
                     const recordNo = String(
                       indexMap.get(cert.id) ?? 0
@@ -896,7 +896,7 @@ export default function CertificateGrid({
                     return (
                       <article
                         key={cert.id}
-                        className="kinetic-card-lift group overflow-hidden rounded-xl border border-border bg-card hover:border-foreground/35"
+                        className="kinetic-card-lift group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card hover:border-foreground/35"
                       >
                         <button
                           type="button"
@@ -945,7 +945,7 @@ export default function CertificateGrid({
           </div>
         ) : (
           /* Filtered Flat Gallery Grid */
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <div className="grid grid-cols-1 items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {filteredCertificates.map((cert) => {
               const recordNo = String(indexMap.get(cert.id) ?? 0).padStart(
                 2,
@@ -954,7 +954,7 @@ export default function CertificateGrid({
               return (
                 <article
                   key={cert.id}
-                  className="kinetic-card-lift group overflow-hidden rounded-xl border border-border bg-card hover:border-foreground/35"
+                  className="kinetic-card-lift group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card hover:border-foreground/35"
                 >
                   <button
                     type="button"

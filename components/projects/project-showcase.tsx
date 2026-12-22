@@ -114,10 +114,10 @@ export function ProjectShowcase({ projects }: ProjectShowcaseProps) {
             <span>Featured Flagship Works</span>
             <span>All Projects Include Case Studies</span>
           </div>
-          <ScrollRevealGroup className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8">
+          <ScrollRevealGroup className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-2 lg:gap-8">
             {featuredProjects.map((project, idx) => (
-              <div key={project.name} data-reveal-item>
-                <Tilt3DSurface>
+              <div key={project.name} data-reveal-item className="h-full">
+                <Tilt3DSurface className="h-full">
                   <TemplateCard
                     {...project}
                     featured
@@ -137,7 +137,7 @@ export function ProjectShowcase({ projects }: ProjectShowcaseProps) {
             Complete Archive
           </div>
         )}
-        <div className="grid min-h-[260px] grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+        <div className="grid min-h-[260px] grid-cols-1 items-stretch gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
           <AnimatePresence mode="popLayout">
             {regularProjects.length > 0 ? (
               regularProjects.map((project, idx) => {
@@ -150,7 +150,7 @@ export function ProjectShowcase({ projects }: ProjectShowcaseProps) {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, scale: 0.98 }}
                     transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
-                    className="kinetic-view-card"
+                    className="kinetic-view-card h-full"
                   >
                     <TemplateCard
                       {...project}

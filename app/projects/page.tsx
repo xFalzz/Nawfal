@@ -75,7 +75,7 @@ const Projects = [
     category: "AI & 3D Graphics",
   },
   {
-    name: "QRQuick - Optical Print Proof QR & Smart Link Platform",
+    name: "QRQuick - Optical Print Proof QR",
     url: "https://qrquicks.vercel.app/",
     repoUrl: "https://github.com/xFalzz/QRQuick",
     caseStudySlug: "qrquick",
@@ -109,7 +109,7 @@ const Projects = [
     category: "Web Application",
   },
   {
-    name: "MoveiHub - Cinema Intelligence & Screening Room",
+    name: "MoveiHub - Cinema Intelligence",
     url: "https://moveihub.vercel.app/",
     repoUrl: "https://github.com/xFalzz/MoveiHub",
     caseStudySlug: "moveihub",

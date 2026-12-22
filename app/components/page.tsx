@@ -2967,8 +2967,8 @@ export function HeatmapContributionGrid() {
               <div
                 className={
                   gridDensity === "spacious"
-                    ? "grid grid-cols-1 gap-5 lg:grid-cols-2"
-                    : "grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2 xl:grid-cols-3"
+                    ? "grid grid-cols-1 items-stretch gap-5 lg:grid-cols-2"
+                    : "grid grid-cols-1 items-stretch gap-4 sm:gap-5 md:grid-cols-2 xl:grid-cols-3"
                 }
               >
                 {filteredComponents.map((item, idx) => (

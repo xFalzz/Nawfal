@@ -175,7 +175,7 @@ export function ComponentCard({
   return (
     <>
       <article
-        className={`kinetic-card-lift group relative flex w-full flex-col overflow-hidden rounded-xl border border-border bg-card hover:border-foreground/30 ${
+        className={`kinetic-card-lift group relative flex h-full w-full flex-col overflow-hidden rounded-xl border border-border bg-card hover:border-foreground/30 ${
           deferred ? "uikit-card-deferred" : ""
         }`}
       >

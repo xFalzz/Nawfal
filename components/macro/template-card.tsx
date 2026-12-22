@@ -94,19 +94,21 @@ const TemplateCard = ({
           </div>
 
           <h2
-            className={`font-sans font-semibold tracking-[-0.02em] text-foreground ${
+            className={`line-clamp-2 font-sans font-semibold tracking-[-0.02em] text-foreground ${
               featured
-                ? "text-2xl leading-tight sm:text-3xl"
+                ? "text-2xl leading-tight sm:text-[26px]"
                 : "text-lg leading-snug"
             }`}
           >
             {name}
           </h2>
 
-          <p className="text-xs leading-relaxed text-muted-foreground">{type}</p>
+          <p className="line-clamp-2 text-xs leading-relaxed text-muted-foreground">
+            {type}
+          </p>
         </div>
 
-        <div className="flex flex-col gap-3">
+        <div className="mt-auto flex flex-col gap-3">
           <div className="flex flex-wrap gap-1.5">
             {stack.map((item) => (
               <span
@@ -122,7 +124,7 @@ const TemplateCard = ({
             {caseStudySlug && (
               <Link
                 href={`/projects/${caseStudySlug}`}
-                className="kinetic-press inline-flex min-h-[40px] items-center gap-1.5 rounded-md bg-primary px-3.5 py-1.5 font-sans text-xs font-semibold uppercase tracking-wide text-primary-foreground hover:opacity-90"
+                className="kinetic-press inline-flex min-h-[38px] items-center gap-1.5 whitespace-nowrap rounded-md bg-primary px-3 py-1.5 font-sans text-xs font-semibold uppercase tracking-wide text-primary-foreground hover:opacity-90"
               >
                 <span>Case Study</span>
                 <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
@@ -133,7 +135,7 @@ const TemplateCard = ({
                 href={url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`kinetic-press inline-flex min-h-[40px] items-center gap-1.5 rounded-md px-3.5 py-1.5 text-xs font-medium ${
+                className={`kinetic-press inline-flex min-h-[38px] items-center gap-1.5 whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-medium ${
                   caseStudySlug
                     ? "border border-border bg-background text-foreground hover:bg-muted"
                     : "bg-primary font-sans font-semibold uppercase tracking-wide text-primary-foreground hover:opacity-90"
@@ -150,7 +152,7 @@ const TemplateCard = ({
                 href={repoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="kinetic-press inline-flex min-h-[40px] items-center gap-1.5 rounded-md border border-border bg-background px-3 py-1.5 text-xs font-medium text-foreground hover:bg-muted"
+                className="kinetic-press inline-flex min-h-[38px] items-center gap-1.5 whitespace-nowrap rounded-md border border-border bg-background px-2.5 py-1.5 text-xs font-medium text-foreground hover:bg-muted"
               >
                 <Code2 aria-hidden="true" className="h-3.5 w-3.5" />
                 <span>GitHub</span>
